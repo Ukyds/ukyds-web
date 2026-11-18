@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alquiler · UKYDS</title>
+  <meta name="description" content="Alquiler de prendas antiguas para ocasiones especiales: faldones, vestidos de niña, cuellos y capas. Precio bajo consulta.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Alquiler · UKYDS">
+  <meta property="og:description" content="Alquiler de prendas antiguas para ocasiones especiales: faldones, vestidos de niña, cuellos y capas. Precio bajo consulta.">
+  <meta property="og:url" content="https://ukyds.pages.dev/alquiler.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="alquiler" data-titulo="title.alquiler" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 1 · Presentación -->
+    <section class="banda banda--tinta alq-hero">
+      <div class="wrap alq-hero-texto">
+        <p class="eyebrow" data-t="alq.eyebrow"></p>
+        <h1 data-t="alq.titulo"></h1>
+        <p class="lead" data-t="alq.lead"></p>
+        <ul class="alq-datos">
+          <li><strong data-t="alq.dato1Titulo"></strong><span data-t="alq.dato1"></span></li>
+          <li><strong data-t="alq.dato2Titulo"></strong><span data-t="alq.dato2"></span></li>
+          <li><strong data-t="alq.dato3Titulo"></strong><span data-t="alq.dato3"></span></li>
+        </ul>
+        <p class="actions" style="justify-content:center">
+          <a class="btn btn--claro" href="#prendas" data-t="alq.verPrendas"></a>
+          <a class="btn btn--ghost" href="#politica" data-t="alq.verPolitica"></a>
+        </p>
+      </div>
+    </section>
+
+    <!-- 2 · Cómo funciona -->
+    <section class="banda banda--papel" id="como-funciona">
+      <div class="wrap">
+        <h2 class="alq-h2" data-t="alq.comoFunciona"></h2>
+        <ol class="alq-pasos">
+          <li><span class="alq-num">1</span><h3 data-t="alq.paso1Titulo"></h3><p data-t="alq.paso1"></p></li>
+          <li><span class="alq-num">2</span><h3 data-t="alq.paso2Titulo"></h3><p data-t="alq.paso2"></p></li>
+          <li><span class="alq-num">3</span><h3 data-t="alq.paso3Titulo"></h3><p data-t="alq.paso3"></p></li>
+          <li><span class="alq-num">4</span><h3 data-t="alq.paso4Titulo"></h3><p data-t="alq.paso4"></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3 · Prendas -->
+    <section class="banda banda--crema" id="prendas">
+      <div class="wrap">
+        <h2 class="alq-h2" data-t="alq.prendasTitulo"></h2>
+        <p class="alq-intro" data-t="alq.prendasIntro"></p>
+        <div class="chips alq-filtros" id="filtros" role="group" aria-label=""></div>
+        <div class="grid-piezas" id="grid"></div>
+        <div class="empty" id="vacio" hidden></div>
+      </div>
+    </section>
+
+    <!-- 4 · Política de alquiler (resumen; las condiciones completas están en condiciones-alquiler.html) -->
+    <section class="banda banda--papel" id="politica">
+      <div class="wrap alq-politica">
+        <h2 class="alq-h2" data-t="alq.politica"></h2>
+        <div class="alq-clave"><p data-t="alq.politicaClave"></p></div>
+        <div class="alq-resumen">
+          <div><h3 data-t="alq.r.precioT"></h3><p data-t="alq.r.precio"></p></div>
+          <div><h3 data-t="alq.r.senalT"></h3><p data-t="alq.r.senal"></p></div>
+          <div><h3 data-t="alq.r.fianzaT"></h3><p data-t="alq.r.fianza"></p></div>
+          <div><h3 data-t="alq.r.duracionT"></h3><p data-t="alq.r.duracion"></p></div>
+          <div><h3 data-t="alq.r.cuidadoT"></h3><p data-t="alq.r.cuidado"></p></div>
+          <div><h3 data-t="alq.r.danosT"></h3><p data-t="alq.r.danos"></p></div>
+          <div><h3 data-t="alq.r.cancelacionT"></h3><p data-t="alq.r.cancelacion"></p></div>
+          <div><h3 data-t="alq.r.entregaT"></h3><p data-t="alq.r.entrega"></p></div>
+        </div>
+        <p class="actions" style="justify-content:center"><a class="btn" href="condiciones-alquiler.html" data-t="alq.leerCondiciones"></a></p>
+      </div>
+    </section>
+
+    <!-- 5 · Llamada final -->
+    <section class="banda banda--tinta">
+      <div class="wrap novias-cita">
+        <h2 data-t="alq.ctaTitulo"></h2>
+        <p class="lead" data-t="alq.ctaTexto"></p>
+        <p class="actions" style="justify-content:center">
+          <a class="btn btn--claro" href="taller.html?motivo=alquiler#paso1" data-t="alq.ctaCita"></a>
+          <a class="btn btn--ghost" href="alquiler-solicitud.html" data-t="alq.tuSolicitud"></a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/taller.js"></script>
+  <script src="data/alquiler.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/alquiler.js"></script>
+  <script>
+    var filtro = "";
+
+    function leerHash() {
+      var h = decodeURIComponent(location.hash.slice(1));
+      if (window.UKYDS_ALQ.categoria(h)) { filtro = h; return true; }
+      if (h === "prendas") { filtro = ""; return false; }
+      return false;
+    }
+
+    function pintar() {
+      var U = window.UKYDS, A = window.UKYDS_ALQ, esc = A.esc;
+      var dir = (window.UKYDS_TALLER || {}).direccion || "";
+      document.querySelectorAll(".alq-dir").forEach(function (s) { s.textContent = dir; });
+
+      var cats = A.categorias();
+      var f = document.getElementById("filtros");
+      f.setAttribute("aria-label", U.t("alq.filtrar"));
+      f.innerHTML = '<button type="button" class="chip" data-cat="" aria-pressed="' + (filtro === "") + '">' + U.t("alq.todas") +
+        " <small>" + A.prendas().length + "</small></button>" +
+        cats.map(function (c) {
+          return '<button type="button" class="chip" data-cat="' + c.id + '" aria-pressed="' + (filtro === c.id) + '">' + esc(U.tx(c.nombre)) +
+            " <small>" + A.prendas(c.id).length + "</small></button>";
+        }).join("");
+      f.querySelectorAll("[data-cat]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          filtro = b.dataset.cat;
+          history.replaceState(null, "", filtro ? "#" + filtro : "#prendas");
+          pintar();
+        });
+      });
+
+      var lista = A.prendas(filtro || null);
+      document.getElementById("grid").innerHTML = lista.map(A.tarjeta).join("");
+      var vacio = document.getElementById("vacio");
+      vacio.hidden = lista.length > 0;
+      if (!lista.length) {
+        var cat = A.categoria(filtro);
+        vacio.innerHTML = "<p>" + esc(cat ? U.t("alq.vacioCategoria").replace("{cat}", U.tx(cat.nombre).toLowerCase()) : U.t("alq.vacio")) + "</p>" +
+          '<a class="btn btn--ghost" href="mailto:' + U.EMAIL + '?subject=' + encodeURIComponent("Alquiler") + '">' + U.t("alq.escribenos") + "</a>";
+      }
+      document.querySelectorAll("#grid img").forEach(function (img) {
+        function marcar() { var r = img.naturalWidth / img.naturalHeight; if (r > 1.05) img.classList.add("apaisada"); else if (r < 0.8) img.classList.add("vertical"); }
+        if (img.complete && img.naturalWidth) marcar(); else img.addEventListener("load", marcar);
+      });
+    }
+
+    function irACategoria() {
+      if (leerHash()) {
+        pintar();
+        setTimeout(function () { document.getElementById("prendas").scrollIntoView(); }, 80);
+      }
+    }
+
+    document.addEventListener("ukyds:listo", function () { leerHash(); pintar(); irACategoria(); });
+    document.addEventListener("ukyds:idioma", pintar);
+    window.addEventListener("hashchange", irACategoria);
+  </script>
+</body>
+</html>

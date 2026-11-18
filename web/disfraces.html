@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edición especial · Disfraces · UKYDS</title>
+  <meta name="description" content="Edición especial de disfraces infantiles en UKYDS: caballero, astronauta, pirata, superhéroe, sirena y más. Unidades limitadas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Edición especial · Disfraces · UKYDS">
+  <meta property="og:description" content="Edición especial de disfraces infantiles en UKYDS. Unidades limitadas.">
+  <meta property="og:url" content="https://ukyds.pages.dev/disfraces.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/disfraces/disfraces-ambiente.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/disfraces/disfraces-ambiente.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="disfraces" data-titulo="title.disfraces">
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <section class="disf-hero">
+      <div>
+        <p class="eyebrow" data-t="apartado.disfracesEyebrow"></p>
+        <h1 data-t="apartado.disfraces"></h1>
+        <p class="lead" data-t="apartado.disfracesLead"></p>
+      </div>
+      <figure class="print"><img src="img/disfraces/disfraces-ambiente.webp" alt="Disfraces infantiles colgados en el taller de UKYDS"></figure>
+    </section>
+    <div class="grid-piezas" id="grid"></div>
+    <p class="empty" id="vacio" hidden data-t="apartado.vacio"></p>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/capitulos.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script>
+    function pintar() {
+      var C = window.UKYDS_CAT, lista = C.deApartado("disfraces");
+      document.getElementById("grid").innerHTML = lista.map(C.tarjeta).join("");
+      document.getElementById("vacio").hidden = lista.length > 0;
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

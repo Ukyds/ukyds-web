@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novias · UKYDS</title>
+  <meta name="description" content="Vestidos de novia a medida creados con tejidos antiguos. Primera cita en nuestro taller de Sevilla, con cita previa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Novias · UKYDS">
+  <meta property="og:description" content="Vestidos de novia a medida creados con tejidos antiguos. Primera cita en nuestro taller de Sevilla, con cita previa.">
+  <meta property="og:url" content="https://ukyds.pages.dev/novias.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="novias" data-titulo="title.novias" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 1 · Portada con la foto -->
+    <section class="banda banda--tinta novias-hero">
+      <div class="wrap novias-hero-grid">
+        <figure class="novias-foto"><img src="img/novias.webp" alt="" data-t-alt="novias.fotoAlt"></figure>
+        <div class="novias-hero-texto">
+          <h1 data-t="novias.titulo"></h1>
+          <p class="lead" data-t="novias.lead"></p>
+          <p><a class="btn btn--claro" href="taller.html?motivo=novia#paso1" data-t="novias.cta"></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Nuestro concepto -->
+    <section class="banda banda--papel">
+      <div class="wrap novias-concepto">
+        <h2 data-t="novias.conceptoTitulo"></h2>
+        <div class="prose">
+          <p data-t="novias.concepto1"></p>
+          <p data-t="novias.concepto2"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Tres ideas clave -->
+    <section class="banda banda--crema">
+      <div class="wrap novias-claves">
+        <div><h3 data-t="novias.clave1Titulo"></h3><p data-t="novias.clave1"></p></div>
+        <div><h3 data-t="novias.clave2Titulo"></h3><p data-t="novias.clave2"></p></div>
+        <div><h3 data-t="novias.clave3Titulo"></h3><p data-t="novias.clave3"></p></div>
+      </div>
+    </section>
+
+    <!-- 4 · Primera cita -->
+    <section class="banda banda--papel">
+      <div class="wrap novias-cita">
+        <h2 data-t="novias.citaTitulo"></h2>
+        <p class="lead" data-t="novias.citaTexto"></p>
+        <p class="actions" style="justify-content:center"><a class="btn" href="taller.html?motivo=novia#paso1" data-t="novias.cta"></a></p>
+        <p class="muted" id="novias-direccion"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/taller.js"></script>
+  <script src="js/site.js"></script>
+  <script>
+    document.addEventListener("ukyds:listo", function () {
+      var T = window.UKYDS_TALLER || {};
+      document.getElementById("novias-direccion").textContent = T.direccion || "";
+    });
+  </script>
+</body>
+</html>

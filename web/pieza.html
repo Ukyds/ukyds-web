@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UKYDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="UKYDS">
+  <meta property="og:description" content="UKYDS · Ropa infantil antigua y vintage, punto hecho a mano, alquiler, novias y abanicos. Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/pieza.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="piezas">
+  <div id="site-header"></div>
+  <main class="wrap" id="pieza" style="padding-top: clamp(2rem, 5vw, 3.5rem)"></main>
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/capitulos.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="data/punto.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/punto.js"></script>
+  <script src="js/similares.js"></script>
+  <script>
+  /* La ficha se abre siempre arriba del todo (con la foto y la descripción),
+     aunque el navegador recuerde una posición anterior de esta misma página.
+     Si el enlace lleva a un apartado (#similar), se respeta. */
+  (function () {
+    if (location.hash) return;
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (e) {}
+    var movido = false, marcar = function () { movido = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (ev) { window.addEventListener(ev, marcar, { once: true, passive: true }); });
+    function arriba() { if (!movido && !location.hash) window.scrollTo(0, 0); }
+    document.addEventListener("ukyds:listo", function () { arriba(); setTimeout(arriba, 120); });
+    window.addEventListener("load", function () { arriba(); setTimeout(arriba, 300); });
+    window.addEventListener("pageshow", function (e) { if (e.persisted) arriba(); });
+  })();
+  </script>
+  <script>
+    var fotoActual = 0, totalFotos = 0, fotosActuales = [], nombreActual = "";
+    function esVideo(f) { return /\.(mp4|webm|mov)$/i.test(f || ""); }
+    // Imagen de portada para un vídeo: la primera foto de la prenda
+    var portadaFija = "";   // «portada» de la prenda (p. ej. un fotograma del propio vídeo)
+    // Opciones de una prenda bajo pedido: talla, material y color del punto (como en Punto hecho a mano) y color de la cinta
+    function bloqueOpciones(p) {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, C = window.UKYDS_CAT, esc = C.esc, o = C.opciones(p.codigo);
+      if (!A) return "";
+      var tallas = (Array.isArray(p.tallasOpciones) ? p.tallasOpciones : A.tallas()).map(function (t, i) { return '<button type="button" class="chip" data-op-talla="' + i + '" aria-pressed="' + (String(o.talla) === String(i)) + '">' + esc(U.tx(t)) + "</button>"; }).join("");
+      var mats = A.materiales().map(function (mt) {
+        return '<button type="button" class="chip" data-op-material="' + mt.id + '" aria-pressed="' + (o.material === mt.id) + '">' + esc(U.tx(mt.nombre)) + "<small>" + esc(U.tx(mt.composicion)) + "</small></button>";
+      }).join("");
+      var colores;
+      if (!o.material) colores = '<p class="muted" style="margin:0">' + U.t("punto.eligeMaterialPrimero") + "</p>";
+      else {
+        colores = '<div class="colores" role="group" aria-label="' + U.t("punto.color") + '">' + A.colores(o.material).map(function (c) {
+          var agot = c.estado === "agotado";
+          return '<button type="button" class="color-btn" data-op-color="' + esc(c.numero) + '" aria-pressed="' + (o.color === c.numero) + '"' + (agot ? " disabled" : "") +
+            ' aria-label="' + esc(A.nombreColor(c)) + '">' + A.muestra(c) + "<span>" + esc(c.numero) + "</span></button>";
+        }).join("") + '<button type="button" class="color-btn color-btn--aconsejar" data-op-color="aconsejar" aria-pressed="' + (o.color === "aconsejar") + '">' + U.t("punto.aconsejar") + "</button></div>";
+        if (o.color === "aconsejar") colores += '<p class="color-elegido"><em>' + U.t("punto.aconsejar") + "</em></p>";
+        else if (o.color) { var c = A.color(o.material, o.color); if (c) colores += '<p class="color-elegido">' + A.muestra(c, true) + "<span>" + U.t("punto.colorElegido") + ": " + esc(A.nombreColor(c)) + "</span></p>"; }
+      }
+      return '<div class="opciones pieza-opciones">' +
+        '<p class="aviso-corto" style="margin-top:0">' + U.t("pieza.bajoPedidoNota") + "</p>" +
+        '<div class="opcion"><span class="etiqueta" id="op-et-talla">' + U.t("punto.talla") + '</span><div class="chips" role="group" aria-labelledby="op-et-talla">' + tallas + "</div></div>" +
+        '<div class="opcion"><span class="etiqueta" id="op-et-mat">' + U.t("pieza.puntoMaterial") + '</span><div class="chips" role="group" aria-labelledby="op-et-mat">' + mats + "</div></div>" +
+        '<div class="opcion"><span class="etiqueta">' + U.t("pieza.puntoColor") + "</span>" + colores + "</div>" +
+        (p.colorCinta ? '<div class="opcion"><label class="etiqueta" for="op-cinta">' + U.t("pieza.cinta") + ' <span class="opt">' + U.t("form.opcional") + '</span></label>' +
+          '<input id="op-cinta" class="op-cinta" maxlength="60" value="' + esc(o.cinta || "") + '" placeholder="' + esc(U.t("pieza.cintaAyuda")) + '"></div>' : "") +
+        '<p class="error-tono" id="error-opciones" role="alert" hidden>' + U.t("pieza.faltanOpciones") + "</p>" +
+      "</div>";
+    }
+
+    // Tallas con existencias; las agotadas no se pueden elegir. «Otra talla» se encarga bajo pedido.
+    function bloqueTallas(p) {
+      var U = window.UKYDS, C = window.UKYDS_CAT, esc = C.esc, o = C.opciones(p.codigo);
+      var chips = p.tallasStock.map(function (t, i) {
+        var agot = t.estado === "agotado";
+        return '<button type="button" class="chip' + (agot ? " chip--agotada" : "") + '" data-talla-stock="' + i + '" aria-pressed="' + (!agot && String(o.tallaSel) === String(i)) + '"' + (agot ? " disabled" : "") + ">" +
+          esc(U.tx(t)) + (t.tono != null && C.tonos(p)[t.tono] ? " · " + esc(U.tx(C.tonos(p)[t.tono]).toLowerCase()) : "") + (agot ? "<small>" + U.t("pieza.tallaAgotada") + "</small>" : "") + "</button>";
+      }).join("");
+      if (p.otraTallaBajoPedido) chips += '<button type="button" class="chip" data-talla-stock="otra" aria-pressed="' + (o.tallaSel === "otra") + '">' + U.t("pieza.otraTalla") + "</button>";
+      var otra = o.tallaSel === "otra" ? '<div class="opcion"><label class="etiqueta" for="otra-talla">' + U.t("pieza.otraTallaCampo") + "</label>" +
+        '<input id="otra-talla" class="op-cinta" maxlength="40" value="' + esc(o.otraTalla || "") + '" placeholder="' + esc(U.t("pieza.otraTallaAyuda")) + '"></div>' : "";
+      return '<div class="opciones pieza-opciones">' +
+        '<div class="opcion"><span class="etiqueta" id="et-talla-stock">' + U.t("pieza.tallaStock") + '</span><div class="chips" role="group" aria-labelledby="et-talla-stock">' + chips + "</div>" +
+        (p.otraTallaBajoPedido ? '<p class="muted" style="margin:.4rem 0 0">' + U.t("pieza.otraTallaNota") + "</p>" : "") + "</div>" + otra +
+        '<p class="error-tono" id="error-opciones" role="alert" hidden>' + U.t(o.tallaSel === "otra" ? "pieza.faltaOtraTalla" : "pieza.faltaTalla") + "</p></div>";
+    }
+
+    // Campos de texto de la prenda (p. ej. «Color del lazo»)
+    function bloqueCampos(p) {
+      var U = window.UKYDS, C = window.UKYDS_CAT, esc = C.esc, o = C.opciones(p.codigo), en = U.idioma() === "en";
+      return '<div class="opciones pieza-opciones">' + p.campos.map(function (c) {
+        return '<div class="opcion"><label class="etiqueta" for="campo-' + esc(c.id) + '">' + esc(en ? c.en || c.es : c.es) +
+          (c.obligatorio ? "" : ' <span class="opt">' + U.t("form.opcional") + "</span>") + "</label>" +
+          '<input id="campo-' + esc(c.id) + '" class="op-cinta" data-campo-id="' + esc(c.id) + '" maxlength="60" value="' + esc(o[c.id] || "") + '" placeholder="' + esc(en ? c.ayudaEn || c.ayudaEs || "" : c.ayudaEs || "") + '"></div>';
+      }).join("") + '<p class="error-tono" id="error-opciones" role="alert" hidden>' + U.t("pieza.faltaCampo") + "</p></div>";
+    }
+
+    function portada(fotos) { if (portadaFija) return portadaFija; for (var i = 0; i < fotos.length; i++) if (!esVideo(fotos[i])) return fotos[i]; return ""; }
+    function medio(fotos, i, alt, id, esc, enVisor) {
+      var f = fotos[i];
+      if (esVideo(f)) return '<video src="' + esc(f) + '" poster="' + esc(portada(fotos)) + '"' + (id ? ' id="' + id + '"' : "") +
+        ' autoplay muted loop playsinline controls preload="metadata" aria-label="' + esc(alt) + '"></video>';
+      return '<img src="' + esc(f) + '" alt="' + esc(alt) + '"' + (id ? ' id="' + id + '"' : "") + (enVisor ? "" : ' title="' + esc(window.UKYDS.t("pieza.ampliar")) + '"') + ">";
+    }
+
+    function pasarFoto(paso) {
+      if (totalFotos < 2) return;
+      fotoActual = (fotoActual + paso + totalFotos) % totalFotos;
+      pintar();
+      var v = document.getElementById("visor");
+      if (v) pintarVisor();
+      var foco = document.querySelector(paso > 0 ? ".flecha--sig" : ".flecha--ant");
+      if (foco && !v) foco.focus();
+    }
+
+    /* Visor a pantalla completa para ver los detalles */
+    function abrirVisor() {
+      if (document.getElementById("visor")) return;
+      var v = document.createElement("div");
+      v.id = "visor"; v.className = "visor"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true");
+      document.body.appendChild(v); document.body.classList.add("con-visor");
+      pintarVisor();
+    }
+    function cerrarVisor() {
+      var v = document.getElementById("visor");
+      if (v) v.remove();
+      document.body.classList.remove("con-visor");
+      var fp = document.getElementById("foto-principal"); if (fp) fp.focus && fp.focus();
+    }
+    function pintarVisor() {
+      var U = window.UKYDS, esc = window.UKYDS_CAT.esc, v = document.getElementById("visor");
+      var varias = totalFotos > 1;
+      v.setAttribute("aria-label", nombreActual);
+      v.innerHTML = medio(fotosActuales, fotoActual, nombreActual + " · " + (fotoActual + 1) + " / " + totalFotos, "", esc, true) +
+        '<button type="button" class="visor-cerrar" aria-label="' + esc(U.t("pieza.cerrar")) + '">×</button>' +
+        (varias ? '<button type="button" class="flecha flecha--ant" data-v="-1" aria-label="' + esc(U.t("pieza.fotoAnterior")) + '">‹</button>' +
+                  '<button type="button" class="flecha flecha--sig" data-v="1" aria-label="' + esc(U.t("pieza.fotoSiguiente")) + '">›</button>' +
+                  '<span class="contador-fotos">' + (fotoActual + 1) + " / " + totalFotos + "</span>" : "");
+      v.querySelector(".visor-cerrar").addEventListener("click", cerrarVisor);
+      v.querySelectorAll("[data-v]").forEach(function (b) { b.addEventListener("click", function (e) { e.stopPropagation(); pasarFoto(Number(b.dataset.v)); }); });
+      v.addEventListener("click", function (e) { if (e.target === v) cerrarVisor(); });
+      var x0 = null;
+      v.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+      v.addEventListener("touchend", function (e) {
+        if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+        if (Math.abs(dx) > 40) pasarFoto(dx < 0 ? 1 : -1);
+      });
+      v.querySelector(".visor-cerrar").focus();
+    }
+    document.addEventListener("keydown", function (e) {
+      if (/INPUT|TEXTAREA|SELECT/.test((e.target.tagName || ""))) return;
+      if (e.key === "ArrowRight") pasarFoto(1);
+      else if (e.key === "ArrowLeft") pasarFoto(-1);
+      else if (e.key === "Escape") cerrarVisor();
+    });
+
+    /* Prendas relacionadas: primero de la misma cápsula, luego del mismo tipo (bebé / mujer) */
+    function esAdulto(p) {
+      var t = String(p.talla || "").toLowerCase(), n = String((p.nombre && p.nombre.es) || "").toLowerCase();
+      return /mujer|novia|señora/.test(n) || /^(3[2-9]|4[0-9]|xs|s|m|l|xl)\b/.test(t);
+    }
+    function relacionadas(p) {
+      var U = window.UKYDS, C = window.UKYDS_CAT;
+      var otras = C.productos().filter(function (x) { return x.codigo !== p.codigo && x.estado === "disponible"; });
+      otras.forEach(function (x) { x._pt = ((x.apartado || "") === (p.apartado || "") ? 4 : 0) + (x.capsula === p.capsula ? 2 : 0) + (esAdulto(x) === esAdulto(p) ? 3 : 0); });
+      otras.sort(function (a, b) { return b._pt - a._pt; });
+      otras = otras.slice(0, 4);
+      if (!otras.length) return "";
+      return '<section class="relacionadas" aria-labelledby="rel-titulo"><h2 id="rel-titulo">' + U.t("pieza.relacionadas") + "</h2>" +
+        '<div class="grid-piezas">' + otras.map(C.tarjeta).join("") + "</div></section>";
+    }
+
+    function pintar() {
+      var U = window.UKYDS, C = window.UKYDS_CAT, esc = C.esc;
+      var codigo = new URLSearchParams(location.search).get("codigo");
+      var p = C.producto(codigo);
+      var main = document.getElementById("pieza");
+      // Conserva lo que la clienta ha escrito en «prenda similar» al pasar fotos o cambiar de idioma
+      var prev = document.getElementById("similar"), estadoSim = prev ? {
+        open: prev.open,
+        talla: (document.getElementById("sim-talla") || {}).value || "",
+        libre: (document.getElementById("sim-talla-libre") || {}).value || "",
+        com: (document.getElementById("sim-comentario") || {}).value || ""
+      } : null;
+      if (!p) {
+        main.innerHTML = '<div class="empty"><p>' + U.t("pieza.noEncontrada") + '</p><a class="btn" href="piezas.html">' + U.t("pieza.volver") + "</a></div>";
+        return;
+      }
+      var nombre = U.tx(p.nombre);
+      document.title = nombre + " · UKYDS";
+      var ub = p.apartado ? null : C.ubicar(p.capsula);
+      var fotos = p.fotos || [];
+      if (fotoActual >= fotos.length) fotoActual = 0;
+      portadaFija = p.portada || "";
+
+      var thumbs = fotos.length > 1 ? '<div class="thumbs">' + fotos.map(function (f, i) {
+        if (esVideo(f)) return '<button type="button" class="thumb-video" data-foto="' + i + '" aria-current="' + (i === fotoActual) + '" aria-label="' + esc(nombre) + " · " + esc(U.t("pieza.video")) + '"><img src="' + esc(portada(fotos)) + '" alt=""><span aria-hidden="true">▶</span></button>';
+        return '<button type="button" data-foto="' + i + '" aria-current="' + (i === fotoActual) + '" aria-label="' + esc(nombre) + " " + (i + 1) + '"><img src="' + esc(f) + '" alt=""></button>';
+      }).join("") + "</div>" : "";
+
+      // «Solicitar prenda similar»: en todas las prendas (abierto de entrada si está vendida)
+      function similar(p, nombre) {
+        var SI = window.UKYDS_SIMILARES, tipo = C.tipo(p), vendida = p.estado === "vendida";
+        var campoTalla = tipo === "bebe"
+          ? '<div class="field"><label for="sim-talla">' + U.t("sim.talla") + '</label><select id="sim-talla" required><option value="">' + U.t("punto.elige") + "</option>" +
+              SI.TALLAS.map(function (t) { return '<option value="' + t.id + '">' + esc(U.idioma() === "en" ? t.en : t.es) + "</option>"; }).join("") + "</select></div>"
+          : tipo === "mujer"
+            ? '<div class="field"><label for="sim-talla-libre"><span>' + U.t("sim.tallaMujer") + '</span> <span class="opt">' + U.t("form.opcional") + '</span></label><input id="sim-talla-libre" maxlength="60"></div>'
+            : "";
+        return '<details class="similar" id="similar"' + (vendida ? " open" : "") + ">" +
+          '<summary class="similar-titulo">' + U.t("sim.titulo") + "</summary>" +
+          '<div class="similar-cuerpo">' +
+            "<p>" + U.t(vendida ? "sim.textoVendida" : "sim.texto") + "</p>" +
+            '<p class="aviso-corto">' + U.t("sim.contacto") + "</p>" +
+            '<form id="form-similar" novalidate>' + campoTalla +
+              '<div class="field"><label for="sim-comentario"><span>' + U.t("sim.comentario") + '</span> <span class="opt">' + U.t("form.opcional") + '</span></label>' +
+                '<textarea id="sim-comentario" rows="3" placeholder="' + esc(U.t("sim.comentarioAyuda")) + '"></textarea></div>' +
+              '<div class="actions"><button class="btn" type="submit">' + U.t("sim.anadir") + "</button></div>" +
+            "</form>" +
+          "</div></details>";
+      }
+
+      // Botón principal según disponibilidad
+      var accion;
+      if (C.seleccionable(p)) {
+        var dentro = C.enSeleccion(p.codigo);
+        var uds = C.unidades(p), selCant = "";
+        if (uds > 1) {
+          var opts = ""; for (var n = 1; n <= uds; n++) opts += '<option value="' + n + '"' + (C.cantidad(p.codigo) === n ? " selected" : "") + ">" + n + "</option>";
+          selCant = '<label class="cantidad">' + U.t("sel.cantidad") + ' <select id="cantidad">' + opts + "</select></label>";
+        }
+        var selTono = "";
+        if (C.tonos(p).length) {
+          var tActual = C.tono(p.codigo);
+          selTono = '<div class="opcion pieza-tonos"><span class="etiqueta" id="et-tono">' + U.t("pieza.tono") + '</span><div class="chips" role="group" aria-labelledby="et-tono">' +
+            C.tonos(p).map(function (t, i) { return '<button type="button" class="chip chip-tono' + (t.agotado ? " chip--agotada" : "") + '" data-tono="' + i + '" aria-pressed="' + (!t.agotado && !!tActual && tActual.i === i) + '"' + (t.agotado ? " disabled" : "") + '>' +
+              (t.color ? '<span class="circulo-tono" style="background:' + esc(t.color) + '" aria-hidden="true"></span>' : "") + esc(U.tx(t)) + (t.agotado ? "<small>" + U.t("pieza.tallaAgotada") + "</small>" : "") + "</button>"; }).join("") +
+            '</div><p class="error-tono" id="error-tono" role="alert" hidden>' + U.t("pieza.eligeTono") + "</p></div>";
+        }
+        var selOpc = p.opcionesPunto ? bloqueOpciones(p) : (Array.isArray(p.tallasStock) ? bloqueTallas(p) : "") + (Array.isArray(p.campos) ? bloqueCampos(p) : "");
+        accion = (Array.isArray(p.tallasStock) ? selTono + selOpc : selOpc + selTono) + selCant + '<button class="btn' + (dentro ? " btn--ghost" : "") + '" type="button" id="btn-sel">' + U.t(dentro ? "btn.quitar" : "btn.anadir") + "</button>" +
+          (dentro ? '<a class="link" href="seleccion.html">' + U.t("btn.verSeleccion") + "</a>" : "");
+      } else {
+        accion = '<button class="btn" type="button" disabled>' + U.t(p.estado === "pendiente" ? "btn.pendiente" : p.estado === "vendida" ? "btn.vendida" : "estado." + p.estado) + "</button>";
+      }
+      // Junto al botón principal: lleva al cuestionario de «prenda similar»
+      if (!p.bajoPedido && !p.otraTallaBajoPedido && !p.sinSimilar) accion += '<a class="btn btn--ghost" href="#similar" id="btn-similar">' + U.t("sim.boton") + "</a>";
+
+      // Detalles: solo se muestran los que tienen contenido
+      var det = "";
+      var desc = U.tx(p.descripcion);
+      if (desc) det += "<section><h2>" + U.t("pieza.descripcion") + "</h2><p>" + esc(desc) + "</p></section>";
+      var rel = p.relato ? U.tx(p.relato) : "";
+      if (rel) det += "<section><h2>" + U.t("pieza.relato") + "</h2><p>" + esc(rel) + "</p></section>";
+      if (p.talla) det += "<section><h2>" + U.t("pieza.talla") + "</h2><p>" + esc(U.idioma() === "en" && p.tallaEn ? p.tallaEn : p.talla) + "</p></section>";
+      if (!p.sinMedidas) det += "<section><h2>" + U.t("pieza.medidas") + "</h2>" +
+        ((p.medidas && p.medidas.length)
+          ? '<table class="medidas"><tbody>' + p.medidas.map(function (m) {
+              return "<tr><td>" + esc(U.tx(m.etiqueta)) + "</td><td>" + esc(m.valor) + "</td></tr>";
+            }).join("") + "</tbody></table>"
+          : '<p class="muted">' + U.t("pieza.medidasPendientes") + "</p>") +
+        "</section>";
+      var cons = U.tx(p.conservacion);
+      if (cons) det += "<section><h2>" + U.t("pieza.conservacion") + "</h2><p>" + esc(cons) + "</p></section>";
+      var comp = p.composicion ? U.tx(p.composicion) : "";
+      if (comp) det += "<section><h2>" + U.t("pieza.composicion") + "</h2><p>" + esc(comp) + "</p></section>";
+
+      main.innerHTML =
+        '<p class="breadcrumb">' + (p.apartado === "disfraces" ? "" : '<a href="piezas.html">' + U.t("piezas.titulo") + "</a>") +
+          (p.apartado ? (p.apartado === "disfraces" ? "" : " · ") + '<a href="' + esc(p.apartado) + '.html">' + U.t("apartado." + p.apartado) + "</a>" : "") +
+          (ub ? ' · <a href="capitulo.html?c=' + ub.capitulo.id + '">' + ub.capitulo.numero + ". " + esc(ub.capitulo.titulo) + "</a>" +
+                ' · <a href="capitulo.html?c=' + ub.capitulo.id + "#capsula-" + ub.capsula.codigo + '">' + ub.capsula.codigo + " " + esc(ub.capsula.titulo) + "</a>" : "") +
+        "</p>" +
+        (p.ejemplo ? '<div class="aviso aviso--borrador"><p>' + U.t("pieza.ejemploAviso") + "</p></div>" : "") +
+        '<div class="pieza">' +
+          '<div class="gallery">' +
+            '<figure class="print main' + (fotos.length > 1 ? " carrusel" : "") + (p.fotoEntera ? " entera" : "") + '">' +
+              (fotos[fotoActual] ? medio(fotos, fotoActual, nombre + " · " + (fotoActual + 1) + " / " + fotos.length, "foto-principal", esc, false) : "") +
+              (fotos.length > 1
+                ? '<button type="button" class="flecha flecha--ant" data-paso="-1" aria-label="' + esc(U.t("pieza.fotoAnterior")) + '">‹</button>' +
+                  '<button type="button" class="flecha flecha--sig" data-paso="1" aria-label="' + esc(U.t("pieza.fotoSiguiente")) + '">›</button>' +
+                  '<span class="contador-fotos" aria-live="polite">' + (fotoActual + 1) + " / " + fotos.length + "</span>"
+                : "") +
+            "</figure>" +
+            (fotos.length > 1 ? '<p class="pista-deslizar">' + U.t("pieza.deslizar") + "</p>" : "") +
+            thumbs +
+          "</div>" +
+          '<div class="pieza-info">' +
+            '<p class="card-code">' + U.t("pieza.codigo") + " " + esc(p.codigo) +
+              (ub ? " · " + U.t("pieza.capitulo") + " " + ub.capitulo.numero + " " + esc(ub.capitulo.titulo) +
+                   " · " + U.t("pieza.capsula") + " " + ub.capsula.codigo + " " + esc(ub.capsula.titulo) : "") + "</p>" +
+            "<h1>" + esc(nombre) + "</h1>" +
+            C.etiquetaEstado(p) +
+            '<p class="price">' + C.precioProducto(p) + "</p>" +
+            (C.seleccionable(p) && !Array.isArray(p.tallasStock) ? '<p class="unidades-disp">' + (p.bajoPedido ? U.t("pieza.bajoPedido") : C.tonos(p).length ? U.t("pieza.variosTonos").replace("{n}", C.tonos(p).filter(function (t) { return !t.agotado; }).length) : C.unidades(p) > 1 ? (p.vendidas ? U.t(p.vendidas == 1 ? "pieza.vendida" : "pieza.vendidas").replace("{n}", p.vendidas) : "") + U.t("pieza.quedan").replace("{n}", C.unidades(p)) + (p.noRepone ? " " + U.t("pieza.noRepone") : "") : U.t("pieza.unica")) + "</p>" : "") +
+            '<p class="note">' + U.t("pieza.nota") + "</p>" +
+            '<div class="actions">' + accion + "</div>" +
+            (/jesusito/i.test((p.nombre && p.nombre.es) || "") ? '<p class="jbp-enlace"><a class="link" href="jesusito-bajo-pedido.html">' + U.t("pieza.jesusitoBP") + " →</a></p>" : "") +
+            '<p class="pieza-contacto">' +
+              '<a class="btn btn--ghost btn--whatsapp" target="_blank" rel="noopener" href="' + esc(U.whatsapp(U.t("pieza.waTexto").replace("{codigo}", p.codigo).replace("{nombre}", nombre).replace("{url}", U.enlacePrenda(p.codigo)))) + '">' +
+                '<span aria-hidden="true">✆</span> ' + U.t("pieza.preguntaWhatsapp") + "</a>" +
+              '<button type="button" class="link btn-compartir" id="btn-compartir">' + U.t("pieza.compartir") + "</button>" +
+            "</p>" +
+            (p.bajoPedido || p.otraTallaBajoPedido || p.sinSimilar ? "" : similar(p, nombre)) +
+            '<div class="detalles">' + det + "</div>" +
+          "</div>" +
+        "</div>" +
+        relacionadas(p);
+
+      var b = document.getElementById("btn-sel");
+      var sc = document.getElementById("cantidad");
+      if (sc) sc.addEventListener("change", function () { C.ponerCantidad(p.codigo, sc.value); pintar(); });
+      document.querySelectorAll("[data-op-talla]").forEach(function (b) { b.addEventListener("click", function () { C.ponerOpciones(p.codigo, { talla: Number(b.dataset.opTalla) }); pintar(); }); });
+      document.querySelectorAll("[data-op-material]").forEach(function (b) {
+        b.addEventListener("click", function () { var o = C.opciones(p.codigo); C.ponerOpciones(p.codigo, o.material === b.dataset.opMaterial ? {} : { material: b.dataset.opMaterial, color: null }); pintar(); });
+      });
+      document.querySelectorAll("[data-op-color]").forEach(function (b) { b.addEventListener("click", function () { C.ponerOpciones(p.codigo, { color: b.dataset.opColor }); pintar(); }); });
+      document.querySelectorAll("[data-campo-id]").forEach(function (inp) {
+        inp.addEventListener("input", function () { var o = {}; o[inp.dataset.campoId] = inp.value.trim(); C.ponerOpciones(p.codigo, o); var eo = document.getElementById("error-opciones"); if (eo && inp.value.trim()) eo.hidden = true; });
+      });
+      document.querySelectorAll("[data-talla-stock]").forEach(function (bt) {
+        bt.addEventListener("click", function () { var v = bt.dataset.tallaStock; C.ponerOpciones(p.codigo, { tallaSel: v === "otra" ? "otra" : Number(v) });
+          var ent = v === "otra" ? null : p.tallasStock[Number(v)]; if (ent && ent.tono != null) C.ponerTono(p.codigo, ent.tono); pintar(); var ot = document.getElementById("otra-talla"); if (ot) ot.focus(); });
+      });
+      var otI = document.getElementById("otra-talla");
+      if (otI) otI.addEventListener("input", function () { C.ponerOpciones(p.codigo, { otraTalla: otI.value.trim() }); var eo = document.getElementById("error-opciones"); if (eo && otI.value.trim()) eo.hidden = true; });
+      var ci = document.getElementById("op-cinta");
+      if (ci) ci.addEventListener("input", function () { C.ponerOpciones(p.codigo, { cinta: ci.value.trim() }); });
+      document.querySelectorAll("[data-tono]").forEach(function (t) {
+        t.addEventListener("click", function () {
+          C.ponerTono(p.codigo, t.dataset.tono);
+          if (Array.isArray(p.tallasStock)) { var os = C.opciones(p.codigo).tallaSel; var es2 = os !== "otra" && os != null && os !== "" ? p.tallasStock[Number(os)] : null; if (es2 && es2.tono != null && String(es2.tono) !== String(t.dataset.tono)) C.ponerOpciones(p.codigo, { tallaSel: "" }); }
+          var tt = C.tonos(p)[Number(t.dataset.tono)];
+          if (tt && typeof tt.foto === "number") fotoActual = tt.foto;   // muestra la foto de ese tono, si la hay
+          pintar();
+        });
+      });
+      if (b) b.addEventListener("click", function () {
+        var anadir = !C.enSeleccion(p.codigo);
+        if (anadir && !C.opcionesCompletas(p)) { var eo = document.getElementById("error-opciones"); if (eo) { eo.hidden = false; eo.scrollIntoView({ behavior: "smooth", block: "center" }); } return; }
+        if (anadir && C.tonos(p).length && !C.tono(p.codigo)) { var et = document.getElementById("error-tono"); if (et) et.hidden = false; return; }
+        if (anadir) C.anadir(p.codigo); else C.quitar(p.codigo);
+        pintar();
+        if (anadir) U.avisoCarrito(nombre);
+      });
+      if (estadoSim) {
+        var ds = document.getElementById("similar"); ds.open = estadoSim.open;
+        if (document.getElementById("sim-talla")) document.getElementById("sim-talla").value = estadoSim.talla;
+        if (document.getElementById("sim-talla-libre")) document.getElementById("sim-talla-libre").value = estadoSim.libre;
+        document.getElementById("sim-comentario").value = estadoSim.com;
+      }
+      var bsim = document.getElementById("btn-similar");
+      if (bsim) bsim.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        var d = document.getElementById("similar"); d.open = true;
+        d.scrollIntoView({ behavior: "smooth", block: "start" });
+        var primero = document.getElementById("sim-talla") || document.getElementById("sim-talla-libre") || document.getElementById("sim-comentario");
+        setTimeout(function () { try { primero.focus({ preventScroll: true }); } catch (e) {} }, 400);
+      });
+      var fs = document.getElementById("form-similar");
+      if (fs) fs.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var st = document.getElementById("sim-talla"), sl = document.getElementById("sim-talla-libre"), sc2 = document.getElementById("sim-comentario");
+        if (st && !st.value) {
+          st.setAttribute("aria-invalid", "true");
+          var f = st.closest(".field"), e = f.querySelector(".error");
+          if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+          e.textContent = U.t("sim.faltaTalla"); st.focus(); return;
+        }
+        window.UKYDS_SIMILARES.anadir({ codigo: p.codigo, talla: st ? st.value : "", tallaLibre: sl ? sl.value.trim() : "", comentario: sc2.value.trim() });
+        U.avisoCarrito(U.t("sim.enCarrito") + " · " + nombre);
+        fs.reset();
+        if (st) { st.removeAttribute("aria-invalid"); var e2 = st.closest(".field").querySelector(".error"); if (e2) e2.remove(); }
+      });
+      var bc = document.getElementById("btn-compartir");
+      if (bc) bc.addEventListener("click", function () {
+        var url = U.enlacePrenda(p.codigo);
+        if (navigator.share) { navigator.share({ title: nombre + " · UKYDS", url: url }).catch(function () {}); return; }
+        var hecho = function () { U.avisoFlotante("<span>" + U.t("pieza.enlaceCopiado") + "</span>"); };
+        if (navigator.clipboard) navigator.clipboard.writeText(url).then(hecho, function () { prompt("", url); });
+        else prompt("", url);
+      });
+      main.querySelectorAll(".relacionadas img").forEach(function (img) {
+        var marcar = function () { var r = img.naturalWidth / img.naturalHeight; if (r > 1.05) img.classList.add("apaisada"); };
+        if (img.complete && img.naturalWidth) marcar(); else img.addEventListener("load", marcar);
+      });
+      main.querySelectorAll("[data-foto]").forEach(function (t) {
+        t.addEventListener("click", function () { fotoActual = Number(t.dataset.foto); pintar(); });
+      });
+      // Pasar las fotos de una en una: flechas, deslizar con el dedo y teclado
+      main.querySelectorAll("[data-paso]").forEach(function (bt) {
+        bt.addEventListener("click", function () { pasarFoto(Number(bt.dataset.paso)); });
+      });
+      var fig = main.querySelector(".print.main");
+      if (fig && fotos.length > 1) {
+        var x0 = null;
+        fig.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        fig.addEventListener("touchend", function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) pasarFoto(dx < 0 ? 1 : -1);
+        });
+      }
+      var fp = document.getElementById("foto-principal");
+      if (fp && fp.tagName === "IMG") fp.addEventListener("click", function () { abrirVisor(); });
+      totalFotos = fotos.length; fotosActuales = fotos; nombreActual = nombre;
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faldones con punto · UKYDS</title>
+  <meta name="description" content="Faldones con punto confeccionados completamente a mano: faldones en stock o diseña el tuyo con patucos, capota, cubrepañal o jersey a juego.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Faldones con punto · UKYDS">
+  <meta property="og:description" content="Faldones con punto confeccionados completamente a mano: faldones en stock o diseña el tuyo con patucos, capota, cubrepañal o jersey a juego.">
+  <meta property="og:url" content="https://ukyds.pages.dev/faldones.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="faldones" data-titulo="title.faldones" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 1 · Presentación -->
+    <section class="banda banda--papel">
+      <div class="wrap taller-hero fal-hero">
+        <div>
+          <h1 data-t="fal.titulo"></h1>
+          <p class="lead" data-t="fal.lead"></p>
+          <p data-t="fal.p1"></p>
+          <p data-t="fal.p2"></p>
+          <p data-t="fal.p3"></p>
+          <p class="fal-precio-hero"><span data-t="punto.desde"></span> <span id="precio-hero"></span></p>
+          <nav class="indice-aban indice-fal" aria-label="Faldones con punto">
+            <a href="#en-stock" data-t="fal.enStock"></a>
+            <a href="#disena" data-t="fal.disenaTitulo"></a>
+          </nav>
+        </div>
+        <figure class="print fal-video">
+          <video id="fal-video" autoplay muted loop playsinline preload="metadata" data-t-aria="fal.videoAlt"></video>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2 · EN STOCK -->
+    <section class="banda banda--crema seccion-aban" id="en-stock" aria-labelledby="titulo-stock">
+      <div class="wrap">
+        <header class="seccion-aban-cabecera">
+          <h2 id="titulo-stock" data-t="fal.enStock"></h2>
+          <p class="seccion-aban-precio" id="precio-stock"></p>
+        </header>
+        <p class="fal-intro" data-t="fal.enStockTexto"></p>
+      </div>
+    </section>
+    <section class="banda banda--papel">
+      <div class="wrap">
+        <div class="fal-stock" id="fal-stock"></div>
+        <div class="form-cita-caja aban-form fal-unidad" id="fal-unidad" hidden></div>
+        <p class="aviso-corto" data-t="fal.precioSegunModelo"></p>
+      </div>
+    </section>
+
+    <!-- 3 · DISEÑA EL TUYO -->
+    <section class="banda banda--crema seccion-aban" id="disena" aria-labelledby="titulo-disena">
+      <div class="wrap">
+        <header class="seccion-aban-cabecera">
+          <h2 id="titulo-disena" data-t="fal.disenaTitulo"></h2>
+          <p class="seccion-aban-precio" id="precio-disena"></p>
+        </header>
+        <p class="fal-intro" data-t="fal.disenaTexto"></p>
+      </div>
+    </section>
+    <section class="banda banda--papel">
+      <div class="wrap">
+        <div class="aban-grid">
+          <div class="aban-intro">
+            <h2 data-t="fal.disenaTitulo"></h2>
+            <p class="price" id="precio-disena2"></p>
+            <p data-t="fal.precioDiseno"></p>
+            <div class="aviso-ficha"><h2 data-t="fal.tejidoTitulo"></h2><p data-t="fal.tejidoAntiguo"></p></div>
+            <p class="aviso-corto" data-t="fal.bajoPedido"></p>
+          </div>
+          <div class="form-cita-caja aban-form" id="fal-diseno"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/punto.js"></script>
+  <script src="data/faldones.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/punto.js"></script>
+  <script src="js/faldones.js"></script>
+  <script>
+  (function () {
+    var F = window.UKYDS_FALDONES;
+    // Elección en «Diseña el tuyo» (se conserva al cambiar de idioma)
+    var eleccion = { prendas: {}, talla: null, material: null, color: null };
+    var mensaje = "";
+    // Encargo de la unidad que queda de un faldón en stock (talla fija; material y color a elegir)
+    var unidad = { id: null, material: null, color: null }, mensajeUnidad = "";
+
+    function pintarStock() {
+      var U = window.UKYDS, FA = window.UKYDS_FALDONES_API, esc = FA.esc;
+      document.getElementById("fal-stock").innerHTML = FA.stockVisibles().map(function (s, i) {
+        var dentro = FA.enCarrito(s.id), vendido = s.estado === "vendido";
+        var abre = !vendido && s.vendidas && !dentro;
+        return '<article class="fal-card' + (abre ? " fal-card--elegir" : "") + '"' + (abre ? ' data-abrir="' + esc(s.id) + '"' : "") + ">" +
+          '<figure class="print">' + (s.video
+            ? '<video src="' + esc(s.video) + '" poster="' + esc(s.foto) + '" autoplay muted loop playsinline preload="metadata" aria-label="' + esc(U.tx(s.nombre)) + '"></video>'
+            : '<img src="' + esc(s.foto) + '" alt="' + esc(U.tx(s.nombre)) + '" loading="lazy">') + "</figure>" +
+          (s.numeroVideo ? '<p class="card-code">' + U.t("fal.numero").replace("{n}", s.numeroVideo) + "</p>" : (s.talla ? '<p class="card-code">' + U.t("punto.talla") + " " + esc(U.tx(s.talla)) + "</p>" : "")) +
+          "<h3>" + esc(U.tx(s.nombre)) + "</h3>" +
+          '<p class="muted">' + (s.color ? esc(U.tx(s.color)) + " · " : "") + esc(U.tx(s.material)) + "</p>" +
+          (s.nota ? '<p class="fal-nota">' + esc(U.tx(s.nota)) + "</p>" : "") +
+          (vendido ? '<p class="fal-vendido">' + U.t("fal.vendido") + "</p>" : '<p class="price">' + esc(FA.precioTexto({ tipo: "stock", id: s.id })) + "</p>") +
+          (vendido ? '<a class="btn btn--ghost" href="#disena">' + U.t("fal.parecido") + "</a>"
+            : '<button class="btn' + (dentro ? " btn--ghost" : "") + '" type="button" data-stock="' + esc(s.id) + '">' + U.t(dentro ? "btn.quitar" : (s.vendidas ? "fal.encargarUnidad" : "fal.anadir")) + "</button>" +
+              (dentro ? ' <a class="link" href="seleccion.html">' + U.t("btn.verSeleccion") + "</a>" : "")) +
+        "</article>";
+      }).join("");
+      document.querySelectorAll("[data-abrir]").forEach(function (c) {
+        c.addEventListener("click", function (ev) {
+          if (ev.target.closest("button, a")) return;
+          var b = c.querySelector("[data-stock]"); if (b) b.click();
+        });
+      });
+      document.querySelectorAll("[data-stock]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var id = b.dataset.stock;
+          var st = FA.stock(id);
+          if (FA.enCarrito(id)) FA.quitarStock(id);
+          else if (st && st.vendidas) {           // hay que elegir material y color
+            unidad = { id: id, material: null, color: null }; mensajeUnidad = "";
+            pintarUnidad();
+            var caja = document.getElementById("fal-unidad"); caja.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+          else { FA.anadir({ tipo: "stock", id: id }); U.avisoCarrito(FA.nombre({ tipo: "stock", id: id }, false)); }
+          pintarStock();
+        });
+      });
+    }
+
+    // Bloque de colores de un material (igual que en Punto hecho a mano)
+    function bloqueColores(material, elegido) {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, esc = A.esc;
+      if (!material) return '<p class="muted" style="margin:0">' + U.t("punto.eligeMaterialPrimero") + "</p>";
+      var mt = A.material(material);
+      var botones = A.colores(material).map(function (c) {
+        var agot = c.estado === "agotado";
+        return '<button type="button" class="color-btn" data-color="' + esc(c.numero) + '" aria-pressed="' + (elegido === c.numero) + '"' +
+          (agot ? " disabled" : "") + ' aria-label="' + esc(A.nombreColor(c)) + (agot ? " · " + U.t("punto.agotado") : "") + '">' +
+          A.muestra(c) + "<span>" + esc(c.numero) + "</span></button>";
+      }).join("");
+      botones += '<button type="button" class="color-btn color-btn--aconsejar" data-color="aconsejar" aria-pressed="' + (elegido === "aconsejar") + '">' + U.t("punto.aconsejar") + "</button>";
+      var txt = "";
+      if (elegido === "aconsejar") txt = '<p class="color-elegido"><em>' + U.t("punto.aconsejar") + "</em></p>";
+      else if (elegido) { var c = A.color(material, elegido); if (c) txt = '<p class="color-elegido">' + A.muestra(c, true) + "<span>" + U.t("punto.colorElegido") + ": " + esc(A.nombreColor(c)) + "</span></p>"; }
+      var porVerificar = A.colores(material).some(function (c) { return c.estado === "por-verificar"; });
+      return '<div class="colores" role="group" aria-label="' + U.t("punto.color") + '">' + botones + "</div>" + txt +
+        (porVerificar ? '<p class="nota-color">' + U.t("punto.colorPorVerificar") + "</p>" : "") +
+        (mt && mt.referencia ? '<p class="nota-color"><a class="link" target="_blank" rel="noopener" href="' + esc(mt.referencia) + '">' + U.t("punto.verCarta") + "</a></p>" : "");
+    }
+
+    function pintarUnidad() {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, FA = window.UKYDS_FALDONES_API, esc = FA.esc;
+      var caja = document.getElementById("fal-unidad"), s = unidad.id ? FA.stock(unidad.id) : null;
+      if (!s || FA.enCarrito(s.id)) { caja.hidden = true; caja.innerHTML = ""; return; }
+      var mats = A.materiales().map(function (mt) {
+        return '<button type="button" class="chip" data-material="' + mt.id + '" aria-pressed="' + (unidad.material === mt.id) + '">' +
+          esc(U.tx(mt.nombre)) + "<small>" + esc(U.tx(mt.composicion)) + "</small></button>";
+      }).join("");
+      caja.hidden = false;
+      caja.innerHTML =
+        "<h3>" + U.t("fal.encargarTitulo").replace("{n}", esc(U.tx(s.nombre))) + "</h3>" +
+        '<p class="aviso-corto fal-nota-punto">' + esc(U.tx(s.nota || "")) + "</p>" +
+        '<div class="opciones">' +
+          '<div class="opcion"><span class="etiqueta">' + U.t("fal.paso2") + '</span><div class="chips"><button type="button" class="chip" aria-pressed="true" disabled>' + esc(U.tx(s.talla)) + "</button></div></div>" +
+          '<div class="opcion"><span class="etiqueta" id="fu-et-mat">' + U.t("fal.paso3") + '</span><div class="chips" role="group" aria-labelledby="fu-et-mat">' + mats + "</div></div>" +
+          '<div class="opcion"><span class="etiqueta">' + U.t("fal.paso4") + "</span>" + bloqueColores(unidad.material, unidad.color) + "</div>" +
+        "</div>" +
+        '<div class="actions" style="margin-top:1.5rem;margin-bottom:0"><button class="btn" type="button" id="fu-anadir">' + U.t("fal.anadir") + '</button> <button class="link" type="button" id="fu-cancelar">' + U.t("fal.cancelar") + "</button></div>" +
+        '<div class="ficha-mensaje" aria-live="polite">' + mensajeUnidad + "</div>";
+      caja.querySelectorAll("[data-material]").forEach(function (b) {
+        b.addEventListener("click", function () { if (unidad.material !== b.dataset.material) unidad.color = null; unidad.material = b.dataset.material; mensajeUnidad = ""; pintarUnidad(); });
+      });
+      caja.querySelectorAll("[data-color]").forEach(function (b) { b.addEventListener("click", function () { unidad.color = b.dataset.color; mensajeUnidad = ""; pintarUnidad(); }); });
+      document.getElementById("fu-cancelar").addEventListener("click", function () { unidad = { id: null, material: null, color: null }; pintarUnidad(); });
+      document.getElementById("fu-anadir").addEventListener("click", function () {
+        if (!unidad.material || !unidad.color) { mensajeUnidad = '<p class="field error">' + U.t("fal.faltaColor") + "</p>"; pintarUnidad(); return; }
+        var linea = { tipo: "stock", id: s.id, material: unidad.material, color: unidad.color };
+        FA.anadir(linea); U.avisoCarrito(FA.nombre(linea, false));
+        unidad = { id: null, material: null, color: null };
+        pintarUnidad(); pintarStock();
+      });
+    }
+
+    function pintarDiseno() {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, FA = window.UKYDS_FALDONES_API, esc = FA.esc;
+      // 1 · Prendas de punto a juego: Sí / No (y el tipo cuando lo hay)
+      var prendas = (F.prendas || []).map(function (p) {
+        var v = eleccion.prendas[p.id];
+        var si = !!v;
+        var html = '<fieldset class="pregunta"><legend>' + U.t("fal.q." + p.id) + "</legend>" +
+          '<label><input type="radio" name="fp-' + p.id + '" value="no"' + (!si ? " checked" : "") + "> " + U.t("aban.no") + "</label>" +
+          '<label><input type="radio" name="fp-' + p.id + '" value="si"' + (si ? " checked" : "") + "> " + U.t("aban.si") + "</label>";
+        if (si && p.opciones) {
+          html += '<div class="fal-subopciones" role="group" aria-label="' + esc(U.t("fal.o." + p.id)) + '"><span class="etiqueta">' + U.t("fal.o." + p.id) + "</span>" +
+            '<div class="chips">' + p.opciones.map(function (o) {
+              return '<button type="button" class="chip" data-prenda="' + p.id + '" data-opcion="' + o.id + '" aria-pressed="' + (v === o.id) + '">' + esc(U.tx(o.nombre)) + "</button>";
+            }).join("") + "</div></div>";
+        }
+        return html + "</fieldset>";
+      }).join("");
+
+      // 2-4 · Talla, material y color (igual que en Punto hecho a mano)
+      var tallas = A.tallas().map(function (t, i) {
+        return '<button type="button" class="chip" data-talla="' + i + '" aria-pressed="' + (eleccion.talla === i) + '">' + esc(U.tx(t)) + "</button>";
+      }).join("");
+      var mats = A.materiales().map(function (mt) {
+        return '<button type="button" class="chip" data-material="' + mt.id + '" aria-pressed="' + (eleccion.material === mt.id) + '">' +
+          esc(U.tx(mt.nombre)) + "<small>" + esc(U.tx(mt.composicion)) + "</small></button>";
+      }).join("");
+      var bloqueColor;
+      if (!eleccion.material) bloqueColor = '<p class="muted" style="margin:0">' + U.t("punto.eligeMaterialPrimero") + "</p>";
+      else {
+        var mt = A.material(eleccion.material);
+        var botones = A.colores(eleccion.material).map(function (c) {
+          var agot = c.estado === "agotado";
+          return '<button type="button" class="color-btn" data-color="' + esc(c.numero) + '" aria-pressed="' + (eleccion.color === c.numero) + '"' +
+            (agot ? " disabled" : "") + ' aria-label="' + esc(A.nombreColor(c)) + (agot ? " · " + U.t("punto.agotado") : "") + '">' +
+            A.muestra(c) + "<span>" + esc(c.numero) + "</span></button>";
+        }).join("");
+        botones += '<button type="button" class="color-btn color-btn--aconsejar" data-color="aconsejar" aria-pressed="' + (eleccion.color === "aconsejar") + '">' + U.t("punto.aconsejar") + "</button>";
+        var elegido = "";
+        if (eleccion.color === "aconsejar") elegido = '<p class="color-elegido"><em>' + U.t("punto.aconsejar") + "</em></p>";
+        else if (eleccion.color) { var c = A.color(eleccion.material, eleccion.color); if (c) elegido = '<p class="color-elegido">' + A.muestra(c, true) + "<span>" + U.t("punto.colorElegido") + ": " + esc(A.nombreColor(c)) + "</span></p>"; }
+        var porVerificar = A.colores(eleccion.material).some(function (c) { return c.estado === "por-verificar"; });
+        bloqueColor = '<div class="colores" role="group" aria-label="' + U.t("punto.color") + '">' + botones + "</div>" + elegido +
+          (porVerificar ? '<p class="nota-color">' + U.t("punto.colorPorVerificar") + "</p>" : "") +
+          (mt.referencia ? '<p class="nota-color"><a class="link" target="_blank" rel="noopener" href="' + esc(mt.referencia) + '">' + U.t("punto.verCarta") + "</a></p>" : "");
+      }
+
+      var cont = document.getElementById("fal-diseno");
+      cont.innerHTML =
+        "<h3>" + U.t("fal.paso1") + "</h3>" + '<p class="aviso-corto fal-nota-punto">' + U.t("fal.paso1Nota") + "</p>" + prendas +
+        '<div class="opciones">' +
+          '<div class="opcion"><span class="etiqueta" id="fal-et-talla">' + U.t("fal.paso2") + '</span><div class="chips" role="group" aria-labelledby="fal-et-talla">' + tallas + "</div></div>" +
+          '<div class="opcion"><span class="etiqueta" id="fal-et-mat">' + U.t("fal.paso3") + '</span><div class="chips" role="group" aria-labelledby="fal-et-mat">' + mats + "</div></div>" +
+          '<div class="opcion"><span class="etiqueta">' + U.t("fal.paso4") + "</span>" + bloqueColor + "</div>" +
+        "</div>" +
+        '<div class="actions" style="margin-top:1.5rem;margin-bottom:0"><button class="btn" type="button" id="fal-anadir">' + U.t("fal.anadirDiseno") + "</button></div>" +
+        '<p class="aviso-corto">' + U.t("aban.alCarrito") + "</p>" +
+        '<div class="ficha-mensaje" id="fal-mensaje" aria-live="polite">' + mensaje + "</div>";
+
+      cont.querySelectorAll('input[type="radio"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          var pid = r.name.slice(3), p = window.UKYDS_FALDONES_API.prenda(pid);
+          if (r.value === "no") delete eleccion.prendas[pid];
+          else eleccion.prendas[pid] = p && p.opciones ? "" : true; // con opciones: falta elegir el tipo
+          if (r.value === "si" && p && p.opciones) eleccion.prendas[pid] = eleccion.prendas[pid] || "elegir";
+          mensaje = ""; pintarDiseno();
+        });
+      });
+      cont.querySelectorAll("[data-opcion]").forEach(function (b) {
+        b.addEventListener("click", function () { eleccion.prendas[b.dataset.prenda] = b.dataset.opcion; mensaje = ""; pintarDiseno(); });
+      });
+      cont.querySelectorAll("[data-talla]").forEach(function (b) { b.addEventListener("click", function () { eleccion.talla = Number(b.dataset.talla); mensaje = ""; pintarDiseno(); }); });
+      cont.querySelectorAll("[data-material]").forEach(function (b) {
+        b.addEventListener("click", function () { if (eleccion.material !== b.dataset.material) eleccion.color = null; eleccion.material = b.dataset.material; mensaje = ""; pintarDiseno(); });
+      });
+      cont.querySelectorAll("[data-color]").forEach(function (b) { b.addEventListener("click", function () { eleccion.color = b.dataset.color; mensaje = ""; pintarDiseno(); }); });
+      document.getElementById("fal-anadir").addEventListener("click", function () {
+        var faltaTipo = Object.keys(eleccion.prendas).some(function (k) { return eleccion.prendas[k] === "elegir"; });
+        if (faltaTipo) mensaje = '<p class="field error">' + U.t("fal.faltaTipo") + "</p>";
+        else if (eleccion.talla === null || !eleccion.material || !eleccion.color) mensaje = '<p class="field error">' + U.t("punto.faltaOpcion") + "</p>";
+        else {
+          var linea = { tipo: "diseno", prendas: Object.assign({}, eleccion.prendas), talla: eleccion.talla, material: eleccion.material, color: eleccion.color };
+          window.UKYDS_FALDONES_API.anadir(linea);
+          U.avisoCarrito(window.UKYDS_FALDONES_API.nombre(linea, false));
+          eleccion = { prendas: {}, talla: null, material: null, color: null };
+          mensaje = '<div class="aviso aviso--ok"><p>' + U.t("fal.anadido") + '</p><p class="actions" style="margin:0.8rem 0 0"><a class="btn" href="seleccion.html">' + U.t("punto.revisar") + "</a></p></div>";
+        }
+        pintarDiseno();
+        var el = document.getElementById("fal-mensaje"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+
+    function pintar() {
+      var U = window.UKYDS, FA = window.UKYDS_FALDONES_API;
+      var v = document.getElementById("fal-video");
+      if (!v.getAttribute("src")) { v.setAttribute("poster", F.portadaVideo); v.setAttribute("src", F.video); }
+      v.setAttribute("aria-label", U.t("fal.videoAlt"));
+      var desde = FA.eur(F.precioDesde);
+      document.getElementById("precio-hero").textContent = desde;
+      var quedan = FA.stockVisibles().some(function (s) { return s.estado !== "vendido"; });
+      document.getElementById("precio-stock").textContent = quedan ? U.t("punto.desde") + " " + desde : U.t("fal.vendidos");
+      document.getElementById("precio-disena").textContent = U.t("punto.desde") + " " + desde;
+      document.getElementById("precio-disena2").textContent = U.t("punto.desde") + " " + desde;
+      pintarStock(); pintarUnidad(); pintarDiseno();
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+    document.addEventListener("ukyds:faldones", pintarStock);
+  })();
+  </script>
+</body>
+</html>

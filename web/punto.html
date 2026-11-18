@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punto hecho a mano · UKYDS</title>
+  <meta name="description" content="Conjuntos y piezas de bebé tejidos a mano bajo pedido, en lana DROPS Baby Merino o algodón DROPS Safran.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Punto hecho a mano · UKYDS">
+  <meta property="og:description" content="Conjuntos y piezas de bebé tejidos a mano bajo pedido, en lana DROPS Baby Merino o algodón DROPS Safran.">
+  <meta property="og:url" content="https://ukyds.pages.dev/punto.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="punto" data-titulo="title.punto">
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1 data-t="nav.punto"></h1>
+      <p class="lead" data-solo="es">Conjuntos de bebé y piezas sueltas, tejidos a mano por encargo. Tú eliges la talla, el material y el color, y el diseño lo terminamos juntas.</p>
+      <p class="lead" data-solo="en">Baby sets and individual pieces, hand-knitted to order. You choose the size, material and colour, and we finish the design together.</p>
+    </header>
+
+    <nav class="indice-seccion" aria-label="En esta página">
+      <a href="#conjuntos-titulo" data-t="punto.verConjuntos"></a>
+      <a href="#piezas-titulo" data-t="punto.verPiezas"></a>
+      <a href="seleccion.html" data-t="nav.seleccion"></a>
+    </nav>
+
+    <section class="punto-intro">
+      <div class="prose">
+        <div data-solo="es">
+          <p>Cada prenda se teje desde cero cuando la encargas. Elige abajo el conjunto o las piezas, con su talla, material y color, y envíame tu solicitud.</p>
+          <p>Después cerramos juntas el diseño por Instagram o WhatsApp. Puedes:</p>
+          <ul>
+            <li>enviarme la foto de una prenda que te guste,</li>
+            <li>pedirme que te enseñe los diseños que ofrecemos,</li>
+            <li>o contarme los detalles que quieres en cada pieza.</li>
+          </ul>
+        </div>
+        <div data-solo="en">
+          <p>Every garment is knitted from scratch when you order it. Choose a set or pieces below, with their size, material and colour, and send me your request.</p>
+          <p>Then we finish the design together on Instagram or WhatsApp. You can:</p>
+          <ul>
+            <li>send me a photo of a garment you love,</li>
+            <li>ask me to show you the designs we offer,</li>
+            <li>or tell me the details you'd like in each piece.</li>
+          </ul>
+        </div>
+        <div class="contacto-botones" id="contacto"></div>
+      </div>
+      <figure class="print"><img src="img/home-03-nina-entre-verde.webp" data-t-alt="nav.punto" alt="" loading="lazy"></figure>
+    </section>
+
+    <aside class="nota-fotos" aria-labelledby="nota-fotos-titulo">
+      <h2 id="nota-fotos-titulo" data-t="punto.notaFotosTitulo"></h2>
+      <p data-t="punto.notaFotos"></p>
+    </aside>
+
+    <div class="seccion-titulo">
+      <h2 id="conjuntos-titulo" data-t="punto.verConjuntos"></h2>
+      <p data-t="punto.avisoCorto"></p>
+    </div>
+    <div class="modelos" id="conjuntos"></div>
+
+    <div class="seccion-titulo">
+      <h2 id="piezas-titulo" data-t="punto.verPiezas"></h2>
+    </div>
+    <div class="modelos" id="piezas"></div>
+
+    <section class="statement">
+      <h2 data-t="punto.tuSolicitud"></h2>
+      <p id="resumen-solicitud"></p>
+      <p><a class="btn" href="seleccion.html" data-t="punto.revisar"></a></p>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/punto.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/punto.js"></script>
+  <script>
+    function tarjeta(m, tipo) {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, esc = A.esc;
+      return '<article class="modelo' + (tipo === "pieza" ? " modelo--pieza" : "") + '">' +
+        // Foto del modelo si existe (data/punto.js o img/punto/<id>.jpg); si no, la tarjeta va sin foto
+        '<figure class="print foto-tarjeta"><span class="foto-pendiente" aria-hidden="true"><span class="fp-texto">' + esc(U.t("punto.fotoProximamente")) + "</span></span>" +
+          '<img src="' + esc((m.fotos && m.fotos[0]) || ("img/punto/" + m.id + ".webp")) + '" alt="' + esc(U.tx(m.nombre)) + '" onerror="UKYDS_FOTO_ALT(this)" onload="var r=this.naturalWidth/this.naturalHeight;if(r>1.05)this.classList.add(\'apaisada\');else if(r<0.8)this.classList.add(\'vertical\')"></figure>' +
+        "<h3>" + esc(U.tx(m.nombre)) + "</h3>" +
+        (m.piezas ? '<p class="incluye">' + esc(U.tx(m.piezas)) + "</p>" : "") +
+        '<p class="desc">' + esc(U.tx(m.descripcion)) + "</p>" +
+        '<div class="pie"><span class="price">' + esc(A.precioTexto(m)) + "</span>" +
+          '<a class="link" href="punto-ficha.html?id=' + encodeURIComponent(m.id) + '">' + U.t("punto.consultar") + "</a></div>" +
+      "</article>";
+    }
+    function contacto() {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, html = "";
+      if (A.enlaceInstagram()) html += '<a class="btn btn--ghost" target="_blank" rel="noopener" href="' + A.enlaceInstagram() + '">' + U.t("punto.instagram") + " · @ukyds_</a>";
+      if (A.enlaceWhatsapp()) html += '<a class="btn btn--ghost" target="_blank" rel="noopener" href="' + A.enlaceWhatsapp() + '">' + U.t("punto.whatsapp") + "</a>";
+      document.getElementById("contacto").innerHTML = html;
+    }
+    function pintar() {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API;
+      document.getElementById("conjuntos").innerHTML = A.conjuntos().map(function (m) { return tarjeta(m, "conjunto"); }).join("");
+      document.getElementById("piezas").innerHTML = A.piezas().map(function (m) { return tarjeta(m, "pieza"); }).join("");
+      var n = A.lineas().length;
+      document.getElementById("resumen-solicitud").textContent = n
+        ? n + " " + U.t(n === 1 ? "punto.nPieza" : "punto.nPiezas")
+        : U.t("punto.solicitudVacia");
+      contacto();
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

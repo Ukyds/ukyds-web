@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story Continues · UKYDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="The Story Continues · UKYDS">
+  <meta property="og:description" content="UKYDS · Ropa infantil antigua y vintage, punto hecho a mano, alquiler, novias y abanicos. Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/capitulo.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="story">
+  <div id="site-header"></div>
+  <main class="wrap" id="capitulo"></main>
+  <section class="showroom wrap" data-showroom aria-labelledby="showroom-titulo"></section>
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/capitulos.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script>
+    function pintar() {
+      var U = window.UKYDS, C = window.UKYDS_CAT, esc = C.esc;
+      var id = new URLSearchParams(location.search).get("c");
+      var lista = C.capitulosVisibles();
+      var i = lista.findIndex(function (c) { return c.id === id; });
+      var main = document.getElementById("capitulo");
+      // Capítulo inexistente u oculto: no se muestra nada de su contenido
+      if (i === -1) {
+        document.title = "UKYDS";
+        main.innerHTML = '<div class="empty"><p>' + U.t("cap.noEncontrado") + '</p><a class="btn" href="story.html">The Story Continues</a></div>';
+        return;
+      }
+      var c = lista[i];
+      document.title = "Chapter " + c.numero + " · " + c.titulo + " · UKYDS";
+
+      var relato = (c.relato[U.idioma()] || c.relato.es).map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+
+      var capsulas = c.capsulas.map(function (k) {
+        if (C.capsulaVisible(k, c)) {
+          var piezas = C.piezasDeCapsula(k.codigo);
+          return '<section class="capsule" id="capsula-' + k.codigo + '">' +
+            '<div class="capsule-head"><span class="capsule-code">' + k.codigo + "</span><h2>" + esc(k.titulo) + "</h2>" +
+              '<span class="count-label">' + (piezas.length ? C.plural(piezas.length, "cap.pieza", "cap.piezas") : "") + "</span></div>" +
+            (piezas.length ? '<div class="grid-piezas">' + piezas.map(C.tarjeta).join("") + "</div>" : "") +
+          "</section>";
+        }
+        if (C.capsulaAnunciada(k, c)) {
+          return '<section class="capsule capsule--anunciada">' +
+            '<div class="capsule-head"><span class="capsule-code">' + k.codigo + "</span><h2>" + esc(k.titulo) + "</h2></div>" +
+            '<p class="capsule-anuncio">' + esc(U.tx(k.anuncio) || U.t("cap.anuncio")) + "</p></section>";
+        }
+        return ""; // cápsula oculta: no aparece
+      }).join("");
+
+      var ant = lista[i - 1], sig = lista[i + 1];
+      var nav = '<nav class="chapter-nav" aria-label="Chapters">' +
+        (ant ? '<a class="prev" href="capitulo.html?c=' + ant.id + '"><small>' + U.t("cap.anterior") + '</small><span class="t">' + ant.numero + ". " + esc(ant.titulo) + "</span></a>" : "") +
+        (sig ? '<a class="next" href="capitulo.html?c=' + sig.id + '"><small>' + U.t("cap.siguiente") + '</small><span class="t">' + sig.numero + ". " + esc(sig.titulo) + "</span></a>"
+             : '<a class="next" href="piezas.html"><small>UKYDS</small><span class="t">' + U.t("pieza.volver") + "</span></a>") +
+      "</nav>";
+
+      main.innerHTML =
+        '<header class="page-head">' +
+          '<p class="breadcrumb"><a href="story.html">The Story Continues</a> · ' + U.t("story.capitulo") + " " + c.numero + "</p>" +
+          '<span class="numeral" aria-hidden="true">' + c.numero + "</span>" +
+          "<h1>" + esc(c.titulo) + "</h1>" +
+          '<p class="tagline">' + esc(c.lema) + "</p>" +
+        "</header>" +
+        '<section class="chapter-block" style="margin-top:0">' +
+          '<figure class="print"><img src="' + esc(c.imagen) + '" alt=""></figure>' +
+          '<div class="story relato">' + relato + "</div>" +
+        "</section>" +
+        capsulas + nav;
+
+      if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abanicos y cintas bordados a mano · UKYDS</title>
+  <meta name="description" content="Abanicos y cintas bordados a mano bajo pedido: nuestro abanico personalizable, un diseño creado desde cero o una cinta con la fecha y los nombres de los novios.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Abanicos y cintas bordados a mano · UKYDS">
+  <meta property="og:description" content="Abanicos y cintas bordados a mano bajo pedido: nuestro abanico personalizable, un diseño creado desde cero o una cinta con la fecha y los nombres de los novios.">
+  <meta property="og:url" content="https://ukyds.pages.dev/abanicos.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="abanicos" data-titulo="title.abanicos" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- 1 · Presentación -->
+    <section class="banda banda--papel">
+      <div class="wrap taller-hero">
+        <div>
+          <p class="breadcrumb"><a href="como-comprar.html" data-t="nav.comprar"></a></p>
+          <h1 data-t="aban.titulo"></h1>
+          <p class="lead" data-t="aban.lead"></p>
+        </div>
+        <figure class="print taller-foto aban-foto"><img id="aban-foto" alt="" data-t-alt="aban.titulo"></figure>
+      </div>
+    </section>
+
+    <!-- 2 · ABANICOS: cabecera y pestañas -->
+    <section class="banda banda--crema seccion-aban" id="abanicos" aria-labelledby="titulo-abanicos">
+      <div class="wrap">
+        <header class="seccion-aban-cabecera">
+          <h2 id="titulo-abanicos" data-t="aban.grupoAbanicos"></h2>
+          <p class="seccion-aban-precio" id="precio-grupo-a"></p>
+        </header>
+        <nav class="indice-aban" aria-label="Abanicos">
+          <a href="#nuestro-modelo"><span data-t="aban.aTitulo"></span> <small id="precio-a"></small></a>
+          <a href="#diseno-personalizado"><span data-t="aban.bTitulo"></span> <small id="precio-b"></small></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 3 · ABANICOS: contenido -->
+    <section class="banda banda--papel">
+      <div class="wrap">
+
+        <!-- MODELO A · NUESTRO MODELO -->
+        <div id="nuestro-modelo" class="panel-abanico">
+          <div class="aban-grid">
+            <div class="aban-intro">
+              <h2 class="aban-titulo-panel" data-t="aban.aTitulo"></h2>
+              <div class="aban-fotos" id="fotos-a"></div>
+              <p class="price" id="precio-a2"></p>
+              <p class="nota-precio-tam" id="nota-precio-a"></p>
+              <p class="aban-material" data-t="aban.material"></p>
+              <p data-t="aban.aTexto"></p>
+              <ul class="aban-opciones">
+                <li data-t="aban.optFecha"></li>
+                <li data-t="aban.optNombres"></li>
+                <li data-t="aban.optFrase"></li>
+              </ul>
+              <p class="aviso-corto" data-t="aban.bajoPedido"></p>
+            </div>
+
+            <form id="form-a" class="form-cita-caja aban-form" novalidate>
+              <div class="field campo-fecha-evento">
+                <label for="a-fechaEvento" data-t="aban.fechaEvento"></label>
+                <input type="date" id="a-fechaEvento" name="fechaEvento" required>
+                <span class="ayuda-campo" data-t="aban.fechaEventoAyuda"></span>
+              </div>
+              <h3 data-t="aban.eligeAbanico"></h3>
+              <div class="opciones-abanico" data-opciones></div>
+              <h3 data-t="aban.personaliza" style="margin-top:1.6rem"></h3>
+
+              <fieldset class="pregunta">
+                <legend data-t="aban.qFecha"></legend>
+                <label><input type="radio" name="pFecha" value="no" checked> <span data-t="aban.no"></span></label>
+                <label><input type="radio" name="pFecha" value="si"> <span data-t="aban.si"></span></label>
+                <div data-si="pFecha" hidden><p class="ayuda-campo" data-t="aban.fechaBordada"></p></div>
+              </fieldset>
+
+              <fieldset class="pregunta">
+                <legend data-t="aban.qNombres"></legend>
+                <label><input type="radio" name="pNombres" value="no" checked> <span data-t="aban.no"></span></label>
+                <label><input type="radio" name="pNombres" value="si"> <span data-t="aban.si"></span></label>
+                <div data-si="pNombres" hidden>
+                  <div class="field"><label for="iniciales"><span data-t="aban.iniciales"></span> <span class="opt" data-t="aban.ejIniciales"></span></label>
+                    <input id="iniciales" name="iniciales" maxlength="20"></div>
+                  <div class="field"><label for="nombres"><span data-t="aban.nombres"></span> <span class="opt" data-t="aban.ejNombres"></span></label>
+                    <input id="nombres" name="nombres" maxlength="80"></div>
+                  <span class="ayuda-campo" data-t="aban.unoDeLosDos"></span>
+                </div>
+              </fieldset>
+
+              <fieldset class="pregunta">
+                <legend data-t="aban.qFrase"></legend>
+                <label><input type="radio" name="pFrase" value="no" checked> <span data-t="aban.no"></span></label>
+                <label><input type="radio" name="pFrase" value="si"> <span data-t="aban.si"></span></label>
+                <div class="field" data-si="pFrase" hidden>
+                  <label for="frase" data-t="aban.frase"></label>
+                  <input id="frase" name="frase" maxlength="120">
+                </div>
+              </fieldset>
+
+              <p class="field error" data-error role="alert" hidden></p>
+              <div class="actions"><button class="btn" type="submit" data-t="aban.anadirCarrito"></button></div>
+              <p class="aviso-corto" data-t="aban.alCarrito"></p>
+            </form>
+          </div>
+          <section class="form-pedido" data-resultado hidden aria-live="polite"></section>
+        </div>
+
+        <!-- MODELO B · DISEÑO PERSONALIZADO -->
+        <div id="diseno-personalizado" class="panel-abanico panel-abanico--siguiente">
+          <div class="aban-grid">
+            <div class="aban-intro">
+              <h2 class="aban-titulo-panel" data-t="aban.bTitulo"></h2>
+              <div class="aban-fotos" id="fotos-b"></div>
+              <p class="price" id="precio-b2"></p>
+              <p class="nota-precio-tam" id="nota-precio-b"></p>
+              <p class="aban-material" data-t="aban.material"></p>
+              <p data-t="aban.bTexto"></p>
+              <p data-t="aban.bContacto"></p>
+              <div class="contacto-botones">
+                <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://www.instagram.com/ukyds_/"><span data-t="punto.instagram"></span> · @ukyds_</a>
+                <a class="btn btn--ghost" id="b-tel"></a>
+              </div>
+              <p class="aviso-corto" data-t="aban.bajoPedido"></p>
+            </div>
+
+            <form id="form-b" class="form-cita-caja aban-form" novalidate>
+              <div class="field campo-fecha-evento">
+                <label for="b-fechaEvento" data-t="aban.fechaEvento"></label>
+                <input type="date" id="b-fechaEvento" name="fechaEvento" required>
+                <span class="ayuda-campo" data-t="aban.fechaEventoAyuda"></span>
+              </div>
+              <h3 data-t="aban.eligeAbanico"></h3>
+              <div class="opciones-abanico" data-opciones></div>
+              <h3 data-t="aban.cuentanos" style="margin-top:1.6rem"></h3>
+              <div class="form-grid">
+                <div class="field field--full"><label for="b-idea" data-t="aban.idea"></label>
+                  <span class="ayuda-campo" data-t="aban.ideaAyuda"></span>
+                  <textarea id="b-idea" name="idea" rows="5" required></textarea></div>
+                <fieldset class="field field--full campo-boceto">
+                  <legend><span data-t="aban.bocetoTitulo"></span> <span class="opt" data-t="form.opcional"></span></legend>
+                  <p class="ayuda-campo" data-t="aban.bocetoAyuda"></p>
+                  <div class="field">
+                    <label class="boton-archivo" for="b-boceto"><span data-t="aban.bocetoElegir"></span></label>
+                    <input id="b-boceto" name="boceto" type="file" accept="image/*,application/pdf" class="input-archivo" data-boceto>
+                    <div class="imagen-vista" data-vista-boceto hidden></div>
+                  </div>
+                </fieldset>
+              </div>
+              <p class="field error" data-error role="alert" hidden></p>
+              <div class="actions"><button class="btn" type="submit" data-t="aban.anadirCarrito"></button></div>
+              <p class="aviso-corto" data-t="aban.alCarrito"></p>
+            </form>
+          </div>
+          <section class="form-pedido" data-resultado hidden aria-live="polite"></section>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4 · CINTAS: cabecera y pestañas -->
+    <section class="banda banda--crema seccion-aban" id="cintas" aria-labelledby="titulo-cintas">
+      <div class="wrap">
+        <header class="seccion-aban-cabecera">
+          <h2 id="titulo-cintas" data-t="aban.grupoCintas"></h2>
+          <p class="seccion-aban-precio" id="precio-grupo-c"></p>
+        </header>
+        <nav class="indice-aban" aria-label="Cintas">
+          <a href="#cinta-modelos"><span data-t="aban.cModelosTitulo"></span> <small id="precio-c"></small></a>
+          <a href="#cinta-personalizada"><span data-t="aban.bTitulo"></span> <small id="precio-d"></small></a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- 5 · CINTAS: contenido -->
+    <section class="banda banda--papel" id="cintas-contenido">
+      <div class="wrap">
+
+        <!-- 2A · CINTAS: NUESTROS MODELOS -->
+        <div id="cinta-modelos" class="panel-abanico">
+          <div class="aban-grid">
+            <div class="aban-intro">
+              <h2 data-t="aban.cModelosTitulo"></h2>
+              <p class="price" id="precio-c2"></p>
+              <p data-t="aban.cTexto"></p>
+              <p class="cinta-medidas" id="cinta-medidas" hidden></p>
+              <p class="aviso-corto" data-t="aban.bajoPedidoCinta"></p>
+            </div>
+
+            <form id="form-c" class="form-cita-caja aban-form" novalidate data-sin-tamano>
+              <div class="field campo-fecha-evento">
+                <label for="c-fechaEvento" data-t="aban.fechaEvento"></label>
+                <input type="date" id="c-fechaEvento" name="fechaEvento" required>
+                <span class="ayuda-campo" data-t="aban.fechaEventoAyuda"></span>
+              </div>
+              <h3 id="t-modelo-cinta" data-t="aban.eligeModeloCinta"></h3>
+              <fieldset class="pregunta" aria-labelledby="t-modelo-cinta">
+                <div class="tarjetas-opcion modelos-cinta" id="modelos-cinta"></div>
+                <p class="error" data-err="modeloCinta" hidden></p>
+              </fieldset>
+              <h3 data-t="aban.eligeColorCinta" style="margin-top:1.6rem"></h3>
+              <div class="opciones-abanico" data-opciones></div>
+              <h3 data-t="aban.personalizaCinta" style="margin-top:1.6rem"></h3>
+
+              <fieldset class="pregunta">
+                <legend data-t="aban.qFechaCinta"></legend>
+                <label><input type="radio" name="cFecha" value="no" checked> <span data-t="aban.no"></span></label>
+                <label><input type="radio" name="cFecha" value="si"> <span data-t="aban.si"></span></label>
+                <div data-si="cFecha" hidden><p class="ayuda-campo" data-t="aban.fechaBordada"></p></div>
+              </fieldset>
+
+              <fieldset class="pregunta">
+                <legend data-t="aban.qNombresCinta"></legend>
+                <label><input type="radio" name="cNombres" value="no" checked> <span data-t="aban.no"></span></label>
+                <label><input type="radio" name="cNombres" value="si"> <span data-t="aban.si"></span></label>
+                <div data-si="cNombres" hidden>
+                  <div class="field"><label for="c-iniciales"><span data-t="aban.iniciales"></span> <span class="opt" data-t="aban.ejIniciales"></span></label>
+                    <input id="c-iniciales" name="iniciales" maxlength="20"></div>
+                  <div class="field"><label for="c-nombres"><span data-t="aban.nombres"></span> <span class="opt" data-t="aban.ejNombres"></span></label>
+                    <input id="c-nombres" name="nombres" maxlength="80"></div>
+                  <span class="ayuda-campo" data-t="aban.unoDeLosDos"></span>
+                </div>
+              </fieldset>
+
+              <p class="field error" data-error role="alert" hidden></p>
+              <div class="actions"><button class="btn" type="submit" data-t="aban.anadirCarrito"></button></div>
+              <p class="aviso-corto" data-t="aban.alCarrito"></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- 2B · CINTAS: DISEÑO PERSONALIZADO -->
+        <div id="cinta-personalizada" class="panel-abanico panel-abanico--siguiente">
+          <div class="aban-grid">
+            <div class="aban-intro">
+              <h2 data-t="aban.bTitulo"></h2>
+              <p class="price" id="precio-d2"></p>
+              <p data-t="aban.dTexto"></p>
+              <p class="cinta-medidas" id="cinta-medidas-d" hidden></p>
+              <div class="contacto-botones">
+                <a class="btn btn--ghost" target="_blank" rel="noopener" href="https://www.instagram.com/ukyds_/"><span data-t="punto.instagram"></span> · @ukyds_</a>
+                <a class="btn btn--ghost" id="d-tel"></a>
+              </div>
+              <p class="aviso-corto" data-t="aban.bajoPedidoCinta"></p>
+            </div>
+
+            <form id="form-d" class="form-cita-caja aban-form" novalidate data-sin-tamano>
+              <div class="field campo-fecha-evento">
+                <label for="d-fechaEvento" data-t="aban.fechaEvento"></label>
+                <input type="date" id="d-fechaEvento" name="fechaEvento" required>
+                <span class="ayuda-campo" data-t="aban.fechaEventoAyuda"></span>
+              </div>
+              <h3 data-t="aban.eligeColorCinta"></h3>
+              <div class="opciones-abanico" data-opciones></div>
+              <h3 data-t="aban.cuentanosCinta" style="margin-top:1.6rem"></h3>
+              <div class="form-grid">
+                <div class="field field--full"><label for="d-idea" data-t="aban.idea"></label>
+                  <span class="ayuda-campo" data-t="aban.ideaAyudaCinta"></span>
+                  <textarea id="d-idea" name="idea" rows="5" required></textarea></div>
+                <fieldset class="field field--full campo-boceto">
+                  <legend><span data-t="aban.bocetoTitulo"></span> <span class="opt" data-t="form.opcional"></span></legend>
+                  <p class="ayuda-campo" data-t="aban.bocetoAyuda"></p>
+                  <div class="field">
+                    <label class="boton-archivo" for="d-boceto"><span data-t="aban.bocetoElegir"></span></label>
+                    <input id="d-boceto" name="boceto" type="file" accept="image/*,application/pdf" class="input-archivo" data-boceto>
+                    <div class="imagen-vista" data-vista-boceto hidden></div>
+                  </div>
+                </fieldset>
+              </div>
+              <p class="field error" data-error role="alert" hidden></p>
+              <div class="actions"><button class="btn" type="submit" data-t="aban.anadirCarrito"></button></div>
+              <p class="aviso-corto" data-t="aban.alCarrito"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/abanicos.js"></script>
+  <script src="data/taller.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/envio.js"></script>
+  <script src="js/abanicos.js"></script>
+  <script>
+  (function () {
+    var D = window.UKYDS_ABANICOS, T = window.UKYDS_TALLER || {};
+
+    function eur(n) {
+      return new Intl.NumberFormat(window.UKYDS.idioma() === "en" ? "en-GB" : "es-ES", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+    }
+
+    /* ---------- Pestañas (también se abren con #nuestro-modelo / #diseno-personalizado) ---------- */
+    // Todo se ve a la vez, uno debajo de otro. Los enlaces del menú (#abanicos, #cintas, #nuestro-modelo…)
+    // llevan a su zona; #cinta (enlace antiguo) lleva a los modelos de cinta.
+    function desdeHash() {
+      if (location.hash === "#cinta") { history.replaceState(null, "", "#cinta-modelos"); }
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (!el || el.offsetParent === null) return;
+      var ir = function () { el.scrollIntoView({ block: "start" }); };
+      setTimeout(ir, 80);
+      if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(ir, 120); }, { once: true });
+    }
+    function cintaVisible() { return !!(D.cinta && D.cinta.visible !== false); }
+    window.addEventListener("hashchange", function () { desdeHash(); });
+
+    /* ---------- Precios según el tamaño ---------- */
+    function minimo(campo) { return Math.min.apply(null, (D.tamanos || []).filter(function (s) { return s.visible !== false; }).map(function (s) { return s[campo]; })); }
+    function tamanoDe(form) { return (D.tamanos || []).filter(function (s) { return s.id === form.dataset.tamano; })[0] || null; }
+    function actualizarPrecios() {
+      var U = window.UKYDS, desde = U.t("punto.desde") + " ";
+      var sA = tamanoDe(document.getElementById("form-a")), sB = tamanoDe(document.getElementById("form-b"));
+      // Pestañas: siempre el precio más bajo
+      document.getElementById("precio-a").textContent = desde + eur(minimo("precioA"));
+      document.getElementById("precio-b").textContent = desde + eur(minimo("precioBDesde"));
+      // Ficha de cada modelo: el del tamaño elegido, o «desde» si aún no hay tamaño
+      document.getElementById("precio-a2").textContent = sA ? eur(sA.precioA) : desde + eur(minimo("precioA"));
+      document.getElementById("precio-b2").textContent = desde + eur(sB ? sB.precioBDesde : minimo("precioBDesde"));
+      var nA = document.getElementById("nota-precio-a"), nB = document.getElementById("nota-precio-b");
+      if (nA) nA.textContent = sA ? U.t("aban.precioDe") + " " + U.tx(sA.nombre).toLowerCase() : U.t("aban.precioSegunTamano");
+      if (nB) nB.textContent = sB ? U.t("aban.precioDe") + " " + U.tx(sB.nombre).toLowerCase() : U.t("aban.precioSegunTamano");
+      document.getElementById("precio-grupo-a").textContent = desde + eur(Math.min(minimo("precioA"), minimo("precioBDesde")));
+      if (cintaVisible()) {
+        var AB = window.UKYDS_ABAN_API, pm = AB.modelosCinta().map(function (m) { return AB.precioModeloCinta(m); });
+        var minC = pm.length ? Math.min.apply(null, pm) : D.cinta.precio, varios = pm.some(function (x) { return x !== minC; });
+        var txtC = (varios ? desde : "") + eur(minC);
+        document.getElementById("precio-grupo-c").textContent = txtC;
+        document.getElementById("precio-c").textContent = txtC;
+        document.getElementById("precio-c2").textContent = txtC;
+        var pd = D.cinta.precioPersonalizadoDesde;
+        var txtD = typeof pd === "number" ? desde + eur(pd) + " " + U.t("aban.segunDiseno") : U.t("aban.precioConsultar");
+        document.getElementById("precio-d").textContent = txtD; document.getElementById("precio-d2").textContent = txtD;
+      }
+    }
+
+    /* ---------- Textos con precio ---------- */
+    function pintar() {
+      var U = window.UKYDS;
+      document.getElementById("aban-foto").src = D.foto;
+      document.getElementById("cintas").hidden = !cintaVisible();
+      document.getElementById("cintas-contenido").hidden = !cintaVisible();
+      var med = document.getElementById("cinta-medidas"), ci = D.cinta || {};
+      var largo = typeof ci.largo === "object" ? U.tx(ci.largo) : ci.largo, ancho = typeof ci.ancho === "object" ? U.tx(ci.ancho) : ci.ancho;
+      var partes = [largo ? U.t("aban.cLargo") + ": " + largo : "", ancho ? U.t("aban.cAncho") + ": " + ancho : ""].filter(Boolean);
+      med.textContent = partes.length ? U.t("aban.cMedidas") + " · " + partes.join(" · ") : ""; med.hidden = !partes.length;
+      var medD = document.getElementById("cinta-medidas-d"); medD.textContent = med.textContent; medD.hidden = med.hidden;
+      pintarModelosCinta();
+      [["fotos-a", D.fotosA], ["fotos-b", D.fotosB]].forEach(function (x) {
+        document.getElementById(x[0]).innerHTML = (x[1] || []).map(function (src) {
+          return '<figure class="print"><img src="' + esc(src) + '" alt="' + esc(U.t("aban.titulo")) + '" loading="lazy"></figure>';
+        }).join("");
+        document.getElementById(x[0]).className = "aban-fotos aban-fotos--" + Math.min((x[1] || []).length, 2);
+      });
+      actualizarPrecios();
+      var tel = document.getElementById("b-tel");
+      tel.href = T.telefonoEnlace || "tel:610187566";
+      tel.textContent = U.t("aban.llamar") + " · " + (T.telefono || "610 187 566");
+      var telD = document.getElementById("d-tel"); telD.href = tel.href; telD.textContent = tel.textContent;
+    }
+
+    /* ---------- Fecha de la boda (en todos los formularios) ---------- */
+    function hoyISO() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function fechaPasada(f, extra) {
+      var v = f.fechaEvento.value;
+      if (v && v < hoyISO()) extra.push([f.fechaEvento, window.UKYDS.t("aban.fechaPasada")]);
+    }
+    // La fecha se recuerda (misma boda para varios abanicos o cintas) y se copia a los demás formularios
+    var CLAVE_FECHA = "ukyds-fecha-boda";
+    function fechaGuardada() { try { var v = localStorage.getItem(CLAVE_FECHA) || ""; return /^\d{4}-\d{2}-\d{2}$/.test(v) && v >= hoyISO() ? v : ""; } catch (e) { return ""; } }
+    function rellenarFechas() {
+      var v = fechaGuardada();
+      document.querySelectorAll('input[name="fechaEvento"]').forEach(function (i) { i.min = hoyISO(); if (v && !i.value) i.value = v; });
+    }
+    document.querySelectorAll('input[name="fechaEvento"]').forEach(function (i) {
+      i.addEventListener("change", function () {
+        if (!i.value || i.value < hoyISO()) return;
+        try { localStorage.setItem(CLAVE_FECHA, i.value); } catch (e) {}
+        document.querySelectorAll('input[name="fechaEvento"]').forEach(function (o) { if (o !== i && !o.value) o.value = i.value; });
+      });
+    });
+    rellenarFechas();
+
+    /* ---------- Boceto adjunto (diseños personalizados) ---------- */
+    var MAX_BOCETO = 8 * 1024 * 1024;
+    function bocetoMal(f) {
+      if (!f) return "";
+      if (!/^image\//.test(f.type) && f.type !== "application/pdf" && !/\.(heic|heif|jpe?g|png|webp|gif|pdf)$/i.test(f.name)) return window.UKYDS.t("aban.bocetoTipo");
+      if (f.size > MAX_BOCETO) return window.UKYDS.t("aban.bocetoGrande");
+      return "";
+    }
+    function pintarVistaBoceto(input) {
+      var U = window.UKYDS, v = input.parentNode.querySelector("[data-vista-boceto]"), f = input.files && input.files[0];
+      var msg = bocetoMal(f);
+      marcar(input, msg);
+      if (!f || msg) { v.hidden = true; v.innerHTML = ""; if (msg) input.value = ""; return; }
+      var esImagen = /^image\/(jpeg|png|webp|gif)$/.test(f.type);
+      v.innerHTML = (esImagen ? '<img src="' + URL.createObjectURL(f) + '" alt="">' : '<span class="archivo-icono" aria-hidden="true">📎</span>') +
+        "<span>" + esc(f.name) + " · " + Math.max(1, Math.round(f.size / 1024)) + ' KB</span><button type="button" class="btn-quitar" data-quitar-boceto>' + U.t("aban.bocetoQuitar") + "</button>";
+      v.hidden = false;
+      v.querySelector("[data-quitar-boceto]").addEventListener("click", function () { input.value = ""; pintarVistaBoceto(input); });
+    }
+    document.querySelectorAll("[data-boceto]").forEach(function (i) { i.addEventListener("change", function () { pintarVistaBoceto(i); }); });
+
+    /* ---------- Modelos de cinta ---------- */
+    function pintarModelosCinta() {
+      var U = window.UKYDS, AB = window.UKYDS_ABAN_API, form = document.getElementById("form-c"), cont = document.getElementById("modelos-cinta");
+      cont.innerHTML = AB.modelosCinta().map(function (m) {
+        var desc = U.tx(m.descripcion || {});
+        return '<label class="tarjeta-opcion tarjeta-modelo"><input type="radio" name="modeloCinta" value="' + esc(m.id) + '"' + (form.dataset.cintaModelo === m.id ? " checked" : "") + ">" +
+          (m.foto ? '<img class="modelo-foto" src="' + esc(m.foto) + '" alt="' + esc(U.tx(m.nombre)) + '" loading="lazy">'
+                  : '<span class="modelo-foto modelo-foto--vacia">' + esc(U.t("aban.fotoProximamente")) + "</span>") +
+          "<span><strong>" + esc(U.tx(m.nombre)) + "</strong>" + (desc ? "<small>" + esc(desc) + "</small>" : "") +
+          '<small class="precio-tam">' + eur(AB.precioModeloCinta(m)) + "</small></span></label>";
+      }).join("");
+      cont.querySelectorAll('input[name="modeloCinta"]').forEach(function (r) {
+        r.addEventListener("change", function () { form.dataset.cintaModelo = r.value; var e = form.querySelector('[data-err="modeloCinta"]'); e.hidden = true; });
+      });
+    }
+
+    /* ---------- Tamaño, hilo y color DMC (en los formularios) ---------- */
+    function esc(s) { return window.UKYDS_ENVIO.esc(s); }
+    function tamanos() { return (D.tamanos || []).filter(function (x) { return x.visible !== false; }); }
+    function dmcVisibles() { return (D.dmc || []).filter(function (c) { return c.estado !== "oculto"; }); }
+    function dmc(n) { return (D.dmc || []).filter(function (c) { return c.numero === n; })[0] || null; }
+    function circuloDmc(c) {
+      return c.hex ? '<span class="muestra" style="background:' + esc(c.hex) + '"></span>'
+                   : '<span class="muestra muestra--vacia muestra--matizado">' + esc(c.numero) + "</span>";
+    }
+
+    function pintarOpciones(form) {
+      var U = window.UKYDS, cont = form.querySelector("[data-opciones]");
+      var estado = { tamano: form.dataset.tamano || "", hilo: form.dataset.hilo || "", color: form.dataset.color || "", buscar: form.dataset.buscar || "" };
+      var tam = tamanos().map(function (s) {
+        return '<label class="tarjeta-opcion"><input type="radio" name="tamano" value="' + s.id + '"' + (estado.tamano === s.id ? " checked" : "") + ">" +
+          "<span><strong>" + esc(U.tx(s.nombre)) + "</strong>" +
+          "<small>" + U.t("aban.cerrado") + " " + esc(s.cerrado) + "</small>" +
+          "<small>" + U.t("aban.abierto") + " " + esc(s.abierto) + "</small>" +
+          '<small class="precio-tam">' + (form.id === "form-a" ? eur(s.precioA) : U.t("punto.desde") + " " + eur(s.precioBDesde)) + "</small></span></label>";
+      }).join("");
+      var hilos = (D.hilos || []).map(function (h) {
+        return '<label class="tarjeta-opcion"><input type="radio" name="hilo" value="' + h.id + '"' + (estado.hilo === h.id ? " checked" : "") + ">" +
+          '<span class="muestra muestra--' + h.tono + '"></span>' +
+          "<span><strong>" + esc(U.tx(h.nombre)) + "</strong><small>DMC " + esc(h.ref) + "</small></span></label>";
+      }).join("") +
+        '<label class="tarjeta-opcion"><input type="radio" name="hilo" value="dmc"' + (estado.hilo === "dmc" ? " checked" : "") + ">" +
+          '<span class="muestra muestra--algodon"></span>' +
+          "<span><strong>" + U.t("aban.hiloAlgodon") + "</strong><small>DMC Mouliné Spécial</small></span></label>";
+
+      var carta = "";
+      if (estado.hilo === "dmc") {
+        var q = estado.buscar.trim().toLowerCase();
+        var lista = dmcVisibles().filter(function (c) {
+          return !q || c.numero.toLowerCase().indexOf(q) === 0 || (c.nombre && c.nombre.toLowerCase().indexOf(q) !== -1);
+        });
+        var elegido = estado.color === "aconsejar" ? "<em>" + U.t("aban.aconsejadme") + "</em>"
+          : (dmc(estado.color) ? circuloDmc(dmc(estado.color)) + "<span>" + U.t("punto.colorElegido") + ": Nº " + esc(estado.color) + (dmc(estado.color).nombre ? " · " + esc(dmc(estado.color).nombre) : "") + "</span>" : "");
+        carta = '<div class="carta-dmc">' +
+          '<div class="carta-cabecera"><input type="search" class="buscar-dmc" placeholder="' + esc(U.t("aban.buscar")) + '" value="' + esc(estado.buscar) + '" aria-label="' + esc(U.t("aban.buscar")) + '">' +
+            '<button type="button" class="chip" data-color="aconsejar" aria-pressed="' + (estado.color === "aconsejar") + '">' + U.t("aban.aconsejadme") + "</button></div>" +
+          '<div class="colores colores--dmc" role="group" aria-label="DMC">' + lista.map(function (c) {
+            var agot = c.estado === "agotado";
+            return '<button type="button" class="color-btn" data-color="' + esc(c.numero) + '" aria-pressed="' + (estado.color === c.numero) + '"' + (agot ? " disabled" : "") +
+              ' title="' + esc("Nº " + c.numero + (c.nombre ? " · " + c.nombre : "") + (agot ? " · " + U.t("punto.agotado") : "")) + '">' +
+              circuloDmc(c) + "<span>" + esc(c.numero) + "</span></button>";
+          }).join("") + (lista.length ? "" : '<p class="muted" style="grid-column:1/-1">' + U.t("aban.sinResultados") + "</p>") + "</div>" +
+          (elegido ? '<p class="color-elegido">' + elegido + "</p>" : "") +
+          '<p class="nota-color">' + U.t("aban.tonoAproximado") + ' <a class="link" target="_blank" rel="noopener" href="https://www.lastijerasmagicas.com/es/hilos-para-bordado/dmc-mouline-special-684.html">' + U.t("punto.verCarta") + "</a></p>" +
+        "</div>";
+      }
+
+      var sinTamano = form.hasAttribute("data-sin-tamano");
+      cont.innerHTML =
+        (sinTamano ? "" : '<fieldset class="pregunta"><legend>' + U.t("aban.tamano") + '</legend><div class="tarjetas-opcion">' + tam + '</div><p class="error" data-err="tamano" hidden></p></fieldset>') +
+        '<fieldset class="pregunta"><legend>' + U.t("aban.colorBordado") + '</legend><div class="tarjetas-opcion">' + hilos + "</div>" + carta + '<p class="error" data-err="hilo" hidden></p></fieldset>';
+
+      cont.querySelectorAll('input[name="tamano"]').forEach(function (r) { r.addEventListener("change", function () { form.dataset.tamano = r.value; pintarOpciones(form); actualizarPrecios(); }); });
+      cont.querySelectorAll('input[name="hilo"]').forEach(function (r) { r.addEventListener("change", function () { form.dataset.hilo = r.value; if (r.value !== "dmc") form.dataset.color = ""; pintarOpciones(form); }); });
+      cont.querySelectorAll("[data-color]").forEach(function (b) { b.addEventListener("click", function () { form.dataset.color = b.dataset.color; pintarOpciones(form); }); });
+      var bus = cont.querySelector(".buscar-dmc");
+      if (bus) bus.addEventListener("input", function () {
+        form.dataset.buscar = bus.value; var pos = bus.selectionStart; pintarOpciones(form);
+        var nb = form.querySelector(".buscar-dmc"); nb.focus(); try { nb.setSelectionRange(pos, pos); } catch (e) {}
+      });
+    }
+
+    // Comprueba tamaño y color; devuelve el texto para el correo o null si falta algo
+    function leerOpciones(form) {
+      var U = window.UKYDS, ok = true;
+      var eT = form.querySelector('[data-err="tamano"]'), eH = form.querySelector('[data-err="hilo"]');
+      var s = tamanos().filter(function (x) { return x.id === form.dataset.tamano; })[0];
+      if (eT) { if (!s) { eT.textContent = U.t("aban.faltaTamano"); eT.hidden = false; ok = false; } else eT.hidden = true; }
+      var hilo = "", msg = "", h = form.dataset.hilo;
+      if (!h) msg = U.t("aban.faltaHilo");
+      else if (h === "dmc") {
+        var c = dmc(form.dataset.color);
+        if (form.dataset.color === "aconsejar") hilo = "Hilo de algodón DMC Mouliné Spécial · prefiere que le aconsejemos el color";
+        else if (c) hilo = "Hilo de algodón DMC Mouliné Spécial nº " + c.numero + (c.nombre ? " (" + c.nombre + ")" : "");
+        else msg = U.t("aban.faltaColor");
+      } else {
+        var m = (D.hilos || []).filter(function (x) { return x.id === h; })[0];
+        hilo = m.nombre.es + " (DMC " + m.ref + ")";
+      }
+      if (msg) { eH.textContent = msg; eH.hidden = false; ok = false; } else eH.hidden = true;
+      if (!ok) { form.querySelector("[data-opciones]").scrollIntoView({ behavior: "smooth", block: "start" }); return null; }
+      return { hilo: hilo, t: s };
+    }
+
+    /* ---------- Preguntas Sí / No: se muestran los campos al elegir «Sí» ---------- */
+    function actualizarSi() {
+      ["pFecha", "pNombres", "pFrase", "cFecha", "cNombres"].forEach(function (n) {
+        var si = document.querySelector('input[name="' + n + '"][value="si"]').checked;
+        document.querySelector('[data-si="' + n + '"]').hidden = !si;
+      });
+    }
+    document.querySelectorAll('#form-a input[type="radio"], #form-c input[type="radio"]').forEach(function (r) { r.addEventListener("change", actualizarSi); });
+
+    /* ---------- Validación ---------- */
+    function marcar(input, msg) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (msg) { input.setAttribute("aria-invalid", "true"); if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); } e.textContent = msg; }
+      else { input.removeAttribute("aria-invalid"); if (e) e.remove(); }
+    }
+    function comprobar(form, extra) {
+      var U = window.UKYDS, ok = true, primero = null;
+      form.querySelectorAll(".field input[required], .field textarea[required]").forEach(function (i) {
+        var v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = U.t("form.emailMal");
+        else if (i.type === "tel" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        marcar(i, msg); if (msg) { ok = false; primero = primero || i; }
+      });
+      if (extra) extra.forEach(function (x) { marcar(x[0], x[1]); if (x[1]) { ok = false; primero = primero || x[0]; } });
+      form.querySelector("[data-error]").hidden = true;
+      if (primero) primero.focus();
+      return ok;
+    }
+
+    function alCarrito(form, linea, archivo) {
+      var U = window.UKYDS, AB = window.UKYDS_ABAN_API;
+      linea.uid = AB.nuevoUid();
+      if (archivo) {
+        linea.boceto = true; linea.bocetoNombre = archivo.name;
+        AB.guardarBoceto(linea.uid, archivo).catch(function () {});
+      }
+      AB.anadir(linea);
+      U.avisoCarrito(AB.nombreModelo(linea, false) + (AB.subtitulo(linea) ? " · " + AB.subtitulo(linea) : ""));
+      // Formulario limpio para poder configurar otro abanico
+      form.reset(); delete form.dataset.tamano; delete form.dataset.hilo; delete form.dataset.color; delete form.dataset.buscar; delete form.dataset.cintaModelo;
+      if (form.id === "form-c") pintarModelosCinta();
+      form.querySelectorAll("[data-boceto]").forEach(pintarVistaBoceto);
+      if (linea.fechaEvento) { try { localStorage.setItem(CLAVE_FECHA, linea.fechaEvento); } catch (e) {} }
+      rellenarFechas();
+      pintarOpciones(form); actualizarPrecios(); actualizarSi();
+    }
+
+
+    /* ---------- Modelo A: nuestro modelo personalizado ---------- */
+    document.getElementById("form-a").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var U = window.UKYDS, f = ev.target, extra = [];
+      var siFecha = f.pFecha.value === "si", siNombres = f.pNombres.value === "si", siFrase = f.pFrase.value === "si";
+      fechaPasada(f, extra);
+      extra.push([f.iniciales, siNombres && !f.iniciales.value.trim() && !f.nombres.value.trim() ? U.t("aban.faltaNombres") : ""]);
+      extra.push([f.frase, siFrase && !f.frase.value.trim() ? U.t("aban.faltaFrase") : ""]);
+      var op = leerOpciones(f);
+      if (!comprobar(f, extra) || !op) return;
+      alCarrito(f, {
+        modelo: "A", tamano: f.dataset.tamano, hilo: f.dataset.hilo, color: f.dataset.hilo === "dmc" ? f.dataset.color : "",
+        fechaEvento: f.fechaEvento.value, bordarFecha: siFecha,
+        iniciales: siNombres ? f.iniciales.value.trim() : "", nombres: siNombres ? f.nombres.value.trim() : "",
+        frase: siFrase ? f.frase.value.trim() : ""
+      });
+    });
+
+    /* ---------- Modelo B: diseño personalizado ---------- */
+    document.getElementById("form-b").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = ev.target;
+      var op = leerOpciones(f), extra = []; fechaPasada(f, extra);
+      if (!comprobar(f, extra) || !op) return;
+      var archivo = f.boceto.files && f.boceto.files[0];
+      if (archivo && bocetoMal(archivo)) { marcar(f.boceto, bocetoMal(archivo)); return; }
+      alCarrito(f, { modelo: "B", fechaEvento: f.fechaEvento.value, tamano: f.dataset.tamano, hilo: f.dataset.hilo, color: f.dataset.hilo === "dmc" ? f.dataset.color : "", idea: f.idea.value.trim() }, archivo || null);
+    });
+
+    /* ---------- C: cinta ---------- */
+    document.getElementById("form-c").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var U = window.UKYDS, f = ev.target, extra = [];
+      var siFecha = f.cFecha.value === "si", siNombres = f.cNombres.value === "si";
+      var eM = f.querySelector('[data-err="modeloCinta"]'), sinModelo = !window.UKYDS_ABAN_API.modeloCinta(f.dataset.cintaModelo);
+      eM.textContent = sinModelo ? U.t("aban.faltaModeloCinta") : ""; eM.hidden = !sinModelo;
+      fechaPasada(f, extra);
+      extra.push([f.iniciales, siNombres && !f.iniciales.value.trim() && !f.nombres.value.trim() ? U.t("aban.faltaNombres") : ""]);
+      var op = leerOpciones(f);
+      if (sinModelo) { document.getElementById("modelos-cinta").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      if (!comprobar(f, extra) || !op) return;
+      alCarrito(f, {
+        modelo: "C", cintaModelo: f.dataset.cintaModelo, hilo: f.dataset.hilo, color: f.dataset.hilo === "dmc" ? f.dataset.color : "",
+        fechaEvento: f.fechaEvento.value, bordarFecha: siFecha,
+        iniciales: siNombres ? f.iniciales.value.trim() : "", nombres: siNombres ? f.nombres.value.trim() : ""
+      });
+    });
+
+    /* ---------- Cinta: diseño personalizado ---------- */
+    document.getElementById("form-d").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = ev.target;
+      var op = leerOpciones(f), extra = []; fechaPasada(f, extra);
+      if (!comprobar(f, extra) || !op) return;
+      var archivo = f.boceto.files && f.boceto.files[0];
+      if (archivo && bocetoMal(archivo)) { marcar(f.boceto, bocetoMal(archivo)); return; }
+      alCarrito(f, { modelo: "D", fechaEvento: f.fechaEvento.value, hilo: f.dataset.hilo, color: f.dataset.hilo === "dmc" ? f.dataset.color : "", idea: f.idea.value.trim() }, archivo || null);
+    });
+
+    function pintarFormularios() { ["form-a", "form-b", "form-c", "form-d"].forEach(function (id) { pintarOpciones(document.getElementById(id)); }); }
+    document.addEventListener("ukyds:listo", function () { pintar(); pintarFormularios(); desdeHash(); actualizarSi(); });
+    document.addEventListener("ukyds:idioma", function () { pintar(); pintarFormularios(); });
+  })();
+  </script>
+</body>
+</html>

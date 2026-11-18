@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story Continues · UKYDS</title>
+  <meta name="description" content="The Story Continues: la historia de UKYDS contada por capítulos y cápsulas de ropa infantil vintage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="The Story Continues · UKYDS">
+  <meta property="og:description" content="The Story Continues: la historia de UKYDS contada por capítulos y cápsulas de ropa infantil vintage.">
+  <meta property="og:url" content="https://ukyds.pages.dev/story.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="story" data-titulo="title.story">
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1>The Story Continues</h1>
+      <p class="lead" data-t="story.lead"></p>
+    </header>
+
+    <div id="capitulos"></div>
+  </main>
+  <section class="showroom wrap" data-showroom aria-labelledby="showroom-titulo"></section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/capitulos.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script>
+    function pintar() {
+      var U = window.UKYDS, C = window.UKYDS_CAT;
+      document.getElementById("capitulos").innerHTML = C.capitulosVisibles().map(function (c, i) {
+        var caps = c.capsulas.map(function (k) {
+          if (C.capsulaVisible(k, c)) {
+            var n = C.piezasDeCapsula(k.codigo).length;
+            return '<li><a class="capsule-link" href="capitulo.html?c=' + c.id + "#capsula-" + k.codigo + '">' +
+              '<span class="capsule-code">' + k.codigo + '</span><span class="capsule-name">' + C.esc(k.titulo) + "</span>" +
+              '<span class="capsule-piezas">' + (n ? C.plural(n, "cap.pieza", "cap.piezas") : "") + ' <span class="capsule-flecha" aria-hidden="true">→</span></span>' +
+              "</a></li>";
+          }
+          if (C.capsulaAnunciada(k, c)) {
+            return '<li class="anunciada"><span class="capsule-code">' + k.codigo + "</span><span>" + C.esc(k.titulo) + "</span>" +
+              '<span style="margin-left:auto">' + C.esc(U.tx(k.anuncio) || U.t("cap.anuncio")) + "</span></li>";
+          }
+          return "";
+        }).join("");
+        return '<section class="chapter-block story-chapter' + (i % 2 ? " chapter-block--reverse" : "") + '">' +
+          '<figure class="print"><img src="' + C.esc(c.imagen) + '" alt="" loading="lazy"></figure>' +
+          '<div class="story">' +
+            '<span class="numeral" aria-hidden="true">' + c.numero + "</span>" +
+            '<h2><span class="visually-hidden">' + U.t("story.capitulo") + " " + c.numero + ". </span>" + C.esc(c.titulo) + "</h2>" +
+            '<p class="tagline">' + C.esc(c.lema) + "</p>" +
+            "<p>" + C.esc(U.tx(c.resumen)) + "</p>" +
+            (caps ? '<ul class="capsule-list">' + caps + "</ul>" : "") +
+            '<a class="btn btn--ghost" href="capitulo.html?c=' + c.id + '">' + U.t("story.leer") + "</a>" +
+          "</div></section>";
+      }).join("");
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

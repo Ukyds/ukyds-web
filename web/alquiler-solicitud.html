@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu solicitud de alquiler · UKYDS</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Tu solicitud de alquiler · UKYDS">
+  <meta property="og:description" content="UKYDS · Ropa infantil antigua y vintage, punto hecho a mano, alquiler, novias y abanicos. Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/alquiler-solicitud.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="alquiler" data-titulo="title.alquilerSolicitud">
+  <div id="site-header"></div>
+
+  <main class="wrap" id="principal">
+    <header class="page-head">
+      <p class="breadcrumb"><a href="alquiler.html" data-t="nav.alquiler"></a></p>
+      <h1 data-t="alq.tuSolicitud"></h1>
+      <p class="lead" data-t="alq.solicitudLead"></p>
+    </header>
+
+    <section class="aviso-pedido" aria-labelledby="aviso-titulo">
+      <h2 id="aviso-titulo" data-t="alq.avisoTitulo"></h2>
+      <p data-t="alq.avisoLargo"></p>
+    </section>
+
+    <div class="empty" id="vacia" hidden>
+      <p data-t="alq.solicitudVacia"></p>
+      <a class="btn" href="alquiler.html#prendas" data-t="alq.verPrendas"></a>
+    </div>
+
+    <div id="con-prendas" hidden>
+      <div class="encargo-grid">
+        <ul class="lista-encargo lista-alquiler" id="lista"></ul>
+        <aside class="resumen" aria-labelledby="resumen-titulo">
+          <h2 id="resumen-titulo" data-t="punto.resumen"></h2>
+          <div id="resumen-lineas"></div>
+          <p class="note" data-t="alq.resumenNota"></p>
+          <p style="margin:1rem 0 0"><a class="link" href="alquiler.html#prendas" data-t="alq.seguir"></a></p>
+        </aside>
+      </div>
+      <div id="no-disponibles"></div>
+
+      <section class="form-pedido" aria-labelledby="form-titulo">
+        <h2 id="form-titulo" data-t="punto.tusDatos"></h2>
+        <p data-t="alq.noCompromiso"></p>
+
+        <form id="form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="nombre" data-t="form.nombre"></label>
+              <input id="nombre" name="nombre" autocomplete="given-name" required></div>
+            <div class="field"><label for="apellidos" data-t="form.apellidos"></label>
+              <input id="apellidos" name="apellidos" autocomplete="family-name" required></div>
+            <div class="field"><label for="email" data-t="form.email"></label>
+              <input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="movil" data-t="form.movil"></label>
+              <input id="movil" name="movil" type="tel" autocomplete="tel" required></div>
+
+            <div class="field"><label for="fecha" data-t="alq.fechaEvento"></label>
+              <input id="fecha" name="fecha" type="date" required></div>
+            <div class="field"><label for="tipo" data-t="alq.tipoEvento"></label>
+              <select id="tipo" name="tipo" required>
+                <option value="" data-t="punto.elige"></option>
+                <option value="bautizo" data-t="alq.ev.bautizo"></option>
+                <option value="boda" data-t="alq.ev.boda"></option>
+                <option value="comunion" data-t="alq.ev.comunion"></option>
+                <option value="fotos" data-t="alq.ev.fotos"></option>
+                <option value="otro" data-t="alq.ev.otro"></option>
+              </select></div>
+
+            <div class="field"><label for="recogida" data-t="alq.fechaRecogida"></label>
+              <input id="recogida" name="recogida" type="date" required></div>
+            <div class="field"><label for="devolucion" data-t="alq.fechaDevolucion"></label>
+              <input id="devolucion" name="devolucion" type="date" required>
+              <span class="ayuda-campo" id="dias-alquiler" aria-live="polite"></span></div>
+            <p class="ayuda-campo field--full" style="margin-top:-0.4rem" data-t="alq.fechasAyuda"></p>
+
+            <div class="field field--full"><label for="quien"><span data-t="alq.quien"></span> <span class="opt" data-t="form.opcional"></span></label>
+              <input id="quien" name="quien">
+              <span class="ayuda-campo" data-t="alq.quienAyuda"></span></div>
+
+            <fieldset class="field field--full alq-entrega">
+              <legend data-t="alq.entrega"></legend>
+              <label class="check"><input type="radio" name="entrega" value="taller" checked> <span data-t="alq.entregaTaller"></span></label>
+              <label class="check"><input type="radio" name="entrega" value="envio"> <span data-t="alq.entregaEnvio"></span></label>
+            </fieldset>
+            <div class="field field--full" id="campo-direccion" hidden><label for="direccion" data-t="alq.direccion"></label>
+              <textarea id="direccion" name="direccion" rows="2" autocomplete="street-address"></textarea></div>
+
+            <label class="check field--full">
+              <input type="checkbox" id="prueba" name="prueba">
+              <span data-t="alq.quiereProbar"></span>
+            </label>
+
+            <div class="field field--full"><label for="comentarios"><span data-t="punto.comentarios"></span> <span class="opt" data-t="form.opcional"></span></label>
+              <textarea id="comentarios" name="comentarios" rows="3"></textarea></div>
+
+            <label class="check">
+              <input type="checkbox" id="acepto" required>
+              <span>
+                <span data-solo="es">He leído y acepto las <a href="condiciones-alquiler.html" target="_blank">condiciones de alquiler</a> (incluida la fianza) y la <a href="privacidad.html" target="_blank">política de privacidad</a>, y entiendo que esta solicitud no reserva las prendas.</span>
+                <span data-solo="en">I have read and accept the <a href="condiciones-alquiler.html" target="_blank">rental terms</a> (including the deposit) and the <a href="privacidad.html" target="_blank">privacy policy</a>, and I understand this request does not book the garments.</span>
+              </span>
+            </label>
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+
+          <p class="field error" id="error-general" role="alert" hidden></p>
+          <div class="actions">
+            <button class="btn" type="submit" id="enviar" data-t="alq.enviar"></button>
+          </div>
+          <p class="aviso-corto" data-t="alq.avisoCorto"></p>
+        </form>
+      </section>
+      <section class="form-pedido" id="resultado" hidden aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/alquiler.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/alquiler.js"></script>
+  <script src="js/envio.js"></script>
+  <script>
+    var enviado = false;
+    var EVENTOS = { bautizo: "Bautizo", boda: "Boda", comunion: "Comunión", fotos: "Sesión de fotos", otro: "Otro" };
+
+    function hoyISO() {
+      var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 10);
+    }
+
+    function pintar() {
+      if (enviado) return;
+      var U = window.UKYDS, A = window.UKYDS_ALQ, esc = A.esc;
+      var r = A.resumen();
+      var hay = r.validas.length > 0;
+      document.getElementById("vacia").hidden = hay;
+      document.getElementById("con-prendas").hidden = !hay;
+      ["fecha", "recogida", "devolucion"].forEach(function (id) { document.getElementById(id).min = hoyISO(); });
+      pintarDias();
+
+      document.getElementById("lista").innerHTML = r.validas.map(function (p, i) {
+        var cat = A.categoria(p.categoria), foto = p.fotos && p.fotos[0];
+        return '<li data-codigo="' + esc(p.codigo) + '"><div class="linea-cabecera">' +
+          '<a class="alq-mini" href="alquiler-pieza.html?codigo=' + encodeURIComponent(p.codigo) + '">' +
+            (foto ? '<img src="' + esc(foto) + '" alt="">' : '<span class="alq-mini-vacio"></span>') + "</a>" +
+          '<div style="flex:1"><span class="tipo">' + (i + 1) + " · " + esc(cat ? U.tx(cat.nombre) : "") + " · " + esc(p.codigo) + "</span>" +
+            '<h3><a href="alquiler-pieza.html?codigo=' + encodeURIComponent(p.codigo) + '">' + esc(U.tx(p.nombre)) + "</a></h3>" +
+            (p.talla ? '<p class="muted" style="margin:0">' + U.t("alq.tallaAprox") + ": " + esc(p.talla) + "</p>" : "") + "</div>" +
+          '<div style="text-align:right"><span class="price price--consulta">' + U.t("alq.precioConsulta") + '</span><br><span class="desglose-linea">' + esc(A.fianzaTexto(p)) + "</span><br>" +
+            '<button type="button" class="btn-quitar" data-quitar="' + esc(p.codigo) + '">' + U.t("punto.quitar") + "</button></div>" +
+          "</div></li>";
+      }).join("");
+
+      document.getElementById("resumen-lineas").innerHTML = r.validas.map(function (p) {
+        return '<div class="resumen-linea"><span>' + esc(U.tx(p.nombre)) + "</span><span>" + esc(U.t("alq.consultar")) + "</span></div>";
+      }).join("") + '<div class="resumen-linea"><span>' + U.t("alq.fianzas") + "</span><span>" + esc(U.t("alq.segunPrenda")) + "</span></div>";
+
+      document.getElementById("no-disponibles").innerHTML = r.noDisponibles.length
+        ? '<div class="aviso"><p>' + U.t("alq.noDisponibles") + "</p></div>" : "";
+
+      document.querySelectorAll("[data-quitar]").forEach(function (b) {
+        b.addEventListener("click", function () { A.quitar(b.dataset.quitar); });
+      });
+    }
+
+    function numDias(a, b) {
+      if (!a || !b) return 0;
+      var x = a.split("-"), y = b.split("-");
+      return Math.round((Date.UTC(+y[0], +y[1] - 1, +y[2]) - Date.UTC(+x[0], +x[1] - 1, +x[2])) / 86400000) + 1;
+    }
+    function pintarDias() {
+      var U = window.UKYDS, n = numDias(document.getElementById("recogida").value, document.getElementById("devolucion").value);
+      document.getElementById("dias-alquiler").textContent = n > 0 ? n + " " + U.t(n === 1 ? "alq.dia" : "alq.dias") : "";
+    }
+    document.addEventListener("input", function (ev) { if (ev.target.id === "recogida" || ev.target.id === "devolucion") pintarDias(); });
+
+    function marcar(input, mensaje) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (mensaje) {
+        input.setAttribute("aria-invalid", "true");
+        if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+        e.textContent = mensaje;
+      } else { input.removeAttribute("aria-invalid"); if (e) e.remove(); }
+    }
+
+    function fechaLegible(iso) {
+      try {
+        var p = iso.split("-");
+        return new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(+p[0], +p[1] - 1, +p[2])) + " (" + iso + ")";
+      } catch (e) { return iso; }
+    }
+
+    function construirCorreo(d, prendas) {
+      var A = window.UKYDS_ALQ, ES = function (o) { return (o && (o.es || o.en)) || ""; };
+      var lista = prendas.map(function (p, i) {
+        var cat = A.categoria(p.categoria);
+        return (i + 1) + ". " + p.codigo + " · " + ES(p.nombre) + (cat ? " (" + ES(cat.nombre) + ")" : "") + "\n" +
+          "   Talla aprox.: " + (p.talla || "—") + "\n" +
+          "   Precio de venta al público: " + (typeof p.precioVenta === "number" ? p.precioVenta + " €" : "—") + "\n" +
+          "   Fianza: " + (A.fianza(p) ? A.fianza(p) + " €" : "a consultar") + "\n" +
+          "   Precio del alquiler: bajo consulta (precio de la prenda + precio por día)";
+      }).join("\n\n");
+      var fecha = window.UKYDS_ENVIO.fechaSolicitud();
+      var evento = fechaLegible(d.fecha);
+      var entrega = d.entrega === "envio" ? "Envío a domicilio (consultar gastos de envío y devolución)" : "Recogida y devolución en el taller";
+      return {
+        asunto: "Solicitud de alquiler · " + d.nombre + " " + d.apellidos + " · evento " + d.fecha,
+        lista: lista, fecha: fecha, evento: evento, entrega: entrega,
+        texto:
+          "SOLICITUD DE ALQUILER\n" +
+          "NO es una reserva confirmada. Comprobar disponibilidad para esas fechas y responder con precio total (con precio por día) y fianza (50 % del precio de venta). La reserva se confirma al recibir el pago del alquiler y la fianza.\n\n" +
+          "DATOS DE LA CLIENTA\n" +
+          "Nombre: " + d.nombre + "\nApellidos: " + d.apellidos + "\nEmail: " + d.email + "\nMóvil: " + d.movil + "\n" +
+          "Idioma de la web: " + (window.UKYDS.idioma() === "en" ? "Inglés" : "Español") + "\n\n" +
+          "EVENTO\n" +
+          "Fecha del evento: " + evento + "\n" +
+          "Recogida (o recepción): " + fechaLegible(d.recogida) + "\nDevolución: " + fechaLegible(d.devolucion) + "\n" +
+          "Días de alquiler: " + numDias(d.recogida, d.devolucion) + "\nTipo de evento: " + (EVENTOS[d.tipo] || "—") + "\n" +
+          "Quién la llevará (edad o talla): " + (d.quien || "—") + "\n\n" +
+          "PRENDAS SOLICITADAS (" + prendas.length + ")\n" + lista + "\n\n" +
+          "ENTREGA: " + entrega + "\n" +
+          (d.entrega === "envio" ? "Dirección de envío: " + d.direccion + "\n" : "") +
+          "Quiere probarla antes en el taller: " + (d.prueba ? "Sí" : "No") + "\n" +
+          "COMENTARIOS: " + (d.comentarios || "—") + "\n\n" +
+          "La clienta ha aceptado las condiciones de alquiler (incluida la fianza) y la política de privacidad.\n" +
+          "Fecha de la solicitud: " + fecha
+      };
+    }
+
+    document.addEventListener("change", function (ev) {
+      if (ev.target.name === "entrega") {
+        var envio = document.querySelector('input[name="entrega"]:checked').value === "envio";
+        document.getElementById("campo-direccion").hidden = !envio;
+        document.getElementById("direccion").required = envio;
+      }
+    });
+
+    document.getElementById("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var U = window.UKYDS, A = window.UKYDS_ALQ, form = ev.target;
+      var err = document.getElementById("error-general");
+      var prendas = A.resumen().validas;
+      var ok = true, primero = null;
+
+      if (!prendas.length) { err.textContent = U.t("alq.solicitudVacia"); err.hidden = false; return; }
+      form.querySelectorAll(".field input[required], .field select[required], .field textarea[required]").forEach(function (i) {
+        if (i.closest("[hidden]")) return;
+        var v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = U.t("form.emailMal");
+        else if (i.type === "tel" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        else if (i.type === "date" && v < hoyISO()) msg = U.t("alq.fechaPasada");
+        marcar(i, msg); if (msg) { ok = false; primero = primero || i; }
+      });
+      var fe = form.fecha.value, fr = form.recogida.value, fd = form.devolucion.value;
+      if (ok && fe && fr && fd && !(fr <= fe && fe <= fd)) { marcar(form.devolucion, U.t("alq.fechasMal")); ok = false; primero = primero || form.recogida; }
+      if (!document.getElementById("acepto").checked) { err.textContent = U.t("alq.aceptarMal"); err.hidden = false; ok = false; }
+      else err.hidden = true;
+      if (primero) primero.focus();
+      if (!ok || form.botcheck.checked) return;
+
+      var d = {};
+      ["nombre", "apellidos", "email", "movil", "fecha", "recogida", "devolucion", "tipo", "quien", "direccion", "comentarios"].forEach(function (k) { d[k] = form[k].value.trim(); });
+      d.entrega = form.querySelector('input[name="entrega"]:checked').value;
+      d.prueba = document.getElementById("prueba").checked;
+      var correo = construirCorreo(d, prendas);
+      var boton = document.getElementById("enviar");
+      boton.disabled = true; boton.textContent = U.t("form.enviando");
+
+      window.UKYDS_ENVIO.enviar({
+        asunto: correo.asunto,
+        texto: correo.texto,
+        campos: {
+          email: d.email,
+          "Tipo de solicitud": "SOLICITUD DE ALQUILER (no es una reserva confirmada)",
+          "Nombre": d.nombre, "Apellidos": d.apellidos, "Móvil": d.movil,
+          "Fecha del evento": correo.evento,
+          "Recogida": fechaLegible(d.recogida),
+          "Devolución": fechaLegible(d.devolucion),
+          "Días de alquiler": String(numDias(d.recogida, d.devolucion)),
+          "Tipo de evento": EVENTOS[d.tipo] || "—",
+          "Quién la llevará": d.quien || "—",
+          "Prendas solicitadas": correo.lista,
+          "Entrega": correo.entrega,
+          "Dirección de envío": d.entrega === "envio" ? d.direccion : "—",
+          "Quiere probarla en el taller": d.prueba ? "Sí" : "No",
+          "Comentarios": d.comentarios || "—",
+          "Idioma de la web": U.idioma() === "en" ? "Inglés" : "Español",
+          "Fecha de la solicitud": correo.fecha
+        }
+      }).then(function (r) {
+        boton.disabled = false; boton.textContent = U.t("alq.enviar");
+        var res = document.getElementById("resultado");
+        if (r.modo === "prueba") {
+          res.innerHTML = window.UKYDS_ENVIO.cajaPrueba(U.t("form.pruebaTitulo"), U.t("form.pruebaTexto"), correo.asunto, correo.texto);
+          res.hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        enviado = true;
+        A.vaciar(); // vacía la lista del navegador; no reserva nada
+        document.getElementById("con-prendas").innerHTML =
+          '<div class="aviso aviso--ok"><h2>' + U.t("alq.okTitulo") + "</h2><p>" + U.t("alq.okTexto") + "</p>" +
+          '<p class="aviso-corto">' + U.t("alq.avisoCorto") + "</p></div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (e) {
+        boton.disabled = false; boton.textContent = U.t("alq.enviar");
+        err.textContent = U.t(e && e.message === "config" ? "form.configError" : "form.error"); err.hidden = false;
+      });
+    });
+
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+    document.addEventListener("ukyds:alquiler", pintar);
+  </script>
+</body>
+</html>

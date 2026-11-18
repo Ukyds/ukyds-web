@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visita nuestro taller · UKYDS</title>
+  <meta name="description" content="Pide cita para visitar el taller de UKYDS en Sevilla: Calle Grafito, 11 · 41007 Sevilla.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Visita nuestro taller · UKYDS">
+  <meta property="og:description" content="Pide cita para visitar el taller de UKYDS en Sevilla: Calle Grafito, 11 · 41007 Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/taller.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="taller" data-titulo="title.taller" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main id="principal">
+
+    <!-- 1 · Presentación con la foto del taller -->
+    <section class="banda banda--papel">
+      <div class="wrap taller-hero">
+        <div>
+          <h1 data-solo="es">Visita nuestro taller</h1>
+          <h1 data-solo="en">Visit our workshop</h1>
+          <p class="lead" data-solo="es">Ven a ver las piezas en persona y a tocar los tejidos. Pide tu cita en tres pasos.</p>
+          <p class="lead" data-solo="en">Come and see the pieces in person and feel the fabrics. Book your visit in three steps.</p>
+          <p><a class="btn" href="#paso1"><span data-solo="es">Pedir cita</span><span data-solo="en">Book a visit</span></a></p>
+        </div>
+        <figure class="print taller-foto"><img src="img/taller.webp" alt="" data-t-alt="taller.fotoAlt"></figure>
+      </div>
+    </section>
+
+    <!-- 2 · Datos prácticos -->
+    <section class="banda banda--crema" aria-label="Información práctica">
+      <div class="wrap taller-info">
+        <div class="dato">
+          <h2 data-solo="es">Dónde</h2><h2 data-solo="en">Where</h2>
+          <p class="direccion" id="direccion"></p>
+          <p><a class="link" id="mapa" target="_blank" rel="noopener"><span data-solo="es">Cómo llegar</span><span data-solo="en">Get directions</span></a></p>
+        </div>
+        <div class="dato">
+          <h2 data-solo="es">Cuándo</h2><h2 data-solo="en">When</h2>
+          <p data-solo="es">Lunes a viernes · 9:30–14:00</p>
+          <p data-solo="es">Lunes y miércoles · también 17:00–21:00</p>
+          <p data-solo="en">Monday to Friday · 9:30–14:00</p>
+          <p data-solo="en">Monday and Wednesday · also 17:00–21:00</p>
+        </div>
+        <div class="dato">
+          <h2 data-solo="es">Teléfono</h2><h2 data-solo="en">Phone</h2>
+          <p class="direccion"><a id="tel-1"></a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Otro día u horario -->
+    <section class="banda banda--tinta">
+      <div class="wrap otro-horario-banda">
+        <p class="otro-horario"><span data-t="taller.otroHorarioA"></span><a id="tel-2"></a><span data-t="taller.otroHorarioB"></span></p>
+      </div>
+    </section>
+
+    <!-- 4 · Día y hora -->
+    <section class="banda banda--papel">
+      <div class="wrap" id="reserva-bloque">
+        <div class="reserva">
+          <section aria-labelledby="paso1">
+            <h2 class="paso-titulo" id="paso1"><span>I.</span><span data-t="taller.paso1" style="color:inherit"></span></h2>
+            <div class="calendario">
+              <div class="cal-cabecera">
+                <button type="button" class="cal-nav" id="mes-ant" data-t-aria="taller.anterior">‹</button>
+                <h3 id="mes-titulo" aria-live="polite"></h3>
+                <button type="button" class="cal-nav" id="mes-sig" data-t-aria="taller.siguiente">›</button>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
+              <div class="cal-leyenda"><span data-t="taller.disponible"></span><span class="no" data-t="taller.noDisponible"></span></div>
+            </div>
+          </section>
+
+          <section aria-labelledby="paso2">
+            <h2 class="paso-titulo" id="paso2"><span>II.</span><span data-t="taller.paso2" style="color:inherit"></span></h2>
+            <div class="horas" id="horas"></div>
+            <p class="seleccion-cita" id="seleccion-cita"></p>
+          </section>
+        </div>
+
+        <!-- 5 · Tus datos -->
+        <section class="form-cita-caja" aria-labelledby="paso3">
+          <h2 class="paso-titulo" id="paso3"><span>III.</span><span data-t="taller.paso3" style="color:inherit"></span></h2>
+          <form id="form" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="nombre" data-t="taller.nombre"></label>
+                <input id="nombre" name="nombre" autocomplete="name" required></div>
+              <div class="field"><label for="movil" data-t="taller.movil"></label>
+                <input id="movil" name="movil" type="tel" autocomplete="tel" required></div>
+              <div class="field"><label for="email" data-t="form.email"></label>
+                <input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="fecha" data-t="taller.fecha"></label>
+                <input id="fecha" name="fecha" readonly required tabindex="-1"></div>
+              <div class="field"><label for="hora" data-t="taller.hora"></label>
+                <input id="hora" name="hora" readonly required tabindex="-1"></div>
+              <div class="field field--full"><label for="motivo" data-t="taller.motivo"></label>
+                <span class="ayuda-campo" id="motivo-ayuda" data-t="taller.motivoAyuda"></span>
+                <textarea id="motivo" name="motivo" rows="5" required aria-describedby="motivo-ayuda"></textarea></div>
+              <label class="check">
+                <input type="checkbox" id="acepto" required>
+                <span>
+                  <span data-solo="es">He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span>
+                  <span data-solo="en">I have read and accept the <a href="privacidad.html" target="_blank">privacy policy</a>.</span>
+                </span>
+              </label>
+              <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
+            <p class="field error" id="error-general" role="alert" hidden></p>
+            <div class="actions"><button class="btn" type="submit" id="enviar" data-t="taller.enviar"></button></div>
+            <p class="aviso-corto" data-t="taller.noConfirmada"></p>
+          </form>
+        </section>
+        <section class="form-pedido" id="resultado" hidden aria-live="polite"></section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/taller.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/envio.js"></script>
+  <script>
+  (function () {
+    var T = window.UKYDS_TALLER;
+    var esc = window.UKYDS_ENVIO.esc;
+    var sel = { fecha: null, hora: null };   // fecha en formato AAAA-MM-DD
+    var mes = null;                          // primer día del mes que se muestra
+    var enviado = false;
+
+    /* ---------- Fechas ---------- */
+    function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+    function deIso(s) { var p = s.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]); }
+    function min(hhmm) { var p = hhmm.split(":").map(Number); return p[0] * 60 + p[1]; }
+    function hhmm(m) { return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); }
+    var DESDE = deIso(T.desde), HASTA = deIso(T.hasta);
+
+    // Horas que se pueden pedir en un día (vacío = día no disponible)
+    function horasDe(d) {
+      if (d < DESDE || d > HASTA) return [];
+      if ((T.diasCerrados || []).indexOf(iso(d)) !== -1) return [];
+      var tramos = T.horario[d.getDay()] || [];
+      var paso = T.intervaloMinutos || 30, res = [];
+      var ahora = new Date(), esHoy = iso(ahora) === iso(d), minAhora = ahora.getHours() * 60 + ahora.getMinutes();
+      tramos.forEach(function (tr, i) {
+        for (var m = min(tr[0]); m + paso <= min(tr[1]); m += paso) {
+          if (esHoy && m <= minAhora) continue;     // no ofrecer horas que ya han pasado
+          res.push({ hora: hhmm(m), tramo: i });
+        }
+      });
+      return res;
+    }
+
+    function loc() { return window.UKYDS.idioma() === "en" ? "en-GB" : "es-ES"; }
+    function fechaLarga(s, l) {
+      return new Intl.DateTimeFormat(l || loc(), { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(deIso(s));
+    }
+
+    /* ---------- Calendario ---------- */
+    function pintarCalendario() {
+      var U = window.UKYDS;
+      var titulo = new Intl.DateTimeFormat(loc(), { month: "long", year: "numeric" }).format(mes);
+      document.getElementById("mes-titulo").textContent = titulo.charAt(0).toUpperCase() + titulo.slice(1);
+      var primero = new Date(DESDE.getFullYear(), DESDE.getMonth(), 1), ultimo = new Date(HASTA.getFullYear(), HASTA.getMonth(), 1);
+      document.getElementById("mes-ant").disabled = mes <= primero;
+      document.getElementById("mes-sig").disabled = mes >= ultimo;
+      document.getElementById("mes-ant").setAttribute("aria-label", U.t("taller.anterior"));
+      document.getElementById("mes-sig").setAttribute("aria-label", U.t("taller.siguiente"));
+
+      // Cabecera lunes→domingo
+      var html = "";
+      for (var i = 0; i < 7; i++) {
+        var ref = new Date(2024, 0, 1 + i); // 1 de enero de 2024 fue lunes
+        html += '<div class="cal-dow" aria-hidden="true">' + new Intl.DateTimeFormat(loc(), { weekday: "short" }).format(ref) + "</div>";
+      }
+      var desfase = (mes.getDay() + 6) % 7; // huecos antes del día 1
+      for (var h = 0; h < desfase; h++) html += '<span class="dia dia--vacio"></span>';
+      var diasMes = new Date(mes.getFullYear(), mes.getMonth() + 1, 0).getDate();
+      for (var dnum = 1; dnum <= diasMes; dnum++) {
+        var d = new Date(mes.getFullYear(), mes.getMonth(), dnum);
+        var libre = horasDe(d).length > 0, s = iso(d);
+        html += '<button type="button" class="dia" data-fecha="' + s + '"' + (libre ? "" : " disabled") +
+          ' aria-pressed="' + (sel.fecha === s) + '" aria-label="' + esc(fechaLarga(s)) + (libre ? "" : " · " + U.t("taller.noDisponible")) + '">' + dnum + "</button>";
+      }
+      var grid = document.getElementById("cal-grid");
+      grid.innerHTML = html;
+      grid.querySelectorAll(".dia[data-fecha]:not([disabled])").forEach(function (b) {
+        b.addEventListener("click", function () {
+          sel.fecha = b.dataset.fecha; sel.hora = null;
+          pintarCalendario(); pintarHoras();
+          var primeraHora = document.querySelector(".hora"); if (primeraHora && window.innerWidth < 860) primeraHora.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    }
+
+    function pintarHoras() {
+      var U = window.UKYDS, cont = document.getElementById("horas"), html = "";
+      if (!sel.fecha) {
+        html = '<p class="muted" style="grid-column:1/-1;margin:0">' + U.t("taller.eligeDia") + "</p>";
+      } else {
+        var horas = horasDe(deIso(sel.fecha));
+        if (!horas.length) html = '<p class="muted" style="grid-column:1/-1;margin:0">' + U.t("taller.sinHoras") + "</p>";
+        var tramoAnterior = -1;
+        horas.forEach(function (h) {
+          if (h.tramo !== tramoAnterior) {
+            html += "<h4>" + (h.tramo === 0 ? (U.idioma() === "en" ? "Morning" : "Mañana") : (U.idioma() === "en" ? "Afternoon" : "Tarde")) + "</h4>";
+            tramoAnterior = h.tramo;
+          }
+          html += '<button type="button" class="hora" data-hora="' + h.hora + '" aria-pressed="' + (sel.hora === h.hora) + '">' + h.hora + "</button>";
+        });
+      }
+      cont.innerHTML = html;
+      cont.querySelectorAll(".hora").forEach(function (b) {
+        b.addEventListener("click", function () { sel.hora = b.dataset.hora; pintarHoras(); });
+      });
+      // Resumen y campos del formulario
+      var fechaTxt = sel.fecha ? fechaLarga(sel.fecha) : "";
+      document.getElementById("fecha").value = fechaTxt || U.t("taller.sinElegir");
+      document.getElementById("hora").value = sel.hora || U.t("taller.sinElegir");
+      document.getElementById("seleccion-cita").innerHTML = sel.fecha
+        ? "<strong>" + esc(fechaTxt) + "</strong>" + (sel.hora ? " · <strong>" + esc(sel.hora) + "</strong>" : "")
+        : "";
+    }
+
+    function pintarTodo() {
+      if (enviado) return;
+      document.getElementById("direccion").textContent = T.direccion;
+      document.getElementById("mapa").href = T.mapa;
+      ["tel-1", "tel-2"].forEach(function (id) {
+        var a = document.getElementById(id); a.href = T.telefonoEnlace; a.textContent = T.telefono;
+      });
+      pintarCalendario(); pintarHoras();
+    }
+
+    /* ---------- Envío ---------- */
+    function marcar(input, mensaje) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (mensaje) {
+        input.setAttribute("aria-invalid", "true");
+        if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+        e.textContent = mensaje;
+      } else { input.removeAttribute("aria-invalid"); if (e) e.remove(); }
+    }
+
+    document.getElementById("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var U = window.UKYDS, form = ev.target, err = document.getElementById("error-general"), ok = true, primero = null;
+      // La fecha y la hora deben seguir siendo válidas en el momento de enviar
+      var valida = sel.fecha && sel.hora && horasDe(deIso(sel.fecha)).some(function (h) { return h.hora === sel.hora; });
+      ["nombre", "movil", "email", "motivo"].forEach(function (k) {
+        var i = form[k], v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = U.t("form.emailMal");
+        else if (k === "movil" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        marcar(i, msg); if (msg) { ok = false; primero = primero || i; }
+      });
+      var mensajes = [];
+      if (!valida) { mensajes.push(U.t("taller.errFecha")); ok = false; }
+      if (!document.getElementById("acepto").checked) { mensajes.push(U.idioma() === "en" ? "Please accept the privacy policy." : "Acepta la política de privacidad para enviar la solicitud."); ok = false; }
+      err.textContent = mensajes.join(" "); err.hidden = mensajes.length === 0;
+      if (primero) primero.focus();
+      if (!ok || form.botcheck.checked) return;
+
+      var d = { nombre: form.nombre.value.trim(), movil: form.movil.value.trim(), email: form.email.value.trim(), motivo: form.motivo.value.trim() };
+      var fechaES = fechaLarga(sel.fecha, "es-ES");
+      var fechaSolicitud = window.UKYDS_ENVIO.fechaSolicitud();
+      var asunto = "Solicitud de cita en el taller · " + d.nombre + " · " + sel.fecha.split("-").reverse().join("/") + " " + sel.hora;
+      var texto =
+        "SOLICITUD DE CITA EN EL TALLER (NO confirmada)\n" +
+        "Comprobar la disponibilidad y confirmar la cita personalmente con la clienta.\n\n" +
+        "Nombre y apellidos: " + d.nombre + "\n" +
+        "Móvil: " + d.movil + "\n" +
+        "Email: " + d.email + "\n" +
+        "Fecha solicitada: " + fechaES + "\n" +
+        "Hora solicitada: " + sel.hora + "\n\n" +
+        "MOTIVO DE LA VISITA:\n" + d.motivo + "\n\n" +
+        "Idioma de la web: " + (U.idioma() === "en" ? "Inglés" : "Español") + "\n" +
+        "Fecha de la solicitud: " + fechaSolicitud;
+
+      var boton = document.getElementById("enviar");
+      boton.disabled = true; boton.textContent = U.t("form.enviando");
+      window.UKYDS_ENVIO.enviar({
+        asunto: asunto, texto: texto,
+        campos: {
+          email: d.email,
+          "Tipo de solicitud": "CITA EN EL TALLER (no confirmada)",
+          "Nombre y apellidos": d.nombre, "Móvil": d.movil,
+          "Fecha solicitada": fechaES, "Hora solicitada": sel.hora,
+          "Motivo de la visita": d.motivo,
+          "Idioma de la web": U.idioma() === "en" ? "Inglés" : "Español",
+          "Fecha de la solicitud": fechaSolicitud
+        }
+      }).then(function (r) {
+        boton.disabled = false; boton.textContent = U.t("taller.enviar");
+        var res = document.getElementById("resultado");
+        if (r.modo === "prueba") {
+          res.innerHTML = window.UKYDS_ENVIO.cajaPrueba(U.t("form.pruebaTitulo"), U.t("form.pruebaTexto"), asunto, texto);
+          res.hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        enviado = true;
+        document.getElementById("reserva-bloque").innerHTML =
+          '<div class="aviso aviso--ok"><h2>' + U.t("taller.okTitulo") + "</h2><p>" + U.t("taller.okTexto") + "</p></div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (e) {
+        boton.disabled = false; boton.textContent = U.t("taller.enviar");
+        err.textContent = U.t(e && e.message === "config" ? "form.configError" : "form.error"); err.hidden = false;
+      });
+    });
+
+    document.getElementById("mes-ant").addEventListener("click", function () { mes = new Date(mes.getFullYear(), mes.getMonth() - 1, 1); pintarCalendario(); });
+    document.getElementById("mes-sig").addEventListener("click", function () { mes = new Date(mes.getFullYear(), mes.getMonth() + 1, 1); pintarCalendario(); });
+
+    document.addEventListener("ukyds:listo", function () {
+      // Si se llega desde Novias, se propone el motivo (la clienta puede cambiarlo)
+      var motivo = new URLSearchParams(location.search).get("motivo");
+      var campo = document.getElementById("motivo");
+      if (motivo === "novia" && campo && !campo.value) campo.value = window.UKYDS.t("taller.motivoNovia");
+      if (motivo === "alquiler" && campo && !campo.value) campo.value = window.UKYDS.t("taller.motivoAlquiler");
+      var hoy = new Date(); var base = hoy > DESDE ? hoy : DESDE;
+      if (base > HASTA) base = HASTA;
+      mes = new Date(base.getFullYear(), base.getMonth(), 1);
+      pintarTodo();
+    });
+    document.addEventListener("ukyds:idioma", pintarTodo);
+  })();
+  </script>
+</body>
+</html>

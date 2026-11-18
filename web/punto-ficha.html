@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Punto hecho a mano · UKYDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Punto hecho a mano · UKYDS">
+  <meta property="og:description" content="UKYDS · Ropa infantil antigua y vintage, punto hecho a mano, alquiler, novias y abanicos. Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/punto-ficha.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="punto">
+  <div id="site-header"></div>
+  <main class="wrap" id="ficha" style="padding-top: clamp(2rem, 5vw, 3.5rem)"></main>
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/punto.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/punto.js"></script>
+  <script>
+    // Elección actual de la clienta en esta ficha (se conserva al cambiar de idioma)
+    var eleccion = { talla: null, material: null, color: null };
+    var mensaje = "";
+
+    function pintar() {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, esc = A.esc;
+      var id = new URLSearchParams(location.search).get("id");
+      var m = A.modelo(id);
+      var main = document.getElementById("ficha");
+      if (!m) {
+        main.innerHTML = '<div class="empty"><p>' + U.t("pieza.noEncontrada") + '</p><a class="btn" href="punto.html">' + U.t("punto.verModelos") + "</a></div>";
+        return;
+      }
+      var nombre = U.tx(m.nombre);
+      document.title = nombre + " · " + U.t("nav.punto") + " · UKYDS";
+
+      // Tallas
+      var tallas = A.tallas().map(function (t, i) {
+        return '<button type="button" class="chip" data-talla="' + i + '" aria-pressed="' + (eleccion.talla === i) + '">' + esc(U.tx(t)) + "</button>";
+      }).join("");
+
+      // Materiales
+      var mats = A.materiales().map(function (mt) {
+        return '<button type="button" class="chip" data-material="' + mt.id + '" aria-pressed="' + (eleccion.material === mt.id) + '">' +
+          esc(U.tx(mt.nombre)) + "<small>" + esc(U.tx(mt.composicion)) + "</small></button>";
+      }).join("");
+
+      // Colores del material elegido
+      var bloqueColor;
+      if (!eleccion.material) {
+        bloqueColor = '<p class="muted" style="margin:0">' + U.t("punto.eligeMaterialPrimero") + "</p>";
+      } else {
+        var mt = A.material(eleccion.material);
+        var botones = A.colores(eleccion.material).map(function (c) {
+          var agot = c.estado === "agotado";
+          return '<button type="button" class="color-btn" data-color="' + esc(c.numero) + '" aria-pressed="' + (eleccion.color === c.numero) + '"' +
+            (agot ? " disabled" : "") + ' aria-label="' + esc(A.nombreColor(c)) + (agot ? " · " + U.t("punto.agotado") : "") + '">' +
+            A.muestra(c) + "<span>" + esc(c.numero) + "</span></button>";
+        }).join("");
+        botones += '<button type="button" class="color-btn color-btn--aconsejar" data-color="aconsejar" aria-pressed="' + (eleccion.color === "aconsejar") + '">' + U.t("punto.aconsejar") + "</button>";
+        var elegido = "";
+        if (eleccion.color === "aconsejar") elegido = '<p class="color-elegido"><em>' + U.t("punto.aconsejar") + "</em></p>";
+        else if (eleccion.color) {
+          var c = A.color(eleccion.material, eleccion.color);
+          if (c) elegido = '<p class="color-elegido">' + A.muestra(c, true) + "<span>" + U.t("punto.colorElegido") + ": " + esc(A.nombreColor(c)) + "</span></p>";
+        }
+        var porVerificar = A.colores(eleccion.material).some(function (c) { return c.estado === "por-verificar"; });
+        bloqueColor = '<div class="colores" role="group" aria-label="' + U.t("punto.color") + '">' + botones + "</div>" + elegido +
+          (porVerificar ? '<p class="nota-color">' + U.t("punto.colorPorVerificar") + "</p>" : "") +
+          (mt.referencia ? '<p class="nota-color"><a class="link" target="_blank" rel="noopener" href="' + esc(mt.referencia) + '">' + U.t("punto.verCarta") + "</a></p>" : "");
+      }
+
+      // Hueco para la foto: usa la de data/punto.js o, si no hay, img/punto/<id>.webp (o .jpg).
+      // Si no existe ninguna, se ve un marco con el nombre y «Fotografía próximamente».
+      var foto = (m.fotos && m.fotos[0]) || ("img/punto/" + m.id + ".webp");
+      var visual =
+        '<figure class="print main foto-punto">' +
+          '<div class="foto-pendiente" aria-hidden="true">' +
+            '<span class="fp-marca">UKYDS · ' + esc(U.t("nav.punto")) + "</span>" +
+            '<span class="fp-nombre">' + esc(nombre) + "</span>" +
+            '<span class="fp-texto">' + esc(U.t("punto.fotoProximamente")) + "</span>" +
+          "</div>" +
+          '<img src="' + esc(foto) + '" alt="' + esc(nombre) + '" onerror="UKYDS_FOTO_ALT(this)" onload="var r=this.naturalWidth/this.naturalHeight;if(r>1.05)this.classList.add(\'apaisada\');else if(r<0.8)this.classList.add(\'vertical\')">' +
+        "</figure>";
+
+      main.innerHTML =
+        '<p class="breadcrumb"><a href="punto.html">' + U.t("nav.punto") + "</a> · " + U.t(m.tipo === "conjunto" ? "punto.conjunto" : "punto.pieza") + "</p>" +
+        '<div class="pieza">' +
+          '<div class="gallery gallery--punto">' + visual + '<p class="foto-orientativa">' + U.t("punto.fotoOrientativa") + "</p></div>" +
+          '<div class="pieza-info" style="position:static">' +
+            '<p class="card-code">' + U.t(m.tipo === "conjunto" ? "punto.conjunto" : "punto.pieza") + " · " + U.t("nav.punto") + "</p>" +
+            "<h1>" + esc(nombre) + "</h1>" +
+            (m.piezas ? "<p><em>" + U.t("punto.incluye") + ":</em> " + esc(U.tx(m.piezas)) + "</p>" : "") +
+            '<p class="muted">' + esc(U.tx(m.descripcion)) + "</p>" +
+            (m.nota ? '<p class="nota-modelo">' + esc(U.tx(m.nota)) + "</p>" : "") +
+            (function () {
+              // Precio: exacto si ya hay talla y material; si no, «Desde…» o «Por consultar»
+              var p = A.precioLinea(m, eleccion.talla, eleccion.material);
+              var bloque = '<div class="bloque-precio">';
+              if (p) bloque += '<p class="price" id="precio">' + A.eur(p.total) + '</p><p class="desglose" id="desglose">' + esc(A.desglose(m, eleccion.talla, eleccion.material)) + "</p>";
+              else bloque += '<p class="price" id="precio">' + esc(A.precioTexto(m)) + "</p>" +
+                (A.tieneBase(m) ? '<p class="desglose" id="desglose">' + U.t("punto.calculaAlElegir") + "</p>" : "");
+              return bloque + '<p class="nota-precio">' + U.t("punto.notaPrecio") + "</p></div>";
+            })() +
+            '<div class="aviso-ficha"><h2>' + U.t("punto.avisoTitulo") + "</h2><p>" + U.t("punto.avisoLargo") + "</p></div>" +
+            '<div class="opciones">' +
+              '<div class="opcion"><span class="etiqueta" id="et-talla">' + U.t("punto.paso1") + '</span><div class="chips" role="group" aria-labelledby="et-talla">' + tallas + "</div></div>" +
+              '<div class="opcion"><span class="etiqueta" id="et-mat">' + U.t("punto.paso2") + '</span><div class="chips" role="group" aria-labelledby="et-mat">' + mats + "</div></div>" +
+              '<div class="opcion"><span class="etiqueta">' + U.t("punto.paso3") + "</span>" + bloqueColor + "</div>" +
+            "</div>" +
+            '<div class="actions" style="margin-top:1.5rem;margin-bottom:0"><button class="btn" type="button" id="solicitar">' + U.t("punto.solicitar") + "</button></div>" +
+            '<p class="pieza-contacto"><a class="btn btn--ghost btn--whatsapp" target="_blank" rel="noopener" href="' + esc(U.whatsapp(U.t("punto.waTexto").replace("{nombre}", nombre).replace("{url}", location.href.split("#")[0]))) + '"><span aria-hidden="true">✆</span> ' + U.t("pieza.preguntaWhatsapp") + "</a></p>" +
+            '<p class="aviso-corto">' + U.t("punto.avisoCorto") + "</p>" +
+            '<div class="ficha-mensaje" id="mensaje" aria-live="polite">' + mensaje + "</div>" +
+          "</div>" +
+        "</div>";
+
+      main.querySelectorAll("[data-talla]").forEach(function (b) {
+        b.addEventListener("click", function () { eleccion.talla = Number(b.dataset.talla); mensaje = ""; pintar(); });
+      });
+      main.querySelectorAll("[data-material]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (eleccion.material !== b.dataset.material) eleccion.color = null; // cada material tiene su carta
+          eleccion.material = b.dataset.material; mensaje = ""; pintar();
+        });
+      });
+      main.querySelectorAll("[data-color]").forEach(function (b) {
+        b.addEventListener("click", function () { eleccion.color = b.dataset.color; mensaje = ""; pintar(); });
+      });
+      document.getElementById("solicitar").addEventListener("click", function () {
+        var linea = { id: m.id, talla: eleccion.talla, material: eleccion.material, color: eleccion.color };
+        if (!A.completa(linea)) {
+          mensaje = '<p class="field error">' + U.t("punto.faltaOpcion") + "</p>";
+        } else {
+          A.anadir(linea);
+          U.avisoCarrito(nombre);
+          eleccion = { talla: null, material: null, color: null }; // lista para configurar otra pieza distinta
+          mensaje = '<div class="aviso aviso--ok"><p>' + U.t("punto.anadido") + '</p><p class="actions" style="margin:0.8rem 0 0">' +
+            '<a class="btn" href="seleccion.html">' + U.t("punto.revisar") + '</a><a class="link" href="punto.html">' + U.t("punto.seguir") + "</a></p></div>";
+        }
+        pintar();
+        var el = document.getElementById("mensaje"); if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

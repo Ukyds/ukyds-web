@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Piezas · UKYDS</title>
+  <meta name="description" content="Ropa infantil vintage de UKYDS. Prendas únicas organizadas por cápsulas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Piezas · UKYDS">
+  <meta property="og:description" content="Ropa infantil vintage de UKYDS. Prendas únicas organizadas por cápsulas.">
+  <meta property="og:url" content="https://ukyds.pages.dev/piezas.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="piezas" data-titulo="title.piezas">
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1 data-t="piezas.titulo"></h1>
+      <p class="lead" data-t="piezas.lead"></p>
+    </header>
+
+    <div class="filters">
+      <label><span data-t="piezas.filtroCapsula"></span>
+        <select id="f-capsula"></select>
+      </label>
+      <label><span data-t="filtro.tipo"></span>
+        <select id="f-tipo"></select>
+      </label>
+      <label><span data-t="filtro.precio"></span>
+        <select id="f-precio"></select>
+      </label>
+      <label><input type="checkbox" id="f-disponibles"> <span data-t="piezas.soloDisponibles"></span></label>
+      <span class="result-count" id="f-total" aria-live="polite"></span>
+    </div>
+
+    <div class="chips filtro-prendas" id="f-prendas" role="group"></div>
+
+    <div class="grid-piezas" id="grid"></div>
+    <p class="empty" id="vacio" hidden data-t="piezas.vacio"></p>
+    <div class="empty" id="sin-coincidencias" hidden>
+      <p data-t="filtro.ninguna"></p>
+      <button type="button" class="btn btn--ghost" id="quitar-filtros" data-t="filtro.quitar"></button>
+    </div>
+  </main>
+  <section class="showroom wrap" data-showroom aria-labelledby="showroom-titulo"></section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/capitulos.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script>
+    var sel = document.getElementById("f-capsula");
+    var chk = document.getElementById("f-disponibles");
+    var inicial = new URLSearchParams(location.search).get("capsula") || "";
+    var fTipo = document.getElementById("f-tipo"), fPrecio = document.getElementById("f-precio");
+
+    /* Tipo de prenda: mujer (talla de adulto o «mujer» en el nombre), hogar (cojines, fundas…) o bebé y niños */
+    function tipo(p) {
+      var t = String(p.talla || "").toLowerCase(), n = String((p.nombre && p.nombre.es) || "").toLowerCase();
+      if (/mujer|novia|señora/.test(n) || /^(3[2-9]|4[0-9]|xs|s|m|l|xl)\b/.test(t)) return "mujer";
+      if (/cojín|cojin|funda|capazo|cuna|manta|sábana|sabana/.test(n)) return "hogar";
+      return "bebe";
+    }
+    /* Tipo de prenda por su nombre (una prenda puede estar en dos: «Vestido / capa») */
+    var PRENDAS = [
+      ["baberos", /\bbaberos?\b/], ["jesusitos", /\bjesusitos?\b/], ["peleles", /\bpeleles?\b/], ["cuellos", /\bcuellos?\b/],
+      ["vestidos", /\bvestidos?\b/], ["batones", /\bbat[oó]n(es)?\b/], ["capas", /\bcapas?\b/], ["camisas", /\bcamisas?\b/]
+    ];
+    var prendaSel = new URLSearchParams(location.search).get("prenda") || "";
+    function esPrenda(p, id) {
+      var n = String((p.nombre && p.nombre.es) || "").toLowerCase(), r = PRENDAS.filter(function (x) { return x[0] === id; })[0];
+      return !!r && r[1].test(n);
+    }
+    function pintarPrendas() {
+      var U = window.UKYDS, C = window.UKYDS_CAT, todas = C.antiguas(), cont = document.getElementById("f-prendas");
+      var hay = PRENDAS.map(function (x) { return [x[0], todas.filter(function (p) { return esPrenda(p, x[0]); }).length]; }).filter(function (x) { return x[1] > 0; });
+      if (prendaSel && !hay.some(function (x) { return x[0] === prendaSel; })) prendaSel = "";
+      cont.setAttribute("aria-label", U.t("filtro.prenda"));
+      cont.innerHTML = '<button type="button" class="chip" data-prenda="" aria-pressed="' + (prendaSel === "") + '">' + U.t("filtro.todasPrendas") + "</button>" +
+        hay.map(function (x) { return '<button type="button" class="chip" data-prenda="' + x[0] + '" aria-pressed="' + (prendaSel === x[0]) + '">' + U.t("prenda." + x[0]) + " <small>" + x[1] + "</small></button>"; }).join("");
+      cont.querySelectorAll("[data-prenda]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          prendaSel = b.dataset.prenda;
+          try { var u = new URL(location.href); if (prendaSel) u.searchParams.set("prenda", prendaSel); else u.searchParams.delete("prenda"); history.replaceState(null, "", u); } catch (e) {}
+          pintarPrendas(); pintar();
+        });
+      });
+    }
+    function rangoPrecio(p) {
+      var C = window.UKYDS_CAT;
+      if (C.sinPrecio(p.precio)) return "consultar";
+      var v = Number(p.precio);
+      return v <= 100 ? "hasta100" : v <= 200 ? "100a200" : "mas200";
+    }
+    function opcionesFiltros() {
+      var U = window.UKYDS, C = window.UKYDS_CAT, todas = C.antiguas();
+      function cuenta(fn, v) { return todas.filter(function (p) { return fn(p) === v; }).length; }
+      var tv = fTipo.value, pv = fPrecio.value;
+      fTipo.innerHTML = '<option value="">' + U.t("filtro.todas") + "</option>" +
+        [["bebe", "filtro.bebe"], ["mujer", "filtro.mujer"], ["hogar", "filtro.hogar"]].filter(function (o) { return cuenta(tipo, o[0]) > 0; })
+          .map(function (o) { return '<option value="' + o[0] + '">' + U.t(o[1]) + " (" + cuenta(tipo, o[0]) + ")</option>"; }).join("");
+      fPrecio.innerHTML = '<option value="">' + U.t("filtro.cualquiera") + "</option>" +
+        [["hasta100", "filtro.hasta100"], ["100a200", "filtro.100a200"], ["mas200", "filtro.mas200"], ["consultar", "filtro.consultar"]].filter(function (o) { return cuenta(rangoPrecio, o[0]) > 0; })
+          .map(function (o) { return '<option value="' + o[0] + '">' + U.t(o[1]) + " (" + cuenta(rangoPrecio, o[0]) + ")</option>"; }).join("");
+      fTipo.value = tv; if (fTipo.value !== tv) fTipo.value = "";
+      fPrecio.value = pv; if (fPrecio.value !== pv) fPrecio.value = "";
+    }
+
+    // Solo se ofrecen capítulos y cápsulas publicados
+    function opciones() {
+      var U = window.UKYDS, C = window.UKYDS_CAT, actual = sel.value || inicial;
+      var validas = [];
+      var html = '<option value="">' + U.t("piezas.todas") + "</option>";
+      C.capitulosVisibles().forEach(function (c) {
+        var ks = C.capsulasVisibles(c);
+        if (!ks.length) return;
+        html += '<optgroup label="' + c.numero + ". " + C.esc(c.titulo) + '">' +
+          ks.map(function (k) { validas.push(k.codigo); return '<option value="' + k.codigo + '">' + k.codigo + " " + C.esc(k.titulo) + "</option>"; }).join("") +
+          "</optgroup>";
+      });
+      sel.innerHTML = html;
+      sel.value = validas.indexOf(actual) !== -1 ? actual : "";
+      // «Solo disponibles» solo tiene sentido si se muestran pendientes o vendidas
+      var cfg = window.UKYDS_CONFIG || {};
+      chk.closest("label").hidden = !(cfg.mostrarPendientes || cfg.mostrarVendidas);
+    }
+
+    function pintar() {
+      var C = window.UKYDS_CAT;
+      var lista = C.antiguas().filter(function (p) {
+        return (!sel.value || p.capsula === sel.value) && (!chk.checked || p.estado === "disponible") &&
+          (!fTipo.value || tipo(p) === fTipo.value) && (!fPrecio.value || rangoPrecio(p) === fPrecio.value) &&
+          (!prendaSel || esPrenda(p, prendaSel));
+      });
+      var filtrando = sel.value || fTipo.value || fPrecio.value || chk.checked || prendaSel;
+      document.getElementById("grid").innerHTML = lista.map(C.tarjeta).join("");
+      document.getElementById("vacio").hidden = lista.length > 0 || filtrando;
+      document.getElementById("sin-coincidencias").hidden = lista.length > 0 || !filtrando;
+      document.getElementById("f-total").textContent = C.plural(lista.length, "cap.pieza", "cap.piezas");
+    }
+
+    sel.addEventListener("change", pintar);
+    chk.addEventListener("change", pintar);
+    fTipo.addEventListener("change", pintar);
+    fPrecio.addEventListener("change", pintar);
+    document.getElementById("quitar-filtros").addEventListener("click", function () { sel.value = ""; fTipo.value = ""; fPrecio.value = ""; chk.checked = false; prendaSel = ""; pintarPrendas(); pintar(); });
+    document.addEventListener("ukyds:listo", function () { opciones(); opcionesFiltros(); pintarPrendas(); pintar(); });
+    document.addEventListener("ukyds:idioma", function () { opciones(); opcionesFiltros(); pintarPrendas(); pintar(); });
+  </script>
+</body>
+</html>

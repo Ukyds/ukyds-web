@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prenda de alquiler · UKYDS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Prenda de alquiler · UKYDS">
+  <meta property="og:description" content="UKYDS · Ropa infantil antigua y vintage, punto hecho a mano, alquiler, novias y abanicos. Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/alquiler-pieza.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="alquiler" data-titulo="title.alquiler">
+  <div id="site-header"></div>
+  <main class="wrap" id="pieza" style="padding-top: clamp(2rem, 5vw, 3.5rem)"></main>
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/alquiler.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/alquiler.js"></script>
+  <script>
+    var fotoActual = 0;
+
+    function pintar() {
+      var U = window.UKYDS, A = window.UKYDS_ALQ, esc = A.esc;
+      var codigo = new URLSearchParams(location.search).get("codigo");
+      var p = A.prenda(codigo);
+      var main = document.getElementById("pieza");
+      if (!p) {
+        main.innerHTML = '<div class="empty"><p>' + U.t("pieza.noEncontrada") + '</p><a class="btn" href="alquiler.html#prendas">' + U.t("alq.volver") + "</a></div>";
+        return;
+      }
+      var nombre = U.tx(p.nombre);
+      document.title = nombre + " · " + U.t("nav.alquiler") + " · UKYDS";
+      var cat = A.categoria(p.categoria);
+      var fotos = p.fotos || [];
+      if (fotoActual >= fotos.length) fotoActual = 0;
+
+      var thumbs = fotos.length > 1 ? '<div class="thumbs">' + fotos.map(function (f, i) {
+        return '<button type="button" data-foto="' + i + '" aria-current="' + (i === fotoActual) + '" aria-label="' + esc(nombre) + " " + (i + 1) + '"><img src="' + esc(f) + '" alt=""></button>';
+      }).join("") + "</div>" : "";
+
+      var accion;
+      if (A.solicitable(p)) {
+        var dentro = A.dentro(p.codigo);
+        accion = '<button class="btn' + (dentro ? " btn--ghost" : "") + '" type="button" id="btn-sel">' + U.t(dentro ? "alq.quitar" : "alq.anadir") + "</button>" +
+          (dentro ? '<a class="link" href="alquiler-solicitud.html">' + U.t("alq.verSolicitud") + "</a>" : "");
+      } else {
+        accion = '<button class="btn" type="button" disabled>' + U.t("alq.estado." + p.estado) + "</button>";
+      }
+
+      var det = "";
+      var desc = U.tx(p.descripcion);
+      if (desc) det += "<section><h2>" + U.t("pieza.descripcion") + "</h2><p>" + esc(desc) + "</p></section>";
+      det += "<section><h2>" + U.t("alq.tallaAprox") + "</h2><p" + (p.talla ? ">" + esc(p.talla) : ' class="muted">' + U.t("alq.tallaPendiente")) + "</p></section>";
+      det += "<section><h2>" + U.t("pieza.medidas") + "</h2>" +
+        ((p.medidas && p.medidas.length)
+          ? '<table class="medidas"><tbody>' + p.medidas.map(function (m) {
+              return "<tr><td>" + esc(U.tx(m.etiqueta)) + "</td><td>" + esc(m.valor) + "</td></tr>";
+            }).join("") + "</tbody></table>"
+          : '<p class="muted">' + U.t("pieza.medidasPendientes") + "</p>") + "</section>";
+      var cons = U.tx(p.conservacion);
+      if (cons) det += "<section><h2>" + U.t("pieza.conservacion") + "</h2><p>" + esc(cons) + "</p></section>";
+      var comp = p.composicion ? U.tx(p.composicion) : "";
+      if (comp) det += "<section><h2>" + U.t("pieza.composicion") + "</h2><p>" + esc(comp) + "</p></section>";
+
+      var foto = fotos[fotoActual]
+        ? '<img src="' + esc(fotos[fotoActual]) + '" alt="' + esc(nombre) + '">'
+        : A.hueco(p, false);
+
+      main.innerHTML =
+        '<p class="breadcrumb"><a href="alquiler.html">' + U.t("nav.alquiler") + "</a>" +
+          (cat ? ' · <a href="alquiler.html#' + cat.id + '">' + esc(U.tx(cat.nombre)) + "</a>" : "") + "</p>" +
+        (p.ejemplo ? '<div class="aviso aviso--borrador"><p>' + U.t("pieza.ejemploAviso") + "</p></div>" : "") +
+        '<div class="pieza">' +
+          '<div class="gallery gallery--punto">' +
+            '<figure class="print main foto-punto">' + foto + "</figure>" + thumbs +
+          "</div>" +
+          '<div class="pieza-info">' +
+            '<p class="card-code">' + U.t("pieza.codigo") + " " + esc(p.codigo) + (cat ? " · " + esc(U.tx(cat.nombre)) : "") + "</p>" +
+            "<h1>" + esc(nombre) + "</h1>" +
+            A.etiquetaEstado(p) +
+            '<p class="price price--consulta">' + U.t("alq.precioConsulta") + "</p>" +
+            '<p class="alq-fianza-ficha">' + esc(A.fianzaTexto(p)) + "</p>" +
+            '<div class="aviso-ficha"><h2>' + U.t("alq.avisoFichaTitulo") + "</h2><p>" + U.t("alq.avisoFicha") + "</p></div>" +
+            '<div class="actions">' + accion + "</div>" +
+            '<p class="pieza-contacto"><a class="btn btn--ghost btn--whatsapp" target="_blank" rel="noopener" href="' + esc(U.whatsapp(U.t("alq.waTexto").replace("{codigo}", p.codigo).replace("{nombre}", nombre).replace("{url}", location.href.split("#")[0]))) + '"><span aria-hidden="true">✆</span> ' + U.t("pieza.preguntaWhatsapp") + "</a></p>" +
+            '<div class="detalles">' + det + "</div>" +
+            '<p class="note"><a class="link" href="condiciones-alquiler.html">' + U.t("alq.leerCondiciones") + '</a> · <a class="link" href="taller.html?motivo=alquiler#paso1">' + U.t("alq.probarTaller") + "</a></p>" +
+          "</div>" +
+        "</div>";
+
+      var b = document.getElementById("btn-sel");
+      if (b) b.addEventListener("click", function () {
+        if (A.dentro(p.codigo)) A.quitar(p.codigo); else A.anadir(p.codigo);
+        pintar();
+      });
+      main.querySelectorAll("[data-foto]").forEach(function (t) {
+        t.addEventListener("click", function () { fotoActual = Number(t.dataset.foto); pintar(); });
+      });
+      var img = main.querySelector(".foto-punto img");
+      if (img) {
+        var marcar = function () { var r = img.naturalWidth / img.naturalHeight; if (r > 1.05) img.classList.add("apaisada"); else if (r < 0.8) img.classList.add("vertical"); };
+        if (img.complete && img.naturalWidth) marcar(); else img.addEventListener("load", marcar);
+      }
+    }
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  </script>
+</body>
+</html>

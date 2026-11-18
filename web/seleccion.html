@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carrito · UKYDS</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Carrito · UKYDS">
+  <meta property="og:description" content="UKYDS · Ropa infantil antigua y vintage, punto hecho a mano, alquiler, novias y abanicos. Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/seleccion.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="seleccion" data-titulo="title.seleccion">
+  <div id="site-header"></div>
+
+  <main class="wrap">
+    <header class="page-head">
+      <h1 data-t="nav.seleccion"></h1>
+      <p class="lead" data-t="sel.lead"></p>
+    </header>
+
+    <!-- Selección vacía -->
+    <div class="empty" id="vacia" hidden>
+      <p data-t="sel.vacia"></p>
+      <p class="actions" style="justify-content:center">
+        <a class="btn" href="piezas.html" data-t="sel.verPiezas"></a>
+        <a class="btn btn--ghost" href="punto.html" data-t="sel.verPunto"></a>
+        <a class="btn btn--ghost" href="abanicos.html" data-t="sel.verAbanicos"></a>
+      </p>
+    </div>
+
+    <!-- Selección con prendas y/o encargos de punto: un solo carrito -->
+    <div id="con-prendas" hidden>
+      <div class="seleccion">
+        <div class="sel-listas">
+          <section id="bloque-capsulas">
+            <ul class="lista-seleccion" id="lista"></ul>
+          </section>
+          <section id="bloque-punto">
+            <ul class="lista-encargo" id="lista-punto"></ul>
+          </section>
+          <section id="bloque-abanicos">
+            <ul class="lista-abanicos" id="lista-abanicos"></ul>
+          </section>
+          <section id="bloque-faldones">
+            <ul class="lista-abanicos" id="lista-faldones"></ul>
+          </section>
+          <section id="bloque-similares">
+            <ul class="lista-abanicos" id="lista-similares"></ul>
+          </section>
+        </div>
+        <aside class="resumen" aria-labelledby="resumen-titulo">
+          <h2 id="resumen-titulo" data-t="sel.resumen"></h2>
+          <div id="resumen-lineas"></div>
+          <div class="resumen-total"><span id="total-etiqueta" data-t="sel.total"></span><strong id="total"></strong></div>
+          <p class="note" id="nota-consultar" hidden></p>
+          <p class="note" id="nota-punto" hidden></p>
+          <p class="note" id="nota-abanicos" data-t="sel.abanicosConsultar" hidden></p>
+          <p class="note" id="nota-similares" data-t="sel.similaresConsultar" hidden></p>
+          <p class="note" id="nota-faldones" data-t="sel.faldonesConsultar" hidden></p>
+          <p class="note" id="nota-envio" data-t="sel.sinEnvio"></p>
+          <p class="sel-seguir"><a class="link" href="piezas.html" data-t="sel.seguirPiezas"></a> · <a class="link" href="punto.html" data-t="sel.seguirPunto"></a> · <a class="link" href="abanicos.html" data-t="sel.seguirAbanicos"></a></p>
+        </aside>
+      </div>
+
+      <!-- Formulario de solicitud (uno solo para todo) -->
+      <section class="form-pedido" id="bloque-form" aria-labelledby="form-titulo">
+        <h2 id="form-titulo" data-t="form.titulo"></h2>
+        <p class="muted" id="form-lead" data-t="form.lead"></p>
+        <p class="muted" id="form-lead-punto" data-t="form.leadPunto" hidden></p>
+
+        <form id="form" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="nombre" data-t="form.nombre"></label>
+              <input id="nombre" name="nombre" autocomplete="given-name" required></div>
+            <div class="field"><label for="apellidos" data-t="form.apellidos"></label>
+              <input id="apellidos" name="apellidos" autocomplete="family-name" required></div>
+            <div class="field"><label for="email" data-t="form.email"></label>
+              <input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="movil" data-t="form.movil"></label>
+              <input id="movil" name="movil" type="tel" autocomplete="tel" required></div>
+            <!-- Entrega: envío a domicilio o recogida en el taller -->
+            <fieldset class="field field--full entrega" id="entrega">
+              <legend><span data-t="entrega.titulo"></span> · <span data-t="entrega.pregunta"></span></legend>
+              <div class="tarjetas-opcion entrega-opciones">
+                <label class="tarjeta-opcion"><input type="radio" name="entrega" value="envio">
+                  <span><strong data-t="entrega.envio"></strong><small data-t="entrega.envioAyuda"></small></span></label>
+                <label class="tarjeta-opcion"><input type="radio" name="entrega" value="taller">
+                  <span><strong data-t="entrega.taller"></strong><small data-t="entrega.tallerAyuda"></small></span></label>
+              </div>
+              <p class="error" id="error-entrega" hidden></p>
+            </fieldset>
+
+            <div class="field--full campos-envio" id="campos-envio" hidden>
+              <h3 class="sel-subtitulo" data-t="entrega.direccion"></h3>
+              <div class="form-grid form-grid--direccion">
+                <div class="field"><label for="tipoVia" data-t="entrega.tipoVia"></label>
+                  <select id="tipoVia" name="tipoVia" data-envio><option value="" data-t="entrega.elige"></option><option value="calle" data-t="via.calle"></option><option value="avenida" data-t="via.avenida"></option><option value="plaza" data-t="via.plaza"></option><option value="paseo" data-t="via.paseo"></option><option value="ronda" data-t="via.ronda"></option><option value="camino" data-t="via.camino"></option><option value="carretera" data-t="via.carretera"></option><option value="glorieta" data-t="via.glorieta"></option><option value="travesia" data-t="via.travesia"></option><option value="urbanizacion" data-t="via.urbanizacion"></option><option value="otro" data-t="via.otro"></option></select></div>
+                <div class="field field--ancho"><label for="via" data-t="entrega.via"></label>
+                  <input id="via" name="via" autocomplete="address-line1" data-envio></div>
+                <div class="field"><label for="numero" data-t="entrega.numero"></label>
+                  <input id="numero" name="numero" data-envio></div>
+                <div class="field"><label for="bloque"><span data-t="entrega.bloque"></span> <span class="opt" data-t="form.opcional"></span></label>
+                  <input id="bloque" name="bloque"></div>
+                <div class="field"><label for="portal"><span data-t="entrega.portal"></span> <span class="opt" data-t="form.opcional"></span></label>
+                  <input id="portal" name="portal"></div>
+                <div class="field"><label for="escalera"><span data-t="entrega.escalera"></span> <span class="opt" data-t="form.opcional"></span></label>
+                  <input id="escalera" name="escalera"></div>
+                <div class="field"><label for="piso"><span data-t="entrega.piso"></span> <span class="opt" data-t="form.opcional"></span></label>
+                  <input id="piso" name="piso"></div>
+                <div class="field"><label for="puerta"><span data-t="entrega.puerta"></span> <span class="opt" data-t="form.opcional"></span></label>
+                  <input id="puerta" name="puerta"></div>
+                <div class="field"><label for="cp" data-t="form.cp"></label>
+                  <input id="cp" name="cp" autocomplete="postal-code" data-envio></div>
+                <div class="field"><label for="ciudad" data-t="form.ciudad"></label>
+                  <input id="ciudad" name="ciudad" autocomplete="address-level2" data-envio></div>
+                <div class="field"><label for="provincia" data-t="form.provincia"></label>
+                  <input id="provincia" name="provincia" autocomplete="address-level1" data-envio></div>
+                <div class="field"><label for="pais" data-t="form.pais"></label>
+                  <input id="pais" name="pais" autocomplete="country-name" value="España" data-envio></div>
+                <div class="field field--full"><label for="indicaciones"><span data-t="entrega.indicaciones"></span> <span class="opt" data-t="form.opcional"></span></label>
+                  <input id="indicaciones" name="indicaciones">
+                  <span class="ayuda-campo" data-t="entrega.indicacionesAyuda"></span></div>
+              </div>
+            </div>
+
+            <!-- Solo si hay encargos de punto -->
+            <div class="field--full campos-punto" id="campos-punto" hidden>
+              <h3 class="sel-subtitulo" data-t="sel.sobrePunto"></h3>
+              <div class="field"><label for="preferencias"><span data-t="punto.preferencias"></span> <span class="opt" data-t="form.opcional"></span></label>
+                <textarea id="preferencias" name="preferencias" rows="3"></textarea>
+                <span class="ayuda-campo" data-t="punto.preferenciasAyuda"></span></div>
+              <fieldset class="field campo-imagen">
+                <legend><span data-t="punto.imagenTitulo"></span> <span class="opt" data-t="form.opcional"></span></legend>
+                <p class="ayuda-campo" data-t="punto.imagenAyuda"></p>
+                <div class="field" id="imagen-directa" hidden>
+                  <label for="imagen" data-t="punto.imagenElegir"></label>
+                  <input id="imagen" name="imagen" type="file" accept="image/jpeg,image/png,image/webp">
+                  <div id="imagen-vista" class="imagen-vista" hidden></div>
+                </div>
+                <label class="check" id="imagen-despues"><input type="checkbox" id="imagenDespues"> <span data-t="punto.imagenDespues"></span></label>
+                <div class="field">
+                  <label for="inspiracion" data-t="punto.enlaceInspiracion"></label>
+                  <input id="inspiracion" name="inspiracion" inputmode="url" placeholder="https://">
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="field field--full"><label for="mensaje"><span data-t="form.mensaje"></span> <span class="opt" data-t="form.opcional"></span></label>
+              <textarea id="mensaje" name="mensaje" rows="4"></textarea></div>
+
+            <label class="check">
+              <input type="checkbox" id="acepto" required>
+              <span>
+                <span data-solo="es">He leído y acepto las <a href="condiciones.html" target="_blank">condiciones de compra</a> y la <a href="privacidad.html" target="_blank">política de privacidad</a>, y entiendo que esta solicitud no es una compra ni un pedido confirmado.</span>
+                <span data-solo="en">I have read and accept the <a href="condiciones.html" target="_blank">terms of purchase</a> and the <a href="privacidad.html" target="_blank">privacy policy</a>, and I understand this request is not a purchase or a confirmed order.</span>
+              </span>
+            </label>
+            <!-- Campo trampa contra spam: las personas no lo ven -->
+            <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </div>
+
+          <p class="field error" id="error-general" role="alert" hidden></p>
+          <div class="actions">
+            <button class="btn" type="submit" id="enviar" data-t="form.enviar"></button>
+          </div>
+          <p class="aviso-corto" id="aviso-punto-form" data-t="punto.avisoCorto" hidden></p>
+        </form>
+      </section>
+
+      <!-- Resultado del envío -->
+      <section class="form-pedido" id="resultado" hidden aria-live="polite"></section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="data/capitulos.js"></script>
+  <script src="data/productos.js"></script>
+  <script src="data/punto.js"></script>
+  <script src="data/abanicos.js"></script>
+  <script src="data/faldones.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/catalogo.js"></script>
+  <script src="js/punto.js"></script>
+  <script src="js/envio.js"></script>
+  <script src="js/abanicos.js"></script>
+  <script src="js/similares.js"></script>
+  <script src="js/faldones.js"></script>
+  <script>
+    var enviado = false;
+    var MAX_IMAGEN = 5 * 1024 * 1024;
+
+    function eurES(n) { return new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" }).format(n); }
+
+    /* ---------- Totales de todo el carrito ---------- */
+    function totales() {
+      var C = window.UKYDS_CAT, A = window.UKYDS_PUNTO_API, AB = window.UKYDS_ABAN_API;
+      var r = C.resumenSeleccion(), lineas = A.lineas(), tp = A.totalLineas(lineas);
+      var abanicos = AB.lineas(), ta = AB.totales(abanicos), similares = window.UKYDS_SIMILARES.lineas(), faldones = window.UKYDS_FALDONES_API.lineas();
+      return {
+        r: r, lineas: lineas, tp: tp, abanicos: abanicos, ta: ta, similares: similares, haySimilares: similares.length > 0, faldones: faldones, hayFaldones: faldones.length > 0,
+        total: r.total + (tp.suma || 0) + ta.suma,
+        hayCapsulas: r.validas.length + r.noDisponibles.length > 0,
+        hayPunto: lineas.length > 0,
+        hayAbanicos: abanicos.length > 0,
+        piezas: r.validas.length + lineas.length + abanicos.length + similares.length + faldones.length
+      };
+    }
+
+    /* ---------- Prendas de las cápsulas ---------- */
+    function filaCapsula(p, ok) {
+      var U = window.UKYDS, C = window.UKYDS_CAT, esc = C.esc;
+      if (p.oculta) { // prenda retirada u oculta: no se muestra ningún dato suyo
+        return '<li><div></div><div><p class="aviso-linea">' + U.t("sel.noDisponibleOculta") + '</p></div>' +
+          '<div class="right"><button class="btn-quitar" data-quitar="' + esc(p.codigo) + '">' + U.t("sel.quitar") + "</button></div></li>";
+      }
+      var ub = p.apartado ? null : C.ubicar(p.capsula), nombre = U.tx(p.nombre);
+      return "<li>" +
+        '<a class="print" href="pieza.html?codigo=' + encodeURIComponent(p.codigo) + '">' +
+          (C.portada(p) ? '<img src="' + esc(C.portada(p)) + '" alt="">' : "") + "</a>" +
+        "<div>" +
+          '<a class="name" href="pieza.html?codigo=' + encodeURIComponent(p.codigo) + '">' + esc(nombre) + "</a>" +
+          '<p class="meta">' + esc(p.codigo) + (ub ? " · " + ub.capsula.codigo + " " + esc(ub.capsula.titulo) : p.apartado ? " · " + esc(U.t("apartado." + p.apartado)) : "") + "</p>" +
+          (C.tono(p.codigo) ? '<p class="meta">' + U.t("pieza.tono") + ": " + esc(U.tx(C.tono(p.codigo).nombre)) + "</p>" : "") +
+          C.opcionesTexto(p, false).map(function (x) { return '<p class="meta">' + esc(x) + "</p>"; }).join("") +
+          (ok ? "" : '<p class="aviso-linea">' + U.t("sel.noDisponible") + "</p>") +
+        "</div>" +
+        '<div class="right">' + (ok && C.unidades(p) > 1 ? (function () {
+            var o = ""; for (var n = 1; n <= C.unidades(p); n++) o += '<option value="' + n + '"' + (C.cantidad(p.codigo) === n ? " selected" : "") + ">" + n + "</option>";
+            return '<label class="cantidad">' + U.t("sel.cantidad") + ' <select data-cantidad="' + esc(p.codigo) + '">' + o + "</select></label><br>";
+          })() : "") +
+          '<span class="price">' + C.precioLinea(p, ok ? C.cantidad(p.codigo) : 1) + "</span>" +
+          (ok && C.cantidad(p.codigo) > 1 && !C.sinPrecio(p.precio) ? '<br><span class="desglose-linea">' + C.cantidad(p.codigo) + " × " + C.precio(p.precio) + "</span>" : "") + "<br>" +
+          '<button class="btn-quitar" data-quitar="' + esc(p.codigo) + '">' + U.t("sel.quitar") + "</button></div>" +
+      "</li>";
+    }
+
+    /* ---------- Encargos de punto (se pueden cambiar aquí mismo) ---------- */
+    function opcionesColor(l) {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, esc = A.esc;
+      if (!l.material) return '<option value="">' + (U.idioma() === "en" ? "Choose a material first" : "Elige primero un material") + "</option>";
+      return '<option value="">' + U.t("punto.elige") + "</option>" +
+        '<option value="aconsejar"' + (l.color === "aconsejar" ? " selected" : "") + ">" + U.t("punto.aconsejar") + "</option>" +
+        A.colores(l.material).map(function (c) {
+          var agot = c.estado === "agotado";
+          return '<option value="' + esc(c.numero) + '"' + (l.color === c.numero ? " selected" : "") + (agot ? " disabled" : "") + ">" +
+            esc(A.nombreColor(c)) + (agot ? " · " + U.t("punto.agotado") : "") + "</option>";
+        }).join("");
+    }
+    function filaPunto(l, i) {
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, esc = A.esc;
+      var m = A.modelo(l.id);
+      var c = l.color && l.color !== "aconsejar" ? A.color(l.material, l.color) : null;
+      var muestra = c ? A.muestra(c, true) + "<span>" + esc(A.nombreColor(c)) + "</span>"
+        : (l.color === "aconsejar" ? "<em>" + U.t("punto.aconsejar") + "</em>" : "");
+      var p = A.precioLinea(m, l.talla, l.material);
+      return '<li data-uid="' + l.uid + '"' + (A.completa(l) ? "" : ' class="incompleta"') + ">" +
+        '<div class="linea-cabecera"><div><h3><a href="punto-ficha.html?id=' + encodeURIComponent(m.id) + '">' + esc(U.tx(m.nombre)) + "</a></h3>" +
+          (m.piezas ? '<p class="muted" style="margin:0">' + esc(U.tx(m.piezas)) + "</p>" : "") + "</div>" +
+          '<div style="text-align:right"><span class="price">' +
+            (p ? A.eur(p.total) + '</span><br><span class="desglose-linea">' + esc(A.desglose(m, l.talla, l.material)) : esc(A.precioTexto(m))) +
+            '</span><br><button type="button" class="btn-quitar" data-quitar-punto="' + l.uid + '">' + U.t("punto.quitar") + "</button></div></div>" +
+        '<div class="linea-opciones">' +
+          "<label>" + U.t("punto.talla") + '<select data-campo="talla"><option value="">' + U.t("punto.elige") + "</option>" +
+            A.tallas().map(function (t, j) { return '<option value="' + j + '"' + (String(l.talla) === String(j) ? " selected" : "") + ">" + esc(U.tx(t)) + "</option>"; }).join("") + "</select></label>" +
+          "<label>" + U.t("punto.material") + '<select data-campo="material"><option value="">' + U.t("punto.elige") + "</option>" +
+            A.materiales().map(function (mt) { return '<option value="' + mt.id + '"' + (l.material === mt.id ? " selected" : "") + ">" + esc(U.tx(mt.nombre)) + "</option>"; }).join("") + "</select></label>" +
+          "<label>" + U.t("punto.color") + '<select data-campo="color">' + opcionesColor(l) + "</select></label>" +
+          '<div class="muestra-actual">' + muestra + "</div>" +
+        "</div></li>";
+    }
+
+    /* ---------- Abanicos ---------- */
+    function filaAbanico(l) {
+      var U = window.UKYDS, AB = window.UKYDS_ABAN_API, esc = AB.esc, s = AB.tamano(l.tamano), p = AB.precio(l);
+      var ancla = { A: "nuestro-modelo", B: "diseno-personalizado", C: "cinta-modelos", D: "cinta-personalizada" }[l.modelo] || "";
+      return '<li data-uid="' + esc(l.uid) + '"><div class="linea-cabecera"><div>' +
+          '<h3><a href="abanicos.html#' + ancla + '">' + esc(AB.nombreModelo(l, false)) + "</a></h3>" +
+          '<ul class="abanico-detalles">' + AB.detalles(l).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul></div>" +
+          '<div style="text-align:right"><span class="price">' + esc(AB.precioTexto(l)) + "</span><br>" +
+          '<button type="button" class="btn-quitar" data-quitar-abanico="' + esc(l.uid) + '">' + U.t("sel.quitar") + "</button></div></div></li>";
+    }
+
+    /* ---------- Faldones con punto ---------- */
+    function filaFaldon(l) {
+      var U = window.UKYDS, FA = window.UKYDS_FALDONES_API, esc = FA.esc;
+      return '<li data-uid="' + esc(l.uid) + '"><div class="linea-cabecera"><div>' +
+          '<h3><a href="faldones.html#' + (l.tipo === "stock" ? "en-stock" : "disena") + '">' + esc(FA.nombre(l, false)) + "</a></h3>" +
+          '<ul class="abanico-detalles">' + FA.detalles(l).map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul></div>" +
+          '<div style="text-align:right"><span class="price">' + esc(FA.precioTexto(l)) + "</span><br>" +
+          '<button type="button" class="btn-quitar" data-quitar-faldon="' + esc(l.uid) + '">' + U.t("sel.quitar") + "</button></div></div></li>";
+    }
+
+    /* ---------- Prendas similares (bajo pedido) ---------- */
+    function filaSimilar(l) {
+      var U = window.UKYDS, C = window.UKYDS_CAT, SI = window.UKYDS_SIMILARES, esc = C.esc, p = SI.producto(l.codigo);
+      var talla = SI.tallaTexto(l, false);
+      return '<li data-uid="' + esc(l.uid) + '"><div class="linea-cabecera"><div>' +
+          '<h3><a href="pieza.html?codigo=' + encodeURIComponent(l.codigo) + '">' + esc(U.t("sel.similarDe")) + " " + esc(U.tx(p.nombre)) + "</a></h3>" +
+          '<ul class="abanico-detalles"><li>' + esc(l.codigo) + "</li>" +
+            (talla ? "<li>" + esc(U.t("sim.talla")) + ": " + esc(talla) + "</li>" : "") +
+            (l.comentario ? "<li>" + esc(U.t("sim.comentario")) + ": " + esc(l.comentario) + "</li>" : "") + "</ul></div>" +
+          '<div style="text-align:right"><span class="price">' + esc(U.t("aban.precioConsultar")) + "</span><br>" +
+          '<button type="button" class="btn-quitar" data-quitar-similar="' + esc(l.uid) + '">' + U.t("sel.quitar") + "</button></div></div></li>";
+    }
+
+    /* ---------- Entrega: envío a domicilio o recogida en el taller ---------- */
+    function entregaElegida() { var r = document.querySelector('input[name="entrega"]:checked'); return r ? r.value : ""; }
+    function actualizarEntrega() {
+      var envio = entregaElegida() === "envio";
+      document.getElementById("campos-envio").hidden = !envio;
+      document.querySelectorAll("[data-envio]").forEach(function (i) { if (envio) i.setAttribute("required", ""); else { i.removeAttribute("required"); marcar(i, ""); } });
+      if (entregaElegida()) document.getElementById("error-entrega").hidden = true;
+    }
+    document.querySelectorAll('input[name="entrega"]').forEach(function (r) { r.addEventListener("change", actualizarEntrega); });
+
+    function pintar() {
+      if (enviado) return;
+      var U = window.UKYDS, C = window.UKYDS_CAT, A = window.UKYDS_PUNTO_API, esc = C.esc;
+      var T = totales();
+      var hay = T.hayCapsulas || T.hayPunto || T.hayAbanicos || T.haySimilares || T.hayFaldones;
+      var bajoPedido = T.hayPunto || T.hayAbanicos || T.haySimilares || T.hayFaldones;
+      document.getElementById("vacia").hidden = hay;
+      document.getElementById("con-prendas").hidden = !hay;
+      if (!hay) return;
+
+      // Listas
+      document.getElementById("bloque-capsulas").hidden = !T.hayCapsulas;
+      document.getElementById("lista").innerHTML =
+        T.r.validas.map(function (p) { return filaCapsula(p, true); }).join("") +
+        T.r.noDisponibles.map(function (p) { return filaCapsula(p, false); }).join("");
+      document.getElementById("bloque-punto").hidden = !T.hayPunto;
+      document.getElementById("lista-punto").innerHTML = T.lineas.map(filaPunto).join("");
+      document.getElementById("bloque-abanicos").hidden = !T.hayAbanicos;
+      document.getElementById("lista-abanicos").innerHTML = T.abanicos.map(filaAbanico).join("");
+      document.getElementById("bloque-faldones").hidden = !T.hayFaldones;
+      document.getElementById("lista-faldones").innerHTML = T.faldones.map(filaFaldon).join("");
+      document.getElementById("bloque-similares").hidden = !T.haySimilares;
+      document.getElementById("lista-similares").innerHTML = T.similares.map(filaSimilar).join("");
+
+      // Resumen único
+      var lineas = T.r.validas.map(function (p) {
+        var n = C.cantidad(p.codigo);
+        return '<div class="resumen-linea"><span>' + esc(U.tx(p.nombre)) + (n > 1 ? " × " + n : "") + "</span><span>" + C.precioLinea(p, n) + "</span></div>";
+      }).concat(T.lineas.map(function (l) {
+        var m = A.modelo(l.id), p = A.precioLinea(m, l.talla, l.material);
+        return '<div class="resumen-linea"><span>' + esc(U.tx(m.nombre)) + ' <span class="muted">· ' + esc(U.t("sel.etiquetaPunto")) + "</span></span><span>" + (p ? A.eur(p.total) : esc(U.t("punto.porConsultar"))) + "</span></div>";
+      })).concat(T.abanicos.map(function (l) {
+        var AB = window.UKYDS_ABAN_API, s = AB.tamano(l.tamano), p = AB.precio(l), sub = AB.subtitulo(l);
+        return '<div class="resumen-linea"><span>' + esc(AB.nombreModelo(l, false)) + (sub ? ' <span class="muted">· ' + esc(sub) + "</span>" : "") + "</span><span>" +
+          esc(AB.precioTexto(l)) + "</span></div>";
+      })).concat(T.faldones.map(function (l) {
+        var FA = window.UKYDS_FALDONES_API;
+        return '<div class="resumen-linea"><span>' + esc(FA.nombre(l, false)) + "</span><span>" + esc(FA.precioTexto(l)) + "</span></div>";
+      })).concat(T.similares.map(function (l) {
+        var p = window.UKYDS_SIMILARES.producto(l.codigo);
+        return '<div class="resumen-linea"><span>' + esc(U.t("sel.similarDe")) + " " + esc(U.tx(p.nombre)) + ' <span class="muted">· ' + esc(U.t("sel.etiquetaSimilarCorta")) + "</span></span><span>" + esc(U.t("aban.precioConsultar")) + "</span></div>";
+      }));
+      document.getElementById("resumen-lineas").innerHTML = lineas.join("");
+      document.getElementById("total").textContent = C.precio(T.total);
+      var nc = document.getElementById("nota-consultar");
+      nc.textContent = T.r.aConsultar ? U.t(T.r.aConsultar === 1 ? "sel.unaConsultar" : "sel.variasConsultar").replace("{n}", T.r.aConsultar) : "";
+      nc.hidden = !T.r.aConsultar;
+      var np = document.getElementById("nota-punto");
+      var faltan = T.lineas.filter(function (l) { return !A.completa(l); }).length;
+      np.textContent = bajoPedido ? ((faltan ? U.t("sel.puntoFaltan") + " " : "") + U.t("sel.envioPuntoNota")) : "";
+      np.hidden = !bajoPedido;
+      document.getElementById("nota-envio").hidden = bajoPedido;
+      document.getElementById("nota-abanicos").hidden = !T.ta.aConsultar;
+      document.getElementById("nota-similares").hidden = !T.haySimilares;
+      document.getElementById("nota-faldones").hidden = !T.hayFaldones;
+
+      // Formulario
+      document.getElementById("bloque-form").hidden = T.piezas === 0;
+      document.getElementById("campos-punto").hidden = !T.hayPunto;
+      document.getElementById("aviso-punto-form").hidden = !T.hayPunto;
+      document.getElementById("form-lead").hidden = bajoPedido;
+      document.getElementById("form-lead-punto").hidden = !bajoPedido;
+      actualizarEntrega();
+      var activos = (window.UKYDS_CONFIG || {}).adjuntarImagenes === true;
+      document.getElementById("imagen-directa").hidden = !activos;
+      document.getElementById("imagen-despues").hidden = activos;
+
+      // Eventos
+      document.querySelectorAll("[data-cantidad]").forEach(function (sel) {
+        sel.addEventListener("change", function () { C.ponerCantidad(sel.dataset.cantidad, sel.value); });
+      });
+      document.querySelectorAll("[data-quitar]").forEach(function (b) {
+        b.addEventListener("click", function () { C.quitar(b.dataset.quitar); pintar(); });
+      });
+      document.querySelectorAll("#lista-punto select").forEach(function (s) {
+        s.addEventListener("change", function () {
+          var uid = s.closest("li").dataset.uid, cambio = {};
+          cambio[s.dataset.campo] = s.dataset.campo === "talla" ? (s.value === "" ? null : Number(s.value)) : (s.value || null);
+          if (s.dataset.campo === "material") cambio.color = null; // cada material tiene su propia carta
+          A.actualizar(uid, cambio);
+        });
+      });
+      document.querySelectorAll("[data-quitar-punto]").forEach(function (b) {
+        b.addEventListener("click", function () { A.quitar(b.dataset.quitarPunto); });
+      });
+      document.querySelectorAll("[data-quitar-faldon]").forEach(function (b) {
+        b.addEventListener("click", function () { window.UKYDS_FALDONES_API.quitar(b.dataset.quitarFaldon); });
+      });
+      document.querySelectorAll("[data-quitar-similar]").forEach(function (b) {
+        b.addEventListener("click", function () { window.UKYDS_SIMILARES.quitar(b.dataset.quitarSimilar); });
+      });
+      document.querySelectorAll("[data-quitar-abanico]").forEach(function (b) {
+        b.addEventListener("click", function () { window.UKYDS_ABAN_API.quitar(b.dataset.quitarAbanico); });
+      });
+    }
+
+    /* ---------- Imagen del diseño (encargos de punto) ---------- */
+    function adjuntosActivos() { return (window.UKYDS_CONFIG || {}).adjuntarImagenes === true; }
+    function validarImagen(silencio) {
+      var U = window.UKYDS, i = document.getElementById("imagen"), f = i.files && i.files[0], msg = "";
+      if (adjuntosActivos() && f) {
+        if (!/^image\/(jpeg|png|webp)$/.test(f.type)) msg = U.t("punto.imagenMal");
+        else if (f.size > MAX_IMAGEN) msg = U.t("punto.imagenGrande");
+      }
+      if (!silencio) marcar(i, msg);
+      return msg;
+    }
+    function imagenElegida() {
+      var i = document.getElementById("imagen");
+      return adjuntosActivos() && i.files && i.files[0] && !validarImagen(true) ? i.files[0] : null;
+    }
+    function pintarVista() {
+      var U = window.UKYDS, esc = window.UKYDS_CAT.esc, i = document.getElementById("imagen"), v = document.getElementById("imagen-vista");
+      var f = i.files && i.files[0];
+      if (!f || validarImagen()) { v.hidden = true; v.innerHTML = ""; return; }
+      v.innerHTML = '<img src="' + URL.createObjectURL(f) + '" alt=""><span>' + esc(f.name) + " · " + Math.round(f.size / 1024) + ' KB</span><button type="button" class="btn-quitar" id="quitar-imagen">' + U.t("punto.imagenQuitar") + "</button>";
+      v.hidden = false;
+      document.getElementById("quitar-imagen").addEventListener("click", function () { i.value = ""; pintarVista(); marcar(i, ""); });
+    }
+    document.getElementById("imagen").addEventListener("change", pintarVista);
+    function cajaBoceto(d, T) {
+      if (!T.hayAbanicos || !T.abanicos.some(function (l) { return l.boceto && !l.bocetoNombre; })) return "";
+      var U = window.UKYDS, asunto = "Boceto · " + d.nombre + " " + d.apellidos;
+      var cuerpo = "Hola, os envío el boceto de mi diseño personalizado.\n\nNombre: " + d.nombre + " " + d.apellidos + "\nMóvil: " + d.movil;
+      var wa = (window.UKYDS_CONFIG || {}).whatsapp || "34610187566";
+      return '<div class="aviso caja-imagen caja-boceto"><h2>' + U.t("aban.bocetoEnviarTitulo") + "</h2><p>" + U.t("aban.bocetoEnviarTexto") + "</p>" +
+        '<p class="actions"><a class="btn btn--whatsapp" id="boceto-whatsapp" target="_blank" rel="noopener" href="https://wa.me/' + wa + "?text=" + encodeURIComponent("Hola, soy " + d.nombre + " " + d.apellidos + ". Os envío el boceto de mi diseño personalizado (acabo de enviar la solicitud desde la web).") + '">' + U.t("aban.bocetoWhatsapp") + "</a>" +
+        '<a class="btn btn--ghost" id="boceto-correo" href="mailto:' + U.EMAIL + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo) + '">' + U.t("aban.bocetoCorreo") + "</a></p></div>";
+    }
+    function cajaImagen(d) {
+      if (!d.imagenDespues) return "";
+      var U = window.UKYDS, asunto = "Imagen del diseño · " + d.nombre + " " + d.apellidos;
+      var cuerpo = "Hola, os envío adjunta la imagen del diseño que quiero para mi encargo de punto.\n\nNombre: " + d.nombre + " " + d.apellidos + "\nMóvil: " + d.movil;
+      return '<div class="aviso caja-imagen"><h2>' + U.t("punto.imagenEnviarTitulo") + "</h2><p>" + U.t("punto.imagenEnviarTexto") + "</p>" +
+        '<p><a class="btn" id="enviar-imagen" href="mailto:' + U.EMAIL + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo) + '">' + U.t("punto.imagenEnviarBoton") + "</a></p></div>";
+    }
+
+    /* ---------- Validación ---------- */
+    function marcar(input, mensaje) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (mensaje) {
+        input.setAttribute("aria-invalid", "true");
+        if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+        e.textContent = mensaje;
+      } else {
+        input.removeAttribute("aria-invalid");
+        if (e) e.remove();
+      }
+    }
+    function validar(form) {
+      var U = window.UKYDS, ok = true, primero = null;
+      var ee = document.getElementById("error-entrega");
+      if (!entregaElegida()) { ee.textContent = U.t("entrega.falta"); ee.hidden = false; ok = false; primero = primero || document.querySelector('input[name="entrega"]'); }
+      else ee.hidden = true;
+      form.querySelectorAll(".field input[required], .field select[required]").forEach(function (i) {
+        var v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if (i.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = U.t("form.emailMal");
+        else if (i.type === "tel" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        marcar(i, msg);
+        if (msg) { ok = false; primero = primero || i; }
+      });
+      if (validarImagen()) { ok = false; primero = primero || document.getElementById("imagen"); }
+      var err = document.getElementById("error-general");
+      if (!document.getElementById("acepto").checked) {
+        err.textContent = U.t("form.aceptarMal"); err.hidden = false; ok = false;
+      } else { err.hidden = true; }
+      if (primero) primero.focus();
+      return ok;
+    }
+
+    /* ---------- Correo que recibe UKYDS (siempre en español) ---------- */
+    function construirCorreo(d, T) {
+      var C = window.UKYDS_CAT, A = window.UKYDS_PUNTO_API, ES = function (o) { return (o && (o.es || o.en)) || ""; };
+      var prendas = T.r.validas.map(function (p) {
+        var ub = p.apartado ? null : C.ubicar(p.capsula);
+        return "- " + p.codigo + " · " + (p.nombre.es || "") + (C.tono(p.codigo) ? " · TONO: " + ES(C.tono(p.codigo).nombre) : "") +
+          (p.bajoPedido ? " · BAJO PEDIDO (" + C.opcionesTexto(p, true).join(" · ") + " · modelo de punto, entredós y detalles: concretar por privado)"
+            : (C.opcionesTexto(p, true).length ? " · " + C.opcionesTexto(p, true).join(" · ").toUpperCase() : "")) +
+          (p.apartado === "disfraces" ? " · EDICIÓN ESPECIAL DISFRACES" : p.apartado === "pantalones" ? " · PANTALONES, PETOS Y RANITAS" : "") +
+          (ub ? " · Capítulo " + ub.capitulo.numero + " " + ub.capitulo.titulo + " · Cápsula " + ub.capsula.codigo + " " + ub.capsula.titulo : "") +
+          (C.sinPrecio(p.precio) ? (C.cantidad(p.codigo) > 1 ? " · " + C.cantidad(p.codigo) + " unidades" : "") + " · PRECIO A CONSULTAR (confirmar por correo)"
+            : C.cantidad(p.codigo) > 1 ? " · " + C.cantidad(p.codigo) + " unidades × " + eurES(p.precio) + " = " + eurES(p.precio * C.cantidad(p.codigo)) : " · " + (p.precioDesde === true ? "DESDE " + eurES(p.precio) + " (precio final a confirmar)" : eurES(p.precio)));
+      }).join("\n");
+      var punto = T.lineas.map(function (l, i) {
+        var m = A.modelo(l.id), mt = A.material(l.material), t = A.talla(Number(l.talla));
+        var color;
+        if (l.color === "aconsejar") color = "Prefiere que le aconsejes";
+        else {
+          var c = A.color(l.material, l.color);
+          var nombre = c && c.nombre ? (c.nombre.es || c.nombre.en) : "";
+          color = "Nº " + l.color + (nombre ? " (" + nombre + ")" : "") + (c && c.estado === "por-verificar" ? " · disponibilidad del color por verificar" : "");
+        }
+        var p = A.precioLinea(m, l.talla, l.material);
+        return (i + 1) + ". " + (m.tipo === "conjunto" ? "Conjunto: " : "Pieza: ") + ES(m.nombre) + (m.piezas ? " (" + ES(m.piezas) + ")" : "") + "\n" +
+          "   Talla: " + (t ? t.es : "—") + "\n   Material: " + (mt ? ES(mt.nombre) : "—") + "\n   Color: " + color + "\n" +
+          "   Precio: " + (p ? p.total + " € (base " + p.base + " € + talla " + p.talla + " € + " + (m.tipo === "conjunto" ? "suplemento de material por conjunto " : "suplemento de material por prenda ") + p.material + " €)" : "por consultar");
+      }).join("\n\n");
+      var AB = window.UKYDS_ABAN_API;
+      var abanicos = T.abanicos.map(AB.correo).join("\n\n");
+      var similares = T.similares.map(window.UKYDS_SIMILARES.correo).join("\n\n");
+      var faldones = T.faldones.map(window.UKYDS_FALDONES_API.correo).join("\n\n");
+      var totalAban = eurES(T.ta.suma) + (T.ta.aConsultar ? " + " + T.ta.aConsultar + " abanico(s) con diseño personalizado a consultar" : "");
+      var fecha = window.UKYDS_ENVIO.fechaSolicitud();
+      var totalCaps = eurES(T.r.total) + (T.r.aConsultar ? " + " + T.r.aConsultar + " prenda(s) con precio a consultar" : "");
+      var totalPunto = T.tp.completo ? eurES(T.tp.suma) : (T.tp.suma > 0 ? eurES(T.tp.suma) + " (" + T.tp.sinPrecio + " por consultar)" : "por consultar");
+      var texto =
+        "NUEVA SOLICITUD DE PEDIDO · NO es una compra ni un pedido confirmado\n" +
+        "Confirmar con la clienta disponibilidad, " + (d.entrega === "taller" ? "día y hora de recogida en el taller" : "coste del envío") + " y forma de pago" +
+          (T.hayPunto ? "; del encargo de punto: diseño, materiales, plazo de entrega y precio final" : "") +
+          (T.hayAbanicos ? "; de los abanicos y cintas: personalización, plazo de entrega y precio final" : "") +
+          (T.haySimilares ? "; de las prendas similares: opciones de tejido, plazo y precio" : "") +
+          (T.hayFaldones ? "; de los faldones: precio final y, si es diseño propio, opciones de tejido antiguo" : "") + ".\n\n" +
+        "DATOS DE LA CLIENTA\n" +
+        "Nombre: " + d.nombre + "\nApellidos: " + d.apellidos + "\nEmail: " + d.email + "\nMóvil: " + d.movil + "\n" +
+        "Idioma de la web: " + (window.UKYDS.idioma() === "en" ? "Inglés" : "Español") + "\n\n" +
+        "ENTREGA\n" + d.entregaTexto + "\n\n" +
+        (T.r.validas.length ? "PRENDAS DE LAS CÁPSULAS (" + T.r.validas.length + ")\n" + prendas + "\nSubtotal: " + totalCaps + "\n\n" : "") +
+        (T.hayPunto ? "ENCARGO DE PUNTO HECHO A MANO (" + T.lineas.length + ") · bajo pedido\n" + punto + "\nSubtotal: " + totalPunto + "\n" +
+          "Preferencias de diseño: " + (d.preferencias || "—") + "\nImagen del diseño: " + d.imagenTexto + "\nEnlace de inspiración: " + (d.inspiracion || "—") + "\n\n" : "") +
+        (T.hayFaldones ? "FALDONES CON PUNTO (" + T.faldones.length + ")\n" + faldones + "\n\n" : "") +
+        (T.haySimilares ? "PRENDAS SIMILARES BAJO PEDIDO (" + T.similares.length + ") · confeccionar con un tejido parecido\n" + similares + "\n\n" : "") +
+        (T.hayAbanicos ? "ABANICOS Y CINTAS BORDADOS A MANO (" + T.abanicos.length + ") · bajo pedido\n" + abanicos + "\nSubtotal: " + totalAban + "\n\n" : "") +
+        "TOTAL (sin gastos de envío): " + eurES(T.total) + ((T.r.aConsultar || (T.hayPunto && !T.tp.completo) || T.ta.aConsultar || T.haySimilares || T.hayFaldones) ? " + importes a consultar" : "") + "\n\n" +
+        "Comentarios: " + (d.mensaje || "—") + "\n\n" +
+        "Fecha de la solicitud: " + fecha;
+      return {
+        asunto: "Solicitud de pedido UKYDS · " + d.nombre + " " + d.apellidos + " · " + (T.total > 0 ? eurES(T.total) : "importe a consultar") +
+          (T.hayPunto ? " · incluye encargo de punto" : "") + (T.hayAbanicos ? " · incluye abanico o cinta" : "") + (T.haySimilares ? " · incluye prenda similar" : "") + (T.hayFaldones ? " · incluye faldón con punto" : "") +
+          (d.entrega === "taller" ? " · recogida en el taller" : " · envío"),
+        texto: texto, prendas: prendas || "—", punto: punto || "—", abanicos: abanicos || "—", similares: similares || "—", faldones: faldones || "—", fecha: fecha,
+        total: eurES(T.total), totalCaps: totalCaps, totalPunto: totalPunto, totalAban: totalAban
+      };
+    }
+
+    document.getElementById("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var U = window.UKYDS, A = window.UKYDS_PUNTO_API, form = ev.target;
+      var T = totales();
+      var err = document.getElementById("error-general");
+      if (!T.piezas) { err.textContent = U.t("form.sinPrendas"); err.hidden = false; return; }
+      if (T.lineas.some(function (l) { return !A.completa(l); })) {
+        pintar(); err.textContent = U.t("punto.faltanOpciones"); err.hidden = false;
+        var inc = document.querySelector("#lista-punto li.incompleta"); if (inc) inc.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+      if (!validar(form)) return;
+      if (form.botcheck.checked) return; // spam
+
+      var d = {};
+      ["nombre", "apellidos", "email", "movil", "via", "numero", "bloque", "portal", "escalera", "piso", "puerta", "cp", "ciudad", "provincia", "pais", "indicaciones", "mensaje", "preferencias", "inspiracion"].forEach(function (k) { d[k] = form[k].value.trim(); });
+      d.entrega = entregaElegida();
+      var tv = form.tipoVia.value, tvTexto = tv ? (window.UKYDS_TEXTOS && window.UKYDS_TEXTOS.es && window.UKYDS_TEXTOS.es["via." + tv]) || tv : "";
+      if (d.entrega === "envio") {
+        d.direccionLinea = [tvTexto + " " + d.via + ", nº " + d.numero,
+          d.bloque ? "Bloque " + d.bloque : "", d.portal ? "Portal " + d.portal : "", d.escalera ? "Escalera " + d.escalera : "",
+          d.piso ? "Piso " + d.piso : "", d.puerta ? "Puerta " + d.puerta : ""].filter(Boolean).join(", ");
+        d.entregaTexto = "Forma de entrega: ENVÍO A DOMICILIO (confirmar coste del envío)\n" +
+          "Dirección: " + d.direccionLinea + "\nCódigo postal: " + d.cp + "\nPoblación: " + d.ciudad + "\nProvincia: " + d.provincia + "\nPaís: " + d.pais +
+          "\nOtros datos para el repartidor: " + (d.indicaciones || "—");
+      } else {
+        d.direccionLinea = "—";
+        d.entregaTexto = "Forma de entrega: RECOGIDA EN EL TALLER (Calle Grafito 11, 41007 Sevilla) · acordar día y hora";
+      }
+      var archivo = T.hayPunto ? imagenElegida() : null;
+      d.imagenDespues = T.hayPunto && !archivo && document.getElementById("imagenDespues").checked;
+      d.imagenTexto = archivo ? "adjunta a esta solicitud (" + archivo.name + ", " + Math.round(archivo.size / 1024) + " KB)"
+        : (d.imagenDespues ? "la clienta la enviará por correo aparte (asunto «Imagen del diseño · " + d.nombre + " " + d.apellidos + "»)" : "—");
+      var res = document.getElementById("resultado");
+      var boton = document.getElementById("enviar");
+      boton.disabled = true; boton.textContent = U.t("form.enviando");
+      var AB = window.UKYDS_ABAN_API;
+      var conBoceto = T.abanicos.filter(function (l) { return l.boceto && l.bocetoNombre; });
+
+      AB.leerBocetos(conBoceto.map(function (l) { return l.uid; })).then(function (encontrados) {
+        // Si un boceto ya no está en este navegador, se pedirá por WhatsApp o correo
+        conBoceto.forEach(function (l) { if (!encontrados.some(function (e) { return e.uid === l.uid; })) l.bocetoNombre = ""; });
+        var archivos = (archivo ? [archivo] : []).concat(encontrados.map(function (e) { return e.archivo; }));
+        var peso = archivos.reduce(function (t, f) { return t + f.size; }, 0);
+        if (peso > 10 * 1024 * 1024) {
+          boton.disabled = false; boton.textContent = U.t("form.enviar");
+          err.textContent = U.t("sel.adjuntosGrandes"); err.hidden = false; return;
+        }
+        var correo = construirCorreo(d, T);
+        var campos = {
+          email: d.email,
+          "Tipo de solicitud": "SOLICITUD DE PEDIDO (no es una compra confirmada)" + (T.hayPunto ? " · incluye ENCARGO DE PUNTO bajo pedido" : "") + (T.hayAbanicos ? " · incluye ABANICO o CINTA bajo pedido" : "") + (T.haySimilares ? " · incluye PRENDA SIMILAR bajo pedido" : "") + (T.hayFaldones ? " · incluye FALDÓN CON PUNTO" : ""),
+          "Nombre": d.nombre, "Apellidos": d.apellidos, "Móvil": d.movil,
+          "Forma de entrega": d.entrega === "envio" ? "Envío a domicilio" : "Recogida en el taller (Calle Grafito 11, Sevilla)",
+          "Dirección de envío": d.direccionLinea,
+          "Código postal": d.entrega === "envio" ? d.cp : "—", "Población": d.entrega === "envio" ? d.ciudad : "—",
+          "Provincia": d.entrega === "envio" ? d.provincia : "—", "País": d.entrega === "envio" ? d.pais : "—",
+          "Otros datos para el repartidor": d.entrega === "envio" ? (d.indicaciones || "—") : "—",
+          "Prendas de las cápsulas": correo.prendas,
+          "Subtotal de las cápsulas": correo.totalCaps,
+          "Encargo de punto": correo.punto,
+          "Subtotal del punto": T.hayPunto ? correo.totalPunto : "—",
+          "Preferencias de diseño (punto)": d.preferencias || "—",
+          "Imagen del diseño": d.imagenTexto,
+          "Enlace de inspiración": d.inspiracion || "—",
+          "Faldones con punto": correo.faldones,
+          "Prendas similares (bajo pedido)": correo.similares,
+          "Abanicos y cintas": correo.abanicos,
+          "Subtotal de abanicos y cintas": T.hayAbanicos ? correo.totalAban : "—",
+          "Archivos adjuntos": archivos.length ? archivos.map(function (f) { return f.name; }).join(", ") : "—",
+          "Total (sin gastos de envío)": correo.total,
+          "Comentarios": d.mensaje || "—",
+          "Idioma de la web": U.idioma() === "en" ? "Inglés" : "Español",
+          "Fecha de la solicitud": correo.fecha
+        };
+        var pendiente = {
+          capsulas: T.r.validas.length > 0, punto: T.hayPunto, abanicos: T.hayAbanicos, similares: T.haySimilares, faldones: T.hayFaldones,
+          imagenDespues: d.imagenDespues, nombre: d.nombre, apellidos: d.apellidos, movil: d.movil,
+          bocetoFalta: T.abanicos.some(function (l) { return l.boceto && !l.bocetoNombre; })
+        };
+        return window.UKYDS_ENVIO.enviar({ asunto: correo.asunto, texto: correo.texto, campos: campos, archivos: archivos, pendiente: pendiente }).then(function (r) {
+          if (r.modo === "redirigiendo") { boton.textContent = U.t("sel.enviandoAdjuntos"); return; }
+          boton.disabled = false; boton.textContent = U.t("form.enviar");
+          if (r.modo === "prueba") {
+            res.innerHTML = window.UKYDS_ENVIO.cajaPrueba(U.t("form.pruebaTitulo"), U.t("form.pruebaTexto"), correo.asunto,
+              correo.texto + (archivos.length ? "\n\nARCHIVOS ADJUNTOS (se enviarían por FormSubmit): " + archivos.map(function (f) { return f.name; }).join(", ") : "")) +
+              cajaImagen(d) + cajaBoceto(d, T);
+            res.hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+          mostrarEnviado(pendiente, d, T);
+        });
+      }).catch(function (e) {
+        boton.disabled = false; boton.textContent = U.t("form.enviar");
+        err.textContent = U.t(e && e.message === "config" ? "form.configError" : e && e.message === "adjuntos" ? "sel.adjuntosNavegador" : "form.error"); err.hidden = false;
+      });
+    });
+
+    /* ---------- Solicitud enviada: vacía el carrito y lo confirma ---------- */
+    function mostrarEnviado(p, d, T) {
+      var U = window.UKYDS;
+      enviado = true;
+      U.guardarSeleccion([]); // vacía el carrito del navegador; NO cambia el estado de las prendas
+      window.UKYDS_PUNTO_API.vaciar();
+      window.UKYDS_ABAN_API.vaciar();
+      window.UKYDS_SIMILARES.vaciar();
+      window.UKYDS_FALDONES_API.vaciar();
+      var cont = document.getElementById("con-prendas");
+      document.getElementById("vacia").hidden = true;
+      cont.hidden = false;
+      cont.innerHTML =
+        '<div class="aviso aviso--ok"><h2>' + U.t("form.okTitulo") + "</h2>" +
+        (p.capsulas ? "<p>" + U.t("form.okTexto") + "</p>" : "") +
+        (p.punto ? "<p>" + U.t("punto.okTexto") + '</p><p class="aviso-corto">' + U.t("punto.avisoCorto") + "</p>" : "") +
+        (p.abanicos ? "<p>" + U.t("aban.okCarrito") + "</p>" : "") +
+        (p.similares ? "<p>" + U.t("sim.okTexto") + "</p>" : "") +
+        (p.faldones ? "<p>" + U.t("fal.okTexto") + "</p>" : "") + "</div>" +
+        (d ? cajaImagen(d) : "") + (T ? cajaBoceto(d, T) : "");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    // Vuelta de FormSubmit (envío con imágenes): seleccion.html?enviado=1
+    if (/[?&]enviado=1\b/.test(location.search)) {
+      var vuelta = window.UKYDS_ENVIO.recogerPendiente();
+      history.replaceState(null, "", location.pathname + location.hash);
+      if (vuelta) {
+        var dV = { nombre: vuelta.nombre || "", apellidos: vuelta.apellidos || "", movil: vuelta.movil || "", imagenDespues: !!vuelta.imagenDespues };
+        var TV = vuelta.bocetoFalta ? { hayAbanicos: true, abanicos: [{ boceto: true, bocetoNombre: "" }] } : null;
+        var mostrarV = function () { mostrarEnviado(vuelta, dV, TV); };
+        if (window.UKYDS && window.UKYDS.t) document.addEventListener("ukyds:listo", mostrarV, { once: true });
+        enviado = true;
+      }
+    }
+
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+    document.addEventListener("ukyds:seleccion", pintar);
+    document.addEventListener("ukyds:encargo", pintar);
+    document.addEventListener("ukyds:abanicos", pintar);
+    document.addEventListener("ukyds:similares", pintar);
+    document.addEventListener("ukyds:faldones", pintar);
+  </script>
+</body>
+</html>

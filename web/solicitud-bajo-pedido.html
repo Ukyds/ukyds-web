@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solicitar una prenda bajo pedido · UKYDS</title>
+  <meta name="description" content="Cuéntanos qué prenda buscas y la confeccionamos bajo pedido. UKYDS, Sevilla.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Solicitar una prenda bajo pedido · UKYDS">
+  <meta property="og:description" content="Cuéntanos qué prenda buscas y la confeccionamos bajo pedido. UKYDS, Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/solicitud-bajo-pedido.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="comprar" data-titulo="title.bajoPedido" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main id="principal">
+    <section class="banda banda--papel">
+      <div class="wrap bp-wrap" id="bp-bloque">
+        <p class="eyebrow"><a class="link" href="como-comprar.html#bajo-pedido" data-t="bp.volver"></a></p>
+        <h1 data-t="bp.titulo"></h1>
+        <p class="lead" data-t="bp.lead"></p>
+        <p data-t="bp.texto"></p>
+
+        <section class="form-cita-caja" aria-labelledby="bp-form-titulo">
+          <h2 id="bp-form-titulo" data-t="bp.formTitulo"></h2>
+          <form id="form" novalidate>
+            <div class="form-grid">
+              <div class="field field--full"><label for="para" data-t="bp.para"></label>
+                <select id="para" name="para" required>
+                  <option value="" data-t="punto.elige"></option>
+                  <option value="bebe" data-t="bp.paraBebe"></option>
+                  <option value="mujer" data-t="bp.paraMujer"></option>
+                  <option value="otro" data-t="bp.paraOtro"></option>
+                </select></div>
+              <div class="field field--full"><label for="busca" data-t="bp.busca"></label>
+                <span class="ayuda-campo" id="busca-ayuda" data-t="bp.buscaAyuda"></span>
+                <textarea id="busca" name="busca" rows="6" required aria-describedby="busca-ayuda"></textarea></div>
+              <div class="field"><label for="talla"><span data-t="bp.talla"></span> <span class="opcional" data-t="bp.opcional"></span></label>
+                <input id="talla" name="talla"></div>
+              <div class="field"><label for="cuando"><span data-t="bp.cuando"></span> <span class="opcional" data-t="bp.opcional"></span></label>
+                <input id="cuando" name="cuando" type="date"></div>
+              <div class="field"><label for="nombre" data-t="bp.nombre"></label>
+                <input id="nombre" name="nombre" autocomplete="name" required></div>
+              <div class="field"><label for="email" data-t="bp.email"></label>
+                <input id="email" name="email" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="movil" data-t="bp.movil"></label>
+                <input id="movil" name="movil" type="tel" autocomplete="tel" required></div>
+              <label class="check">
+                <input type="checkbox" id="acepto" required>
+                <span>
+                  <span data-solo="es">He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>, y entiendo que esta solicitud no es una compra ni un pedido confirmado.</span>
+                  <span data-solo="en">I have read and accept the <a href="privacidad.html" target="_blank">privacy policy</a>, and I understand this request is not a purchase or a confirmed order.</span>
+                </span>
+              </label>
+              <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            </div>
+            <p class="field error" id="error-general" role="alert" hidden></p>
+            <div class="actions"><button class="btn" type="submit" id="enviar" data-t="bp.enviar"></button></div>
+            <p class="aviso-corto" data-t="bp.aviso"></p>
+          </form>
+        </section>
+        <section class="form-pedido" id="resultado" hidden aria-live="polite"></section>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/envio.js"></script>
+  <script>
+  (function () {
+    function marcar(input, mensaje) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (mensaje) {
+        input.setAttribute("aria-invalid", "true");
+        if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+        e.textContent = mensaje;
+      } else { input.removeAttribute("aria-invalid"); if (e) e.remove(); }
+    }
+    var PARA = { bebe: "Bebé y niños", mujer: "Mujer", otro: "Otro" };
+
+    document.getElementById("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var U = window.UKYDS, form = ev.target, err = document.getElementById("error-general"), ok = true, primero = null;
+      ["para", "busca", "nombre", "email", "movil"].forEach(function (k) {
+        var i = form[k], v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = U.t("form.emailMal");
+        else if (k === "movil" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        marcar(i, msg); if (msg) { ok = false; primero = primero || i; }
+      });
+      var acepto = document.getElementById("acepto").checked;
+      if (!acepto) ok = false;
+      err.textContent = acepto ? "" : (U.idioma() === "en" ? "Please accept the privacy policy." : "Acepta la política de privacidad para enviar la solicitud.");
+      err.hidden = acepto;
+      if (primero) primero.focus();
+      if (!ok || form.botcheck.checked) return;
+
+      var d = {
+        para: PARA[form.para.value] || form.para.value, busca: form.busca.value.trim(), talla: form.talla.value.trim(),
+        cuando: form.cuando.value ? form.cuando.value.split("-").reverse().join("/") : "",
+        nombre: form.nombre.value.trim(), email: form.email.value.trim(), movil: form.movil.value.trim()
+      };
+      var fechaSolicitud = window.UKYDS_ENVIO.fechaSolicitud();
+      var asunto = "Solicitud de prenda bajo pedido · " + d.nombre + " · " + d.para;
+      var texto =
+        "SOLICITUD DE PRENDA BAJO PEDIDO (NO es una compra)\n" +
+        "Ponerse en contacto con la clienta para ver opciones, plazo y precio.\n\n" +
+        "Para: " + d.para + "\n" +
+        "Talla o medidas: " + (d.talla || "—") + "\n" +
+        "Para cuándo la necesita: " + (d.cuando || "—") + "\n\n" +
+        "LO QUE BUSCA:\n" + d.busca + "\n\n" +
+        "Nombre y apellidos: " + d.nombre + "\n" +
+        "Email: " + d.email + "\n" +
+        "Móvil: " + d.movil + "\n\n" +
+        "Idioma de la web: " + (U.idioma() === "en" ? "Inglés" : "Español") + "\n" +
+        "Fecha de la solicitud: " + fechaSolicitud;
+
+      var boton = document.getElementById("enviar");
+      boton.disabled = true; boton.textContent = U.t("form.enviando");
+      window.UKYDS_ENVIO.enviar({
+        asunto: asunto, texto: texto,
+        campos: {
+          "Tipo de solicitud": "PRENDA BAJO PEDIDO",
+          "Para": d.para, "Lo que busca": d.busca,
+          "Talla o medidas": d.talla || "—", "Para cuándo": d.cuando || "—",
+          "Nombre y apellidos": d.nombre, "email": d.email, "Móvil": d.movil,
+          "Idioma de la web": U.idioma() === "en" ? "Inglés" : "Español",
+          "Fecha de la solicitud": fechaSolicitud
+        }
+      }).then(function (r) {
+        boton.disabled = false; boton.textContent = U.t("bp.enviar");
+        var res = document.getElementById("resultado");
+        if (r.modo === "prueba") {
+          res.innerHTML = window.UKYDS_ENVIO.cajaPrueba(U.t("form.pruebaTitulo"), U.t("form.pruebaTexto"), asunto, texto);
+          res.hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        document.getElementById("bp-bloque").innerHTML =
+          '<div class="aviso aviso--ok"><h2>' + U.t("bp.okTitulo") + "</h2><p>" + U.t("bp.okTexto") + '</p><p class="actions" style="margin:1rem 0 0"><a class="btn btn--ghost" href="index.html">' + U.t("bp.inicio") + "</a></p></div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (e) {
+        boton.disabled = false; boton.textContent = U.t("bp.enviar");
+        err.textContent = U.t(e && e.message === "config" ? "form.configError" : "form.error"); err.hidden = false;
+      });
+    });
+  })();
+  </script>
+</body>
+</html>

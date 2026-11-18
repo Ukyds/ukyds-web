@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jesusito bajo pedido · UKYDS</title>
+  <meta name="description" content="Encarga un jesusito bajo pedido: elige la talla, el tejido y el lazo de raso. Desde 95 €. UKYDS, Sevilla.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Jesusito bajo pedido · UKYDS">
+  <meta property="og:description" content="Encarga un jesusito bajo pedido: elige la talla, el tejido y el lazo de raso. Desde 95 €. UKYDS, Sevilla.">
+  <meta property="og:url" content="https://ukyds.pages.dev/jesusito-bajo-pedido.html">
+  <meta property="og:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ukyds.pages.dev/img/compartir.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="comprar" data-titulo="title.jesusitoBP" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main id="principal">
+    <section class="banda banda--papel">
+      <div class="wrap bp-wrap jbp" id="bp-bloque">
+        <p class="eyebrow"><a class="link" href="como-comprar.html#bajo-pedido" data-t="bp.volver"></a></p>
+        <h1><span data-solo="es">Jesusito bajo pedido</span><span data-solo="en">Made-to-order jesusito romper</span></h1>
+        <p class="price jbp-precio"><span data-solo="es">Desde 95 €</span><span data-solo="en">From €95</span></p>
+        <p class="lead">
+          <span data-solo="es">Te lo confeccionamos en la talla que necesites. Elige el tejido, si lo quieres con lazo de raso en el hombro y de qué color.</span>
+          <span data-solo="en">We make it in the size you need. Choose the fabric, whether you'd like a satin bow on the shoulder, and its colour.</span>
+        </p>
+        <p class="muted">
+          <span data-solo="es">El precio final depende del tejido que elijas. Te lo confirmaremos antes de empezar; enviar la solicitud no es una compra y no se paga nada todavía.</span>
+          <span data-solo="en">The final price depends on the fabric you choose. We'll confirm it before we start; sending the request is not a purchase and nothing is paid yet.</span>
+        </p>
+
+        <div class="jbp-fotos">
+          <figure class="print"><img src="img/jesusito/jesusito-foto-1.webp" alt="Bebé con jesusito blanco con volantes de bordado y lazos de raso en los hombros, visto desde arriba"></figure>
+          <figure class="print"><img src="img/jesusito/jesusito-foto-2.webp" alt="Bebé gateando con jesusito blanco abotonado a la espalda, con volante de bordado y lazos de raso en los hombros"></figure>
+        </div>
+
+        <section class="form-cita-caja" aria-labelledby="jbp-form-titulo">
+          <h2 id="jbp-form-titulo"><span data-solo="es">Diseña tu jesusito</span><span data-solo="en">Design your jesusito</span></h2>
+          <form id="form" novalidate>
+
+            <fieldset class="jbp-paso" id="paso-talla">
+              <legend><span class="jbp-num">1</span> <span data-solo="es">Talla</span><span data-solo="en">Size</span></legend>
+              <div class="chips" id="tallas" role="group"></div>
+              <p class="error-tono" id="err-talla" role="alert" hidden><span data-solo="es">Elige la talla.</span><span data-solo="en">Choose a size.</span></p>
+            </fieldset>
+
+            <fieldset class="jbp-paso" id="paso-tejido">
+              <legend><span class="jbp-num">2</span> <span data-solo="es">Tejido</span><span data-solo="en">Fabric</span></legend>
+              <p class="muted jbp-ayuda"><span data-solo="es">Toca el tejido que más te guste. Puedes ampliarlo para verlo de cerca.</span><span data-solo="en">Tap the fabric you like best. You can enlarge it to see it up close.</span></p>
+              <div class="jbp-tejidos" id="tejidos"></div>
+              <figure class="jbp-video">
+                <video src="img/jesusito/jesusito-tejido-2.mp4" poster="img/jesusito/jesusito-tejido-2-poster.webp" muted loop playsinline controls preload="none"></video>
+                <figcaption><span data-solo="es">El tejido 2, de cerca</span><span data-solo="en">Fabric 2, up close</span></figcaption>
+              </figure>
+              <p class="error-tono" id="err-tejido" role="alert" hidden><span data-solo="es">Elige el tejido.</span><span data-solo="en">Choose a fabric.</span></p>
+            </fieldset>
+
+            <fieldset class="jbp-paso" id="paso-lazo">
+              <legend><span class="jbp-num">3</span> <span data-solo="es">¿Lazo en el hombro?</span><span data-solo="en">Bow on the shoulder?</span></legend>
+              <div class="chips" role="group">
+                <button type="button" class="chip" data-lazo="si"><span data-solo="es">Sí, con lazo</span><span data-solo="en">Yes, with a bow</span></button>
+                <button type="button" class="chip" data-lazo="no"><span data-solo="es">Sin lazo</span><span data-solo="en">No bow</span></button>
+              </div>
+              <div class="jbp-cond" id="bloque-color" style="display:none">
+                <p class="etiqueta jbp-sub"><span data-solo="es">Color del lazo de raso</span><span data-solo="en">Satin ribbon colour</span></p>
+                <div class="chips" id="colores" role="group"></div>
+              </div>
+              <p class="error-tono" id="err-lazo" role="alert" hidden></p>
+            </fieldset>
+
+            <fieldset class="jbp-paso" id="paso-evento">
+              <legend><span class="jbp-num">4</span> <span data-solo="es">¿Es para un evento?</span><span data-solo="en">Is it for an event?</span></legend>
+              <div class="chips" role="group">
+                <button type="button" class="chip" data-evento="si"><span data-solo="es">Sí</span><span data-solo="en">Yes</span></button>
+                <button type="button" class="chip" data-evento="no"><span data-solo="es">No</span><span data-solo="en">No</span></button>
+              </div>
+              <div class="jbp-cond field" id="bloque-fecha" style="display:none">
+                <label for="fecha"><span data-solo="es">Fecha del evento</span><span data-solo="en">Date of the event</span></label>
+                <input id="fecha" name="fecha" type="date">
+              </div>
+              <p class="error-tono" id="err-evento" role="alert" hidden></p>
+            </fieldset>
+
+            <fieldset class="jbp-paso">
+              <legend><span class="jbp-num">5</span> <span data-solo="es">Tus datos</span><span data-solo="en">Your details</span></legend>
+              <div class="form-grid">
+                <div class="field field--full"><label for="obs"><span data-solo="es">Observaciones</span><span data-solo="en">Comments</span> <span class="opcional" data-t="bp.opcional"></span></label>
+                  <textarea id="obs" name="obs" rows="4"></textarea></div>
+                <div class="field"><label for="nombre" data-t="bp.nombre"></label>
+                  <input id="nombre" name="nombre" autocomplete="name" required></div>
+                <div class="field"><label for="email" data-t="bp.email"></label>
+                  <input id="email" name="email" type="email" autocomplete="email" required></div>
+                <div class="field"><label for="movil" data-t="bp.movil"></label>
+                  <input id="movil" name="movil" type="tel" autocomplete="tel" required></div>
+                <label class="check">
+                  <input type="checkbox" id="acepto" required>
+                  <span>
+                    <span data-solo="es">He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>, y entiendo que esta solicitud no es una compra ni un pedido confirmado.</span>
+                    <span data-solo="en">I have read and accept the <a href="privacidad.html" target="_blank">privacy policy</a>, and I understand this request is not a purchase or a confirmed order.</span>
+                  </span>
+                </label>
+                <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              </div>
+            </fieldset>
+
+            <div class="jbp-resumen" id="resumen" aria-live="polite"></div>
+            <p class="field error" id="error-general" role="alert" hidden></p>
+            <div class="actions"><button class="btn" type="submit" id="enviar"><span data-solo="es">Enviar solicitud de pedido</span><span data-solo="en">Send order request</span></button></div>
+            <p class="aviso-corto" data-t="bp.aviso"></p>
+          </form>
+        </section>
+        <section class="form-pedido" id="resultado" hidden aria-live="polite"></section>
+      </div>
+    </section>
+  </main>
+
+  <div class="jbp-lightbox" id="lightbox" hidden>
+    <button type="button" class="jbp-cerrar" id="lb-cerrar" aria-label="Cerrar">×</button>
+    <img id="lb-img" alt="">
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/envio.js"></script>
+  <script>
+  (function () {
+    /* ---------- Opciones (cámbialas aquí) ---------- */
+    var TALLAS = [
+      { es: "1–3 meses", en: "1–3 months" }, { es: "3–6 meses", en: "3–6 months" }, { es: "6–9 meses", en: "6–9 months" },
+      { es: "9–12 meses", en: "9–12 months" }, { es: "12–18 meses", en: "12–18 months" }, { es: "18–24 meses", en: "18–24 months" },
+      { es: "2 años", en: "2 years" }
+    ];
+    var TEJIDOS = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return { n: n, foto: "img/jesusito/jesusito-tejido-" + n + ".webp" }; });
+    // Tejido 8: solo queda tela para 1 unidad, hasta la talla 6–9 meses (índice 2 de TALLAS)
+    TEJIDOS[7].maxTalla = 2;
+    TEJIDOS[7].nota = { es: "Solo queda tejido para 1 unidad, hasta talla 6–9 meses", en: "Only enough fabric left for 1 piece, up to size 6–9 months" };
+    var COLORES = [
+      { id: "rosa", es: "Rosa", en: "Pink", foto: "img/jesusito/lazo-rosa.webp" },
+      { id: "rosa-bebe", es: "Rosa bebé", en: "Baby pink", foto: "img/jesusito/lazo-rosa-bebe.webp" },
+      { id: "rosa-maquillaje", es: "Rosa maquillaje", en: "Make-up pink", foto: "img/jesusito/lazo-rosa-maquillaje.webp" },
+      { id: "rosa-empolvado", es: "Rosa empolvado", en: "Powder pink", foto: "img/jesusito/lazo-rosa-empolvado.webp" },
+      { id: "celeste-bebe", es: "Celeste bebé", en: "Baby blue", foto: "img/jesusito/lazo-celeste-bebe.webp" }
+    ];
+
+    var S = { talla: null, tejido: null, lazo: null, color: null, evento: null };
+    var U, en;
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function txt(o) { return en ? (o.en || o.es) : o.es; }
+    function pulsado(sel, attr, val) { document.querySelectorAll(sel).forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute(attr) === String(val))); }); }
+
+    function pintar() {
+      U = window.UKYDS; en = U.idioma() === "en";
+      document.getElementById("tallas").innerHTML = TALLAS.map(function (t, i) {
+        var bloq = S.tejido != null && TEJIDOS[S.tejido].maxTalla != null && i > TEJIDOS[S.tejido].maxTalla;
+        return '<button type="button" class="chip' + (bloq ? " chip--agotada" : "") + '" data-talla="' + i + '" aria-pressed="' + (S.talla === i) + '"' + (bloq ? " disabled" : "") + ">" + esc(txt(t)) + "</button>";
+      }).join("");
+      document.getElementById("tejidos").innerHTML = TEJIDOS.map(function (t, i) {
+        var nombre = (en ? "Fabric " : "Tejido ") + t.n;
+        return '<div class="jbp-tejido"><button type="button" class="jbp-tejido-btn" data-tejido="' + i + '" aria-pressed="' + (S.tejido === i) + '">' +
+          '<img src="' + t.foto + '" alt="' + esc(nombre) + '" loading="lazy"><span>' + esc(nombre) + "</span></button>" +
+          (t.nota ? '<p class="jbp-nota">' + esc(txt(t.nota)) + "</p>" : "") +
+          '<button type="button" class="jbp-ampliar" data-ampliar="' + i + '" aria-label="' + (en ? "Enlarge " : "Ampliar ") + esc(nombre) + '">' + (en ? "Enlarge" : "Ampliar") + "</button></div>";
+      }).join("");
+      document.getElementById("colores").innerHTML = COLORES.map(function (c, i) {
+        return '<button type="button" class="chip chip-tono" data-color="' + i + '" aria-pressed="' + (S.color === i) + '">' +
+          '<span class="circulo-tono jbp-circulo" style="background-image:url(' + c.foto + ')" aria-hidden="true"></span>' + esc(txt(c)) + "</button>";
+      }).join("");
+      document.getElementById("err-lazo").textContent = en ? "Tell us whether you want a bow and, if so, its colour." : "Indica si quieres lazo y, en ese caso, el color.";
+      document.getElementById("err-evento").textContent = en ? "Tell us whether it's for an event and, if so, the date." : "Indica si es para un evento y, en ese caso, la fecha.";
+      document.getElementById("lb-cerrar").setAttribute("aria-label", en ? "Close" : "Cerrar");
+      pulsado("[data-lazo]", "data-lazo", S.lazo); pulsado("[data-evento]", "data-evento", S.evento);
+      resumen();
+    }
+
+    function resumen() {
+      var r = [];
+      if (S.talla != null) r.push(txt(TALLAS[S.talla]));
+      if (S.tejido != null) r.push((en ? "Fabric " : "Tejido ") + TEJIDOS[S.tejido].n);
+      if (S.lazo === "si") r.push((en ? "satin bow" : "lazo de raso") + (S.color != null ? " " + txt(COLORES[S.color]).toLowerCase() : ""));
+      if (S.lazo === "no") r.push(en ? "no bow" : "sin lazo");
+      document.getElementById("resumen").innerHTML = r.length ? "<p><strong>" + (en ? "Your jesusito: " : "Tu jesusito: ") + "</strong>" + esc(r.join(" · ")) + "</p>" : "";
+    }
+
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-talla")) { S.talla = Number(b.dataset.talla); pulsado("[data-talla]", "data-talla", S.talla); document.getElementById("err-talla").hidden = true; resumen(); }
+      else if (b.hasAttribute("data-tejido")) {
+        S.tejido = Number(b.dataset.tejido); var mx = TEJIDOS[S.tejido].maxTalla;
+        if (mx != null && S.talla != null && S.talla > mx) S.talla = null;
+        document.getElementById("err-tejido").hidden = true; pintar();
+      }
+      else if (b.hasAttribute("data-lazo")) {
+        S.lazo = b.dataset.lazo; pulsado("[data-lazo]", "data-lazo", S.lazo);
+        document.getElementById("bloque-color").style.display = S.lazo === "si" ? "" : "none";
+        if (S.lazo === "no") S.color = null, pulsado("[data-color]", "data-color", null);
+        document.getElementById("err-lazo").hidden = true; resumen();
+      }
+      else if (b.hasAttribute("data-color")) { S.color = Number(b.dataset.color); pulsado("[data-color]", "data-color", S.color); document.getElementById("err-lazo").hidden = true; resumen(); }
+      else if (b.hasAttribute("data-evento")) {
+        S.evento = b.dataset.evento; pulsado("[data-evento]", "data-evento", S.evento);
+        document.getElementById("bloque-fecha").style.display = S.evento === "si" ? "" : "none";
+        document.getElementById("err-evento").hidden = true;
+      }
+      else if (b.hasAttribute("data-ampliar")) {
+        var t = TEJIDOS[Number(b.dataset.ampliar)], lb = document.getElementById("lightbox");
+        document.getElementById("lb-img").src = t.foto; document.getElementById("lb-img").alt = (en ? "Fabric " : "Tejido ") + t.n;
+        lb.hidden = false; document.getElementById("lb-cerrar").focus();
+      }
+      else if (b.id === "lb-cerrar") document.getElementById("lightbox").hidden = true;
+    });
+    document.getElementById("lightbox").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.getElementById("lightbox").hidden = true; });
+
+    function marcar(input, mensaje) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (mensaje) {
+        input.setAttribute("aria-invalid", "true");
+        if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+        e.textContent = mensaje;
+      } else { input.removeAttribute("aria-invalid"); if (e) e.remove(); }
+    }
+
+    ["nombre", "email", "movil"].forEach(function (k) { var i = document.getElementById(k); i.addEventListener("input", function () { marcar(i, ""); }); });
+    document.getElementById("acepto").addEventListener("change", function () { if (this.checked) document.getElementById("error-general").hidden = true; });
+    document.getElementById("fecha").addEventListener("change", function () { if (this.value) document.getElementById("err-evento").hidden = true; });
+
+    document.getElementById("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var form = ev.target, err = document.getElementById("error-general"), ok = true, primero = null;
+      function falla(id, foco) { document.getElementById(id).hidden = false; ok = false; primero = primero || foco; }
+      if (S.talla == null) falla("err-talla", document.getElementById("paso-talla"));
+      if (S.tejido == null) falla("err-tejido", document.getElementById("paso-tejido"));
+      if (S.lazo == null || (S.lazo === "si" && S.color == null)) falla("err-lazo", document.getElementById("paso-lazo"));
+      var fecha = form.fecha.value;
+      if (S.evento == null || (S.evento === "si" && !fecha)) falla("err-evento", document.getElementById("paso-evento"));
+      ["nombre", "email", "movil"].forEach(function (k) {
+        var i = form[k], v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = U.t("form.emailMal");
+        else if (k === "movil" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        marcar(i, msg); if (msg) { ok = false; primero = primero || i; }
+      });
+      var acepto = document.getElementById("acepto").checked;
+      if (!acepto) ok = false;
+      err.textContent = acepto ? "" : (en ? "Please accept the privacy policy." : "Acepta la política de privacidad para enviar la solicitud.");
+      err.hidden = acepto;
+      if (primero) { primero.scrollIntoView({ behavior: "smooth", block: "center" }); if (primero.focus) primero.focus({ preventScroll: true }); }
+      if (!ok || form.botcheck.checked) return;
+
+      var d = {
+        talla: TALLAS[S.talla].es, tejido: "Tejido " + TEJIDOS[S.tejido].n,
+        lazo: S.lazo === "si" ? "Sí" : "No", color: S.lazo === "si" ? COLORES[S.color].es : "—",
+        evento: S.evento === "si" ? "Sí" : "No", fecha: S.evento === "si" ? fecha.split("-").reverse().join("/") : "—",
+        obs: form.obs.value.trim(), nombre: form.nombre.value.trim(), email: form.email.value.trim(), movil: form.movil.value.trim()
+      };
+      var fechaSolicitud = window.UKYDS_ENVIO.fechaSolicitud();
+      var asunto = "Solicitud de jesusito bajo pedido · " + d.nombre + (d.evento === "Sí" ? " · evento " + d.fecha : "");
+      var texto =
+        "SOLICITUD DE JESUSITO BAJO PEDIDO (NO es una compra)\n" +
+        "Precio: desde 95 €, según el tejido. Confirmar precio y plazo con la clienta.\n\n" +
+        "Talla: " + d.talla + "\n" +
+        "Tejido: " + d.tejido + "\n" +
+        "Lazo en el hombro: " + d.lazo + "\n" +
+        "Color del lazo de raso: " + d.color + "\n" +
+        "¿Para un evento?: " + d.evento + "\n" +
+        "Fecha del evento: " + d.fecha + "\n\n" +
+        "OBSERVACIONES:\n" + (d.obs || "—") + "\n\n" +
+        "Nombre y apellidos: " + d.nombre + "\n" +
+        "Email: " + d.email + "\n" +
+        "Móvil: " + d.movil + "\n\n" +
+        "Idioma de la web: " + (en ? "Inglés" : "Español") + "\n" +
+        "Fecha de la solicitud: " + fechaSolicitud;
+
+      var boton = document.getElementById("enviar"), textoBoton = boton.innerHTML;
+      boton.disabled = true; boton.textContent = U.t("form.enviando");
+      window.UKYDS_ENVIO.enviar({
+        asunto: asunto, texto: texto,
+        campos: {
+          "Tipo de solicitud": "JESUSITO BAJO PEDIDO",
+          "Talla": d.talla, "Tejido": d.tejido, "Lazo en el hombro": d.lazo, "Color del lazo": d.color,
+          "Para un evento": d.evento, "Fecha del evento": d.fecha, "Observaciones": d.obs || "—",
+          "Nombre y apellidos": d.nombre, "email": d.email, "Móvil": d.movil,
+          "Idioma de la web": en ? "Inglés" : "Español",
+          "Fecha de la solicitud": fechaSolicitud
+        }
+      }).then(function (r) {
+        boton.disabled = false; boton.innerHTML = textoBoton;
+        var res = document.getElementById("resultado");
+        if (r.modo === "prueba") {
+          res.innerHTML = window.UKYDS_ENVIO.cajaPrueba(U.t("form.pruebaTitulo"), U.t("form.pruebaTexto"), asunto, texto);
+          res.hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        document.getElementById("bp-bloque").innerHTML =
+          '<div class="aviso aviso--ok"><h2>' + U.t("bp.okTitulo") + "</h2><p>" + U.t("bp.okTexto") + '</p><p class="actions" style="margin:1rem 0 0"><a class="btn btn--ghost" href="index.html">' + U.t("bp.inicio") + "</a></p></div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (e) {
+        boton.disabled = false; boton.innerHTML = textoBoton;
+        err.textContent = U.t(e && e.message === "config" ? "form.configError" : "form.error"); err.hidden = false;
+      });
+    });
+
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  })();
+  </script>
+</body>
+</html>

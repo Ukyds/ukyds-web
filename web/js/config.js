@@ -16,10 +16,10 @@ window.UKYDS_CONFIG = {
   whatsapp: "34610187566",
 
   /* DIRECCIÓN DE LA WEB PUBLICADA (ej. "https://ukyds.com" o
-     "https://ukyds.pages.dev"), sin barra al final. Sirve para que al
+     "https://ukyds.netlify.app"), sin barra al final. Sirve para que al
      compartir una prenda en WhatsApp, Instagram o Google salga su foto,
      nombre y precio. Mientras esté vacía, se comparte el enlace normal. */
-  urlWeb: "https://ukyds.pages.dev",
+  urlWeb: "https://ukyds.netlify.app",
 
   /* FOTO AL COMPARTIR LA WEB (WhatsApp, Instagram, Facebook…)
      Es la imagen que sale al enviar el enlace de la web. Mide 1200 × 630.

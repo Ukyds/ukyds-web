@@ -38,4 +38,4 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ab20aaaa-a0ed-4373-8ebf-54acab34a5ef
-        run: npx -y netlify-cli@17 deploy --prod --dir web --no-build --message "${{ github.sha }}"
+        run: npx -y netlify-cli@17 deploy --prod --dir web --message "${{ github.sha }}"

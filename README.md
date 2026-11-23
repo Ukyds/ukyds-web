@@ -1,6 +1,6 @@
 # Web de UKYDS
 
-- `web/`: la web tal y como se publica en https://ukyds.pages.dev y https://ukyds.netlify.app (modo de envío real).
+- `web/`: la web tal y como se publica en https://ukyds.com (Netlify; copia en ukyds.pages.dev) (modo de envío real).
 - Cada cambio que llega a la rama `main` se publica solo en Cloudflare Pages (proyecto `ukyds`)
   mediante `.github/workflows/publicar.yml`.
 - Las claves `CLOUDFLARE_API_TOKEN` y `CLOUDFLARE_ACCOUNT_ID` se guardan en

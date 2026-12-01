@@ -1776,7 +1776,7 @@ window.UKYDS_PRODUCTOS = [
     "capsula": "001",
     "apartado": "disfraces",
     "orden": 112,
-    "publicado": true,
+    "publicado": false,
     "genero": "f",
     "estado": "vendida",
     "agotado": true,

@@ -234,7 +234,7 @@
           '<div class="card-code">' + esc(p.codigo) + "</div>" +
           '<h3 class="card-name">' + esc(nombre) + "</h3>" +
           '<div class="card-row"><span class="price">' + precioProducto(p) + "</span>" + etiquetaEstado(p) + "</div>" +
-          (p.estado === "disponible" && unidades(p) > 1 ? '<p class="card-quedan">' + esc((p.vendidas ? U.t(p.vendidas == 1 ? "pieza.vendida" : "pieza.vendidas").replace("{n}", p.vendidas) : "") + U.t("pieza.quedan").replace("{n}", unidades(p)) + (p.noRepone ? " " + U.t("pieza.noRepone") : "")) + "</p>" : "") +
+          (p.estado === "disponible" && (unidades(p) > 1 || p.vendidas) ? '<p class="card-quedan">' + esc((p.vendidas ? U.t(p.vendidas == 1 ? "pieza.vendida" : "pieza.vendidas").replace("{n}", p.vendidas) : "") + (unidades(p) === 1 ? U.t("pieza.queda1") : U.t("pieza.quedan").replace("{n}", unidades(p))) + (p.noRepone ? " " + U.t("pieza.noRepone") : "")) + "</p>" : "") +
         "</div>" +
       "</a></article>";
   }

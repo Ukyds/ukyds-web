@@ -308,7 +308,7 @@
             "<h1>" + esc(nombre) + "</h1>" +
             C.etiquetaEstado(p) +
             '<p class="price">' + C.precioProducto(p) + "</p>" +
-            (C.seleccionable(p) && !Array.isArray(p.tallasStock) ? '<p class="unidades-disp">' + (p.bajoPedido ? U.t("pieza.bajoPedido") : C.tonos(p).length ? U.t("pieza.variosTonos").replace("{n}", C.tonos(p).filter(function (t) { return !t.agotado; }).length) : C.unidades(p) > 1 ? (p.vendidas ? U.t(p.vendidas == 1 ? "pieza.vendida" : "pieza.vendidas").replace("{n}", p.vendidas) : "") + U.t("pieza.quedan").replace("{n}", C.unidades(p)) + (p.noRepone ? " " + U.t("pieza.noRepone") : "") : U.t("pieza.unica")) + "</p>" : "") +
+            (C.seleccionable(p) && !Array.isArray(p.tallasStock) ? '<p class="unidades-disp">' + (p.bajoPedido ? U.t("pieza.bajoPedido") : C.tonos(p).length ? U.t("pieza.variosTonos").replace("{n}", C.tonos(p).filter(function (t) { return !t.agotado; }).length) : (C.unidades(p) > 1 || p.vendidas) ? (p.vendidas ? U.t(p.vendidas == 1 ? "pieza.vendida" : "pieza.vendidas").replace("{n}", p.vendidas) : "") + (C.unidades(p) === 1 ? U.t("pieza.queda1") : U.t("pieza.quedan").replace("{n}", C.unidades(p))) + (p.noRepone ? " " + U.t("pieza.noRepone") : "") : U.t("pieza.unica")) + "</p>" : "") +
             '<p class="note">' + U.t("pieza.nota") + "</p>" +
             '<div class="actions">' + accion + "</div>" +
             (/jesusito/i.test((p.nombre && p.nombre.es) || "") ? '<p class="jbp-enlace"><a class="link" href="jesusito-bajo-pedido.html">' + U.t("pieza.jesusitoBP") + " →</a></p>" : "") +

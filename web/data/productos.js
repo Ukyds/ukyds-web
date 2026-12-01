@@ -1553,8 +1553,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Pirate costume"
     },
     "precio": 70.9,
-    "unidades": 2,
-    "vendidas": 1,
+    "unidades": 1,
+    "vendidas": 2,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,

@@ -1778,13 +1778,14 @@ window.UKYDS_PRODUCTOS = [
     "orden": 112,
     "publicado": true,
     "genero": "f",
-    "estado": "disponible",
+    "estado": "vendida",
+    "agotado": true,
     "nombre": {
       "es": "Diadema de estrellas con lentejuelas",
       "en": "Sequin star headband"
     },
     "precio": 17.9,
-    "unidades": 10,
+    "unidades": 0,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,

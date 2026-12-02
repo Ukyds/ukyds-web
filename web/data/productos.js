@@ -1597,8 +1597,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Superhero cape with star"
     },
     "precio": 44.9,
-    "unidades": 2,
-    "vendidas": 2,
+    "unidades": 1,
+    "vendidas": 3,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
@@ -1749,8 +1749,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Sequin star cape"
     },
     "precio": 30.9,
-    "unidades": 4,
-    "vendidas": 1,
+    "unidades": 3,
+    "vendidas": 2,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
@@ -1900,7 +1900,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Pink sequin cape"
     },
     "precio": 40.9,
-    "unidades": 4,
+    "unidades": 3,
+    "vendidas": 1,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
@@ -1938,7 +1939,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Gold star tutu skirt"
     },
     "precio": 22.9,
-    "unidades": 6,
+    "unidades": 5,
+    "vendidas": 1,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,

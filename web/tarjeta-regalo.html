@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarjeta regalo · UKYDS</title>
+  <meta name="description" content="Tarjeta regalo UKYDS: elige el importe y te la enviamos a ti o a la persona que la recibe. Sevilla.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/imagenes.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UKYDS">
+  <meta property="og:title" content="Tarjeta regalo · UKYDS">
+  <meta property="og:description" content="Tarjeta regalo UKYDS: elige el importe y te la enviamos a ti o a la persona que la recibe. Sevilla.">
+  <meta property="og:url" content="https://ukyds.com/tarjeta-regalo.html">
+  <meta property="og:image" content="https://ukyds.com/img/tarjeta/tarjeta-regalo-anverso.webp">
+    <meta name="twitter:image" content="https://ukyds.com/img/tarjeta/tarjeta-regalo-anverso.webp">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body data-pagina="tarjeta" data-titulo="title.tarjeta" class="con-bandas">
+  <div id="site-header"></div>
+
+  <main id="principal">
+    <section class="banda banda--papel">
+      <div class="wrap tr-wrap" id="bp-bloque">
+        <div class="tr-galeria">
+          <button type="button" class="tr-foto" data-foto="0"><img src="img/tarjeta/tarjeta-regalo-anverso.webp" alt="Tarjeta regalo UKYDS, anverso: fotografía en blanco y negro de una niña con corona de flores y la palabra UKYDS"></button>
+          <button type="button" class="tr-foto" data-foto="1"><img src="img/tarjeta/tarjeta-regalo-reverso.webp" alt="Tarjeta regalo UKYDS, reverso: espacios para «Para», «De parte de», «Importe» y «Válida hasta»" loading="lazy"></button>
+        </div>
+
+        <div class="tr-info">
+          <h1><span data-solo="es">Tarjeta regalo UKYDS</span><span data-solo="en">UKYDS gift card</span></h1>
+          <p class="price tr-precio" id="precio" aria-live="polite"></p>
+          <p class="lead">
+            <span data-solo="es">Regala una pieza con historia. Canjeable en el taller con cita previa o en pedidos por Instagram o web.</span>
+            <span data-solo="en">Give a piece with a story. Redeemable at the workshop by appointment, or for orders via Instagram or the website.</span>
+          </p>
+
+          <form id="form" novalidate>
+            <fieldset class="jbp-paso" id="paso-importe">
+              <legend><span data-solo="es">Importe</span><span data-solo="en">Amount</span></legend>
+              <div class="tr-importes" id="importes" role="group"></div>
+              <p class="error-tono" id="err-importe" role="alert" hidden><span data-solo="es">Elige el importe.</span><span data-solo="en">Choose an amount.</span></p>
+            </fieldset>
+
+            <fieldset class="jbp-paso" id="paso-envio">
+              <legend><span data-solo="es">Enviar a</span><span data-solo="en">Send to</span></legend>
+              <div class="tr-envio" role="radiogroup">
+                <label class="tr-radio"><input type="radio" name="envio" value="mi" checked> <span><span data-solo="es">Mi correo electrónico</span><span data-solo="en">My email</span></span></label>
+                <label class="tr-radio"><input type="radio" name="envio" value="destinatario"> <span><span data-solo="es">Correo electrónico del destinatario</span><span data-solo="en">Recipient's email</span></span></label>
+              </div>
+              <div class="form-grid tr-dest" id="bloque-dest" hidden>
+                <div class="field"><label for="destNombre"><span data-solo="es">Nombre de quien la recibe</span><span data-solo="en">Recipient's name</span></label>
+                  <input id="destNombre" name="destNombre" autocomplete="off"></div>
+                <div class="field"><label for="destEmail"><span data-solo="es">Email de quien la recibe</span><span data-solo="en">Recipient's email</span></label>
+                  <input id="destEmail" name="destEmail" type="email" autocomplete="off"></div>
+                <div class="field field--full"><label for="mensaje"><span data-solo="es">Mensaje para la tarjeta</span><span data-solo="en">Message for the card</span> <span class="opcional" data-t="bp.opcional"></span></label>
+                  <textarea id="mensaje" name="mensaje" rows="3"></textarea></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="jbp-paso">
+              <legend><span data-solo="es">Tus datos</span><span data-solo="en">Your details</span></legend>
+              <div class="form-grid">
+                <div class="field"><label for="nombre" data-t="bp.nombre"></label>
+                  <input id="nombre" name="nombre" autocomplete="name" required></div>
+                <div class="field"><label for="email" data-t="bp.email"></label>
+                  <input id="email" name="email" type="email" autocomplete="email" required></div>
+                <div class="field"><label for="movil" data-t="bp.movil"></label>
+                  <input id="movil" name="movil" type="tel" autocomplete="tel" required></div>
+                <label class="check">
+                  <input type="checkbox" id="acepto" required>
+                  <span>
+                    <span data-solo="es">He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>, y entiendo que esta solicitud no es una compra: UKYDS me confirmará el pago por Bizum o transferencia antes de enviar la tarjeta.</span>
+                    <span data-solo="en">I have read and accept the <a href="privacidad.html" target="_blank">privacy policy</a>, and I understand this request is not a purchase: UKYDS will confirm payment by Bizum or bank transfer before sending the card.</span>
+                  </span>
+                </label>
+                <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+              </div>
+            </fieldset>
+
+            <p class="field error" id="error-general" role="alert" hidden></p>
+            <div class="actions"><button class="btn tr-btn" type="submit" id="enviar"><span data-solo="es">Solicitar tarjeta regalo</span><span data-solo="en">Request gift card</span></button></div>
+            <p class="muted tr-nota">
+              <span data-solo="es">Te escribiremos para confirmar el pago (Bizum o transferencia) y después enviaremos la tarjeta al correo que hayas elegido.</span>
+              <span data-solo="en">We'll get in touch to confirm payment (Bizum or bank transfer) and then send the card to the email you chose.</span>
+            </p>
+          </form>
+          <section class="form-pedido" id="resultado" hidden aria-live="polite"></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="jbp-lightbox" id="lightbox" hidden>
+    <button type="button" class="jbp-cerrar" id="lb-cerrar" aria-label="Cerrar">×</button>
+    <img id="lb-img" alt="">
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/textos.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/envio.js"></script>
+  <script>
+  (function () {
+    /* ---------- Importes de la tarjeta (cámbialos aquí) ---------- */
+    var IMPORTES = [50, 100, 150, 200, 250, 300, 400];
+    var S = { importe: 50 };
+    var U, en;
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function euros(n) { return en ? "€" + n : n + " €"; }
+
+    function pintar() {
+      U = window.UKYDS; en = U.idioma() === "en";
+      document.getElementById("importes").innerHTML = IMPORTES.map(function (n) {
+        return '<button type="button" class="tr-importe" data-importe="' + n + '" aria-pressed="' + (S.importe === n) + '">' + esc(euros(n)) + "</button>";
+      }).join("");
+      document.getElementById("precio").textContent = S.importe ? euros(S.importe) : "";
+      document.getElementById("lb-cerrar").setAttribute("aria-label", en ? "Close" : "Cerrar");
+    }
+
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      if (b.hasAttribute("data-importe")) { S.importe = Number(b.dataset.importe); document.getElementById("err-importe").hidden = true; pintar(); }
+      else if (b.hasAttribute("data-foto")) {
+        var img = b.querySelector("img"), lb = document.getElementById("lightbox");
+        document.getElementById("lb-img").src = img.src; document.getElementById("lb-img").alt = img.alt;
+        lb.hidden = false; document.getElementById("lb-cerrar").focus();
+      }
+      else if (b.id === "lb-cerrar") document.getElementById("lightbox").hidden = true;
+    });
+    document.getElementById("lightbox").addEventListener("click", function (e) { if (e.target === this) this.hidden = true; });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") document.getElementById("lightbox").hidden = true; });
+
+    function aDestinatario() { return document.querySelector('input[name="envio"]:checked').value === "destinatario"; }
+    document.querySelectorAll('input[name="envio"]').forEach(function (r) {
+      r.addEventListener("change", function () { document.getElementById("bloque-dest").hidden = !aDestinatario(); });
+    });
+
+    function marcar(input, mensaje) {
+      var f = input.closest(".field"), e = f && f.querySelector(".error");
+      if (mensaje) {
+        input.setAttribute("aria-invalid", "true");
+        if (!e) { e = document.createElement("span"); e.className = "error"; f.appendChild(e); }
+        e.textContent = mensaje;
+      } else { input.removeAttribute("aria-invalid"); if (e) e.remove(); }
+    }
+    ["nombre", "email", "movil", "destNombre", "destEmail"].forEach(function (k) { var i = document.getElementById(k); i.addEventListener("input", function () { marcar(i, ""); }); });
+    document.getElementById("acepto").addEventListener("change", function () { if (this.checked) document.getElementById("error-general").hidden = true; });
+
+    document.getElementById("form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var form = ev.target, err = document.getElementById("error-general"), ok = true, primero = null;
+      if (!S.importe) { document.getElementById("err-importe").hidden = false; ok = false; primero = document.getElementById("paso-importe"); }
+      var dest = aDestinatario();
+      var campos = ["nombre", "email", "movil"].concat(dest ? ["destNombre", "destEmail"] : []);
+      campos.forEach(function (k) {
+        var i = form[k], v = i.value.trim(), msg = "";
+        if (!v) msg = U.t("form.obligatorio");
+        else if ((k === "email" || k === "destEmail") && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = U.t("form.emailMal");
+        else if (k === "movil" && v.replace(/\D/g, "").length < 9) msg = U.t("form.movilMal");
+        marcar(i, msg); if (msg) { ok = false; primero = primero || i; }
+      });
+      if (!dest) ["destNombre", "destEmail"].forEach(function (k) { marcar(form[k], ""); });
+      var acepto = document.getElementById("acepto").checked;
+      if (!acepto) ok = false;
+      err.textContent = acepto ? "" : (en ? "Please accept the privacy policy." : "Acepta la política de privacidad para enviar la solicitud.");
+      err.hidden = acepto;
+      if (primero) { primero.scrollIntoView({ behavior: "smooth", block: "center" }); if (primero.focus) primero.focus({ preventScroll: true }); }
+      if (!ok || form.botcheck.checked) return;
+
+      var d = {
+        importe: S.importe + " €",
+        envio: dest ? "Al correo de quien la recibe" : "Al correo de quien la compra",
+        destNombre: dest ? form.destNombre.value.trim() : "—",
+        destEmail: dest ? form.destEmail.value.trim() : "—",
+        mensaje: dest ? (form.mensaje.value.trim() || "—") : "—",
+        nombre: form.nombre.value.trim(), email: form.email.value.trim(), movil: form.movil.value.trim()
+      };
+      var fechaSolicitud = window.UKYDS_ENVIO.fechaSolicitud();
+      var asunto = "Solicitud de tarjeta regalo " + d.importe + " · " + d.nombre;
+      var texto =
+        "SOLICITUD DE TARJETA REGALO (NO es una compra todavía)\n" +
+        "Confirmar el pago (Bizum o transferencia) con quien la compra y después enviar la tarjeta.\n\n" +
+        "Importe: " + d.importe + "\n" +
+        "Enviar: " + d.envio + "\n" +
+        "Nombre de quien la recibe: " + d.destNombre + "\n" +
+        "Email de quien la recibe: " + d.destEmail + "\n" +
+        "Mensaje para la tarjeta: " + d.mensaje + "\n\n" +
+        "QUIEN LA COMPRA\n" +
+        "Nombre y apellidos: " + d.nombre + "\n" +
+        "Email: " + d.email + "\n" +
+        "Móvil: " + d.movil + "\n\n" +
+        "Idioma de la web: " + (en ? "Inglés" : "Español") + "\n" +
+        "Fecha de la solicitud: " + fechaSolicitud;
+
+      var boton = document.getElementById("enviar"), textoBoton = boton.innerHTML;
+      boton.disabled = true; boton.textContent = U.t("form.enviando");
+      window.UKYDS_ENVIO.enviar({
+        asunto: asunto, texto: texto,
+        campos: {
+          "Tipo de solicitud": "TARJETA REGALO",
+          "Importe": d.importe, "Enviar": d.envio,
+          "Nombre de quien la recibe": d.destNombre, "Email de quien la recibe": d.destEmail, "Mensaje para la tarjeta": d.mensaje,
+          "Nombre y apellidos": d.nombre, "email": d.email, "Móvil": d.movil,
+          "Idioma de la web": en ? "Inglés" : "Español",
+          "Fecha de la solicitud": fechaSolicitud
+        }
+      }).then(function (r) {
+        boton.disabled = false; boton.innerHTML = textoBoton;
+        var res = document.getElementById("resultado");
+        if (r.modo === "prueba") {
+          res.innerHTML = window.UKYDS_ENVIO.cajaPrueba(U.t("form.pruebaTitulo"), U.t("form.pruebaTexto"), asunto, texto);
+          res.hidden = false; res.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+        document.getElementById("form").innerHTML =
+          '<div class="aviso aviso--ok"><h2>' + U.t("bp.okTitulo") + "</h2><p>" + U.t("bp.okTexto") + '</p><p class="actions" style="margin:1rem 0 0"><a class="btn btn--ghost" href="index.html">' + U.t("bp.inicio") + "</a></p></div>";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }).catch(function (e) {
+        boton.disabled = false; boton.innerHTML = textoBoton;
+        err.textContent = U.t(e && e.message === "config" ? "form.configError" : "form.error"); err.hidden = false;
+      });
+    });
+
+    document.addEventListener("ukyds:listo", pintar);
+    document.addEventListener("ukyds:idioma", pintar);
+  })();
+  </script>
+</body>
+</html>

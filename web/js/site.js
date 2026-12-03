@@ -157,6 +157,7 @@
               "</div>" +
             "</div>") +
           enlace("disfraces.html", "nav.disfraces", "disfraces") +
+          enlace("tarjeta-regalo.html", "nav.tarjeta", "tarjeta") +
           enlace("punto.html", "nav.punto", "punto") +
           // «Faldones con punto»: En stock · Diseña el tuyo
           grupo("faldones.html", "nav.faldones", ["faldones"],

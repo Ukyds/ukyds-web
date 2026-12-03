@@ -1567,3 +1567,25 @@ body[data-pagina="home"] .hero .print img { object-fit: contain; }
 .disf-hero .eyebrow { letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; margin: 0 0 .4rem; }
 .disf-hero h1 { margin-top: 0; }
 .jbp-nota { margin: .1rem 0 0; font-size: .92rem; font-style: italic; color: var(--muted); text-align: center; }
+
+/* ---------- Tarjeta regalo ---------- */
+.tr-wrap { display: grid; gap: 2rem; }
+@media (min-width: 900px) { .tr-wrap { grid-template-columns: 1.05fr 1fr; align-items: start; gap: 3rem; } .tr-galeria { position: sticky; top: 1.5rem; } }
+.tr-galeria { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.tr-foto { padding: 0; border: 0; background: none; cursor: zoom-in; display: block; }
+.tr-foto img { display: block; width: 100%; height: auto; box-shadow: 0 6px 22px rgba(30, 24, 18, .16); }
+.tr-info h1 { margin-top: .2rem; }
+.tr-precio { font-size: 1.7rem; margin: .2rem 0 1rem; }
+.tr-importes { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.tr-importe { font: inherit; font-size: 1.15rem; padding: .85rem .3rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.tr-importe[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tr-importe:focus-visible, .tr-foto:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.tr-envio { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.tr-radio { display: flex; align-items: flex-start; gap: .55rem; font-size: 1.08rem; cursor: pointer; }
+.tr-radio input { width: 1.2rem; height: 1.2rem; margin-top: .2rem; accent-color: var(--ink); flex: none; }
+.tr-dest { margin-top: 1rem; }
+.tr-btn { width: 100%; }
+.tr-nota { margin-top: .8rem; }
+@media (max-width: 560px) { .tr-envio { grid-template-columns: 1fr; } }
+@media (max-width: 340px) { .tr-importes { grid-template-columns: repeat(3, 1fr); } }
+.tr-info .jbp-paso legend { margin-bottom: .6rem; }

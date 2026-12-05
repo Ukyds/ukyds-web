@@ -539,7 +539,7 @@ window.UKYDS_PRODUCTOS = [
     "orden": 12,
     "publicado": true,
     "genero": "m",
-    "estado": "disponible",
+    "estado": "vendida",
     "nombre": {
       "es": "Cuello de piqué",
       "en": "Piqué collar"

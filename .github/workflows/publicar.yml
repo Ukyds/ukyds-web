@@ -1,4 +1,4 @@
-name: Publicar web en Cloudflare
+name: Publicar web (GitHub Pages y Cloudflare)
 on:
   push:
     branches: [main]
@@ -17,9 +17,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CUENTA: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          NETLIFY: ${{ secrets.NETLIFY_AUTH_TOKEN }}
         run: |
-          if [ -n "$NETLIFY" ]; then echo "netlify=si" >> "$GITHUB_OUTPUT"; else echo "Falta NETLIFY_AUTH_TOKEN: no se publica en Netlify."; fi
           if [ -z "$TOKEN" ] || [ -z "$CUENTA" ]; then
             echo "Faltan CLOUDFLARE_API_TOKEN o CLOUDFLARE_ACCOUNT_ID en Settings > Secrets. No se publica."
             echo "ok=no" >> "$GITHUB_OUTPUT"
@@ -33,9 +31,28 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy web --project-name=ukyds --branch=main --commit-dirty=true
-      - name: Publicar en Netlify (ukyds.netlify.app)
-        if: steps.claves.outputs.netlify == 'si'
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ab20aaaa-a0ed-4373-8ebf-54acab34a5ef
-        run: npx -y netlify-cli@17 deploy --prod --dir web --message "${{ github.sha }}"
+
+  github-pages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: Descargar la web
+        uses: actions/checkout@v4
+      - name: Preparar GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Subir la carpeta web
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+      - name: Publicar en GitHub Pages (ukyds.com)
+        id: despliegue
+        uses: actions/deploy-pages@v4

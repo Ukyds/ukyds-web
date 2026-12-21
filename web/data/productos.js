@@ -1368,7 +1368,7 @@ window.UKYDS_PRODUCTOS = [
       "es": "Ranita blanca",
       "en": "White romper"
     },
-    "precio": null,
+    "precio": 55,
     "unidades": 1,
     "tallasStock": [
       {

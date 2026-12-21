@@ -850,6 +850,16 @@ window.UKYDS_PRODUCTOS = [
     "unidades": 1,
     "tallasStock": [
       {
+        "es": "18 meses",
+        "en": "18 months",
+        "estado": "disponible"
+      },
+      {
+        "es": "24 meses",
+        "en": "24 months",
+        "estado": "disponible"
+      },
+      {
         "es": "2 años",
         "en": "2 years",
         "estado": "agotado"
@@ -875,8 +885,8 @@ window.UKYDS_PRODUCTOS = [
       "img/productos/UK-019-4.webp"
     ],
     "descripcion": {
-      "es": "Peto corto de lana 100 % en color burdeos. Las tallas 2, 3 y 4 años están agotadas. Se puede encargar bajo pedido en la talla que necesites. Unidades limitadas hasta fin de existencias del tejido.",
-      "en": "Short dungarees in 100% wool, in burgundy. Sizes 2, 3 and 4 years are sold out. It can be made to order in the size you need. Limited units, while the fabric lasts."
+      "es": "Peto corto de lana 100 % en color burdeos. Disponible en talla 18 meses y 24 meses. Las tallas 2, 3 y 4 años están agotadas. Se puede encargar bajo pedido en la talla que necesites. Unidades limitadas hasta fin de existencias del tejido.",
+      "en": "Short dungarees in 100% wool, in burgundy. Available in sizes 18 months and 24 months. Sizes 2, 3 and 4 years are sold out. It can be made to order in the size you need. Limited units, while the fabric lasts."
     },
     "relato": {
       "es": "",
@@ -1345,6 +1355,90 @@ window.UKYDS_PRODUCTOS = [
       "en": "Cotton piqué with cotton embroidered trim."
     }
   },
+  {
+    "codigo": "UK-026",
+    "sinMedidas": true,
+    "apartado": "pantalones",
+    "fotoEntera": true,
+    "capsula": "001",
+    "orden": 26,
+    "publicado": true,
+    "estado": "disponible",
+    "nombre": {
+      "es": "Ranita blanca",
+      "en": "White romper"
+    },
+    "precio": null,
+    "unidades": 1,
+    "tallasStock": [
+      {
+        "es": "12 meses",
+        "en": "12 months",
+        "estado": "disponible"
+      },
+      {
+        "es": "18 meses",
+        "en": "18 months",
+        "estado": "disponible"
+      }
+    ],
+    "portada": "img/productos/UK-026-1.webp",
+    "fotos": [
+      "img/productos/UK-026-video.mp4",
+      "img/productos/UK-026-1.webp",
+      "img/productos/UK-026-2.webp"
+    ],
+    "descripcion": {
+      "es": "Ranita blanca. Disponible en talla 12 meses y talla 18 meses (una unidad de cada talla).",
+      "en": "White romper. Available in size 12 months and size 18 months (one of each size)."
+    },
+    "relato": {
+      "es": "",
+      "en": ""
+    },
+    "talla": "",
+    "medidas": [],
+    "conservacion": {
+      "es": "",
+      "en": ""
+    }
+  },
+  {
+    "codigo": "UK-027",
+    "sinSimilar": true,
+    "sinMedidas": true,
+    "capsula": "002",
+    "orden": 5,
+    "publicado": true,
+    "genero": "m",
+    "estado": "disponible",
+    "nombre": {
+      "es": "Moisés para muñeca",
+      "en": "Doll's Moses basket"
+    },
+    "precio": null,
+    "unidades": 1,
+    "portada": "img/productos/UK-027-1.webp",
+    "fotos": [
+      "img/productos/UK-027-video.mp4",
+      "img/productos/UK-027-1.webp",
+      "img/productos/UK-027-2.webp"
+    ],
+    "descripcion": {
+      "es": "Moisés para muñeca.",
+      "en": "Doll's Moses basket."
+    },
+    "relato": {
+      "es": "",
+      "en": ""
+    },
+    "talla": "",
+    "medidas": [],
+    "conservacion": {
+      "es": "",
+      "en": ""
+    }
+  },
   // Edición especial · Disfraces (14 de noviembre de 2026)
   {
     "codigo": "DIS-01",
@@ -1359,8 +1453,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Knight costume"
     },
     "precio": 54.9,
-    "unidades": 2,
-    "vendidas": 2,
+    "unidades": 1,
+    "vendidas": 3,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
@@ -1398,8 +1492,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Knight helmet"
     },
     "precio": 24.9,
-    "unidades": 5,
-    "vendidas": 1,
+    "unidades": 3,
+    "vendidas": 3,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
@@ -1479,7 +1573,7 @@ window.UKYDS_PRODUCTOS = [
       "en": "Astronaut helmet"
     },
     "precio": 32.9,
-    "unidades": 2,
+    "unidades": 3,
     "vendidas": 3,
     "noRepone": true,
     "sinMedidas": true,
@@ -1707,14 +1801,15 @@ window.UKYDS_PRODUCTOS = [
     "orden": 110,
     "publicado": true,
     "genero": "f",
-    "estado": "disponible",
+    "estado": "vendida",
+    "agotado": true,
     "nombre": {
       "es": "Cola de sirena",
       "en": "Mermaid tail"
     },
     "precio": 39.9,
-    "unidades": 2,
-    "vendidas": 2,
+    "unidades": 0,
+    "vendidas": 4,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
@@ -1750,8 +1845,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Sequin star cape"
     },
     "precio": 30.9,
-    "unidades": 2,
-    "vendidas": 3,
+    "unidades": 1,
+    "vendidas": 4,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,

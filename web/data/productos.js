@@ -1389,8 +1389,8 @@ window.UKYDS_PRODUCTOS = [
       "img/productos/UK-026-2.webp"
     ],
     "descripcion": {
-      "es": "Ranita blanca. Disponible en talla 12 meses y talla 18 meses (una unidad de cada talla).",
-      "en": "White romper. Available in size 12 months and size 18 months (one of each size)."
+      "es": "Ranita blanca de algodón. Disponible en talla 12 meses y talla 18 meses (una unidad de cada talla). El jersey de punto que aparece en el vídeo y las fotos no se incluye.",
+      "en": "White cotton romper. Available in size 12 months and size 18 months (one of each size). The knitted jumper shown in the video and photos is not included."
     },
     "relato": {
       "es": "",
@@ -1401,6 +1401,10 @@ window.UKYDS_PRODUCTOS = [
     "conservacion": {
       "es": "",
       "en": ""
+    },
+    "composicion": {
+      "es": "Algodón.",
+      "en": "Cotton."
     }
   },
   {
@@ -1413,8 +1417,8 @@ window.UKYDS_PRODUCTOS = [
     "genero": "m",
     "estado": "disponible",
     "nombre": {
-      "es": "Moisés para muñeca",
-      "en": "Doll's Moses basket"
+      "es": "Moisés antiguo para muñeca",
+      "en": "Antique doll's Moses basket"
     },
     "precio": null,
     "unidades": 1,
@@ -1425,8 +1429,8 @@ window.UKYDS_PRODUCTOS = [
       "img/productos/UK-027-2.webp"
     ],
     "descripcion": {
-      "es": "Moisés para muñeca.",
-      "en": "Doll's Moses basket."
+      "es": "Moisés antiguo para muñeca, de hierro, vestido con tejido de algodón y tira bordada. Pieza única.",
+      "en": "Antique doll's Moses basket in iron, dressed in cotton fabric with embroidered trim. One of a kind."
     },
     "relato": {
       "es": "",
@@ -1437,6 +1441,10 @@ window.UKYDS_PRODUCTOS = [
     "conservacion": {
       "es": "",
       "en": ""
+    },
+    "composicion": {
+      "es": "Hierro, tejido de algodón y tira bordada.",
+      "en": "Iron, cotton fabric and embroidered trim."
     }
   },
   // Edición especial · Disfraces (14 de noviembre de 2026)

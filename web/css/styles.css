@@ -395,6 +395,8 @@ mark.pendiente {
 .card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
 .price { font-variant-numeric: lining-nums; }
 .card.is-vendida .print img { filter: grayscale(0.85) contrast(0.9); opacity: 0.75; }
+/* Agotados (p. ej. disfraces): la foto se ve normal, solo el sello «Agotado» */
+.card.is-agotado .print img { filter: sepia(0.08) contrast(0.98); opacity: 1; }
 
 .estado { font-size: 0.95rem; font-style: italic; color: var(--muted); }
 .estado--disponible { color: var(--ink); }

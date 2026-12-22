@@ -225,7 +225,7 @@
     if (p.estado !== "disponible") sello = '<span class="sello">' + esc(textoEstado(p)) + "</span>";
     if (borrador && p.publicado !== true) sello = '<span class="sello sello--borrador">' + esc(U.t("borrador.sinPublicar")) + "</span>";
     var ejemplo = p.ejemplo ? '<span class="sello sello--ejemplo">' + esc(U.t("sello.ejemplo")) + "</span>" : "";
-    return '<article class="card is-' + esc(p.estado) + '">' +
+    return '<article class="card is-' + esc(p.estado) + (p.agotado === true ? " is-agotado" : "") + '">' +
       '<a class="card-link" href="pieza.html?codigo=' + encodeURIComponent(p.codigo) + '">' +
         '<figure class="print' + (p.fotoEntera ? " entera" : "") + '">' + sello + ejemplo +
           (foto ? '<img src="' + esc(foto) + '" alt="' + esc(nombre) + '" loading="lazy">' : "") +

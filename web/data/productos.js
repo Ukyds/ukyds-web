@@ -2005,8 +2005,8 @@ window.UKYDS_PRODUCTOS = [
       "en": "Pink sequin cape"
     },
     "precio": 40.9,
-    "unidades": 2,
-    "vendidas": 2,
+    "unidades": 1,
+    "vendidas": 3,
     "noRepone": true,
     "sinMedidas": true,
     "sinSimilar": true,
